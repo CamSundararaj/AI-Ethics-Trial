@@ -5,84 +5,206 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Rectangle;
+import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
-import nz.ac.auckland.se206.speech.TextToSpeech;
 
 /**
- * Controller class for the room view. Handles user interactions within the room where the user can
- * chat with customers and guess their profession.
+ * Controller class for the main room view of the trial simulation.
+ *
+ * <p>This controller manages the central hub where players can:
+ *
+ * <ul>
+ *   <li>Interact with different characters (witnesses and defendant) by clicking their rectangles
+ *   <li>Monitor the countdown timer for both questioning and verdict phases
+ *   <li>Submit their final verdict (Guilty/Not Guilty) during the guessing phase
+ * </ul>
+ *
+ * <p>The controller handles state transitions between questioning and verdict phases, manages timer
+ * display updates, and coordinates game reset functionality.
  */
 public class RoomController {
 
-  @FXML private Rectangle rectCashier;
-  @FXML private Rectangle rectPerson1;
-  @FXML private Rectangle rectPerson2;
-  @FXML private Rectangle rectPerson3;
-  @FXML private Rectangle rectWaitress;
-  @FXML private Label lblProfession;
-  @FXML private Button btnGuess;
+  /** Rectangle representing the artificial defendant character */
+  @FXML private Rectangle rectArtificialDefendant;
 
-  private static boolean isFirstTimeInit = true;
-  private static GameStateContext context = new GameStateContext();
+  /** Rectangle representing the human witness character */
+  @FXML private Rectangle rectHumanWitness;
+
+  /** Rectangle representing the artificial witness character */
+  @FXML private Rectangle rectArtificialWitness;
+
+  /** Button for submitting a "Guilty" verdict */
+  @FXML private Button btnGuilty;
+
+  /** Button for submitting a "Not Guilty" verdict */
+  @FXML private Button btnNotGuilty;
+
+  /** Label displaying the main countdown timer */
+  @FXML private Label lblTimer;
+
+  /** Label displaying phase-specific instructions during verdict selection */
+  @FXML private Label lblGuessTime;
+
+  /** Static reference to current instance for external state updates */
+  private static RoomController currentInstance;
 
   /**
-   * Initializes the room view. If it's the first time initialization, it will provide instructions
-   * via text-to-speech.
+   * Initializes the room controller when the FXML is loaded. Sets up the current instance
+   * reference, starts the game timer if needed, and binds the timer display to the game state.
    */
   @FXML
-  public void initialize() {
-    if (isFirstTimeInit) {
-      TextToSpeech.speak(
-          "Chat with the three customers, and guess who is the "
-              + context.getProfessionToGuess());
-      isFirstTimeInit = false;
+  private void initialize() {
+    // Set this as the current instance for external updates
+    currentInstance = this;
+
+    // Start the game timer if it's not already running
+    if (!GameStateContext.timerRunning) {
+      GameStateContext.timerRunning = true;
+      GameStateContext.CountdownTask.main(new String[0]);
     }
-    lblProfession.setText(context.getProfessionToGuess());
+
+    // Configure UI label bindings
+    updateLabelBindings();
+    lblTimer
+        .textProperty()
+        .bind(GameStateContext.CountdownTask.timeLeftProperty().asString("%d seconds left"));
   }
 
   /**
-   * Handles the key pressed event.
-   *
-   * @param event the key event
+   * Updates the label bindings based on the current game state. Configures different display text
+   * for questioning vs verdict phases.
    */
-  @FXML
-  public void onKeyPressed(KeyEvent event) {
-    System.out.println("Key " + event.getCode() + " pressed");
+  private void updateLabelBindings() {
+    if (GameStateContext.gameState.equals(GameStateContext.GameState.GUESSING)) {
+      // During verdict phase: show urgent countdown message
+      lblGuessTime.textProperty().unbind();
+      lblGuessTime
+          .textProperty()
+          .bind(
+              GameStateContext.CountdownTask.timeLeftProperty()
+                  .asString("%d seconds left to choose a verdict!"));
+    } else {
+      // During questioning phase: hide verdict instructions
+      lblGuessTime.textProperty().unbind();
+      lblGuessTime.setText("");
+    }
   }
 
   /**
-   * Handles the key released event.
-   *
-   * @param event the key event
+   * Static method to update label bindings from external classes. Used by GameStateContext to
+   * update UI when state changes occur.
    */
-  @FXML
-  public void onKeyReleased(KeyEvent event) {
-    System.out.println("Key " + event.getCode() + " released");
+  public static void updateCurrentInstanceLabels() {
+    if (currentInstance != null) {
+      javafx.application.Platform.runLater(
+          () -> {
+            currentInstance.updateLabelBindings();
+          });
+    }
   }
 
   /**
-   * Handles mouse clicks on rectangles representing people in the room.
+   * Handles mouse clicks on rectangles representing characters in the room. Routes the player to
+   * the appropriate character interaction screen based on which rectangle was clicked. Only allows
+   * navigation during the questioning phase.
    *
-   * @param event the mouse event triggered by clicking a rectangle
-   * @throws IOException if there is an I/O error
+   * @param event the mouse event triggered by clicking a character rectangle
+   * @throws IOException if there is an error loading the target FXML view
    */
   @FXML
   private void handleRectangleClick(MouseEvent event) throws IOException {
+    // Prevent navigation during verdict phase
+    if (GameStateContext.gameState.equals(GameStateContext.GameState.GUESSING)) {
+      return;
+    }
+
     Rectangle clickedRectangle = (Rectangle) event.getSource();
-    context.handleRectangleClick(event, clickedRectangle.getId());
+    String rectangleId = clickedRectangle.getId();
+
+    // Navigate to the appropriate character interaction screen
+    switch (rectangleId) {
+      case "rectArtificialDefendant":
+        App.setRoot("artificial_defendant");
+        break;
+      case "rectArtificialWitness":
+        App.setRoot("artificial_witness");
+        break;
+      case "rectHumanWitness":
+        App.setRoot("human_witness");
+        break;
+    }
   }
 
   /**
-   * Handles the guess button click event.
+   * Handles verdict button clicks (Guilty/Not Guilty). Stops the timer, resets game state, and
+   * displays the appropriate result message based on whether the player chose correctly.
    *
-   * @param event the action event triggered by clicking the guess button
-   * @throws IOException if there is an I/O error
+   * @param event the action event from clicking a verdict button
    */
   @FXML
-  private void handleGuessClick(ActionEvent event) throws IOException {
-    context.handleGuessClick();
+  private void onVerdictButtonClick(ActionEvent event) {
+    // Clear verdict instructions and stop timer
+    lblGuessTime.textProperty().unbind();
+    lblGuessTime.setText("");
+
+    // Stop the current timer before resetting game state
+    GameStateContext.CountdownTask.resetTimer();
+    GameStateContext.resetGameState();
+
+    // Check if the selected verdict matches the correct answer
+    if ((event.getSource() == btnGuilty && GameStateContext.correctVerdict.equals("Guilty"))
+        || (event.getSource() == btnNotGuilty
+            && GameStateContext.correctVerdict.equals("Not Guilty"))) {
+      onCorrectVerdict();
+    } else {
+      onIncorrectVerdict();
+    }
+  }
+
+  /**
+   * Handles the case where the player selected the correct verdict. Shows a success message and
+   * restarts the game.
+   */
+  private void onCorrectVerdict() {
+    javafx.scene.control.Alert alert =
+        new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
+    alert.setTitle("Correct Verdict");
+    alert.setHeaderText(null);
+    alert.setContentText("Congratulations! You chose the correct verdict. Click OK to play again.");
+    alert.showAndWait();
+
+    restartGame();
+  }
+
+  /**
+   * Handles the case where the player selected the incorrect verdict. Shows a failure message and
+   * restarts the game.
+   */
+  private void onIncorrectVerdict() {
+    javafx.scene.control.Alert alert =
+        new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
+    alert.setTitle("Incorrect Verdict");
+    alert.setHeaderText(null);
+    alert.setContentText("Sorry, you chose the wrong verdict. Click OK to play again.");
+    alert.showAndWait();
+
+    restartGame();
+  }
+
+  /**
+   * Restarts the game by resetting timer state and reinitializing the controller. Called after
+   * verdict result dialogs are dismissed.
+   */
+  private void restartGame() {
+    // Reset timer state to allow reinitialization
+    GameStateContext.timerRunning = false;
+
+    // Reinitialize the controller on the next JavaFX application thread cycle
+    javafx.application.Platform.runLater(
+        () -> {
+          initialize();
+        });
   }
 }
