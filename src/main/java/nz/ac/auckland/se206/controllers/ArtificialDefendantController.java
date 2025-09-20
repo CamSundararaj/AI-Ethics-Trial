@@ -173,5 +173,6 @@ public class ArtificialDefendantController {
    */
   private void appendChatMessage(ChatMessage msg) {
     txtOutput.appendText(msg.getRole() + ": " + msg.getContent() + "\n\n");
+    txtOutput.setScrollTop(Double.MAX_VALUE); // Auto-scroll to the bottom
   }
 }
