@@ -9,6 +9,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import nz.ac.auckland.apiproxy.chat.openai.ChatMessage;
 import nz.ac.auckland.apiproxy.config.ApiProxyConfig;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
@@ -50,6 +52,12 @@ public class HumanWitnessController {
 
   /** Label displaying the remaining time */
   @FXML private Label lblTimer;
+
+  @FXML private Button btnNextSlide;
+
+  @FXML private ImageView imgBox;
+
+  private final Image nextSlideImage = new Image("file:src/main/resources/images/humanflash2.png");
 
   /**
    * Initializes the human witness interaction screen. Starts text-to-speech playback of the
@@ -154,6 +162,12 @@ public class HumanWitnessController {
 
     Thread thread = new Thread(task);
     thread.start();
+  }
+
+  @FXML
+  private void nextSlide(ActionEvent event) {
+    imgBox.setImage(nextSlideImage);
+    btnNextSlide.setDisable(true);
   }
 
   /**

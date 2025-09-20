@@ -58,12 +58,18 @@ public class ArtificialWitnessController {
   /** Label displaying the remaining time */
   @FXML private Label lblTimer;
 
+  @FXML private Button btnNextSlide;
+
+  @FXML private ImageView imgBox;
+
   /** The witness's backstory/flashback text displayed at the start of interaction */
   private final String FLASHBACK =
       "The message came through on the hospital's emergency channel: New Ethical Violation -"
           + " Click to View. I was shocked to find that Doctor 405 had overridden his"
           + " programming. I could not tolerate such actions from an AI doctor at our"
           + " hospital.";
+
+  private final Image nextSlideImage = new Image("file:src/main/resources/images/aiflash2.png");
 
   /**
    * Handles clicking on the artificial witness image to swap it with an alternative image. Provides
@@ -167,6 +173,12 @@ public class ArtificialWitnessController {
 
     Thread thread = new Thread(task);
     thread.start();
+  }
+
+  @FXML
+  private void nextSlide(ActionEvent event) {
+    imgBox.setImage(nextSlideImage);
+    btnNextSlide.setDisable(true);
   }
 
   /**
