@@ -132,6 +132,9 @@ public class ArtificialDefendantController {
     appendChatMessage(userMessage);
     txtInput.clear();
 
+    // Mark that the defendant has been asked a question
+    GameStateContext.artificialDefendant.setHasBeenAskedQuestion();
+
     // Process AI response asynchronously to avoid blocking UI
     Task<Void> task =
         new Task<Void>() {

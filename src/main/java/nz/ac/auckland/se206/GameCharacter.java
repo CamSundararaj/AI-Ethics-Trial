@@ -4,6 +4,7 @@ public class GameCharacter {
   private Characters name;
   private String[] imagePaths;
   private boolean hasDoneFlashback = false;
+  private boolean hasBeenAskedQuestion = false;
 
   public GameCharacter(Characters name, String[] imagePaths) {
     this.name = name;
@@ -24,5 +25,13 @@ public class GameCharacter {
 
   public void setHasDoneFlashback() {
     this.hasDoneFlashback = true;
+  }
+
+  public boolean getHasBeenAskedQuestion() {
+    return hasBeenAskedQuestion;
+  }
+
+  public void setHasBeenAskedQuestion() {
+    this.hasBeenAskedQuestion = true;
   }
 }
