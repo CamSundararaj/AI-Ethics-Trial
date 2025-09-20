@@ -197,6 +197,7 @@ public class GameStateContext {
                       alert.showAndWait();
 
                       // Restart the game after user dismisses the alert
+                      timeLeft.set(QUESTION_TIME);
                       try {
                         App.setRoot("room");
                       } catch (IOException e) {
