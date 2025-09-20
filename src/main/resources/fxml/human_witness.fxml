@@ -19,12 +19,12 @@
       <TextArea fx:id="txtOutput" layoutX="497.0" layoutY="69.0" prefHeight="303.0" prefWidth="282.0" wrapText="true" />
       <TextField fx:id="txtInput" layoutX="337.0" layoutY="387.0" prefHeight="25.0" prefWidth="384.0" promptText="Ask your question..." />
       <Button fx:id="btnSend" layoutX="737.0" layoutY="387.0" mnemonicParsing="false" onAction="#sendMessage" text="Ask" />
-      <ImageView fitHeight="303.0" fitWidth="528.0" layoutX="31.0" layoutY="70.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="imgBox" fitHeight="303.0" fitWidth="528.0" layoutX="31.0" layoutY="70.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../images/humanflash.png" />
+            <Image url="@../images/humanflash1.png" />
          </image>
       </ImageView>
-      <TextArea layoutX="21.0" layoutY="21.0" prefHeight="147.0" prefWidth="163.0" text="I thought I'd never see my family again. I'm still conflicted about what the AI doctor did, but I sure I'm glad that I got to see my family again. That moment when everything went black - that was terrifying." wrapText="true" />
       <Label fx:id="lblTimer" layoutX="31.0" layoutY="391.0" prefHeight="17.0" prefWidth="163.0" text="" />
+      <Button fx:id="btnNextSlide" layoutX="258.0" layoutY="387.0" mnemonicParsing="false" onAction="#nextSlide" text="Next Slide" />
    </children>
 </Pane>

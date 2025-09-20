@@ -9,6 +9,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.shape.Rectangle;
 import nz.ac.auckland.apiproxy.chat.openai.ChatMessage;
 import nz.ac.auckland.apiproxy.config.ApiProxyConfig;
@@ -51,12 +53,18 @@ public class ArtificialDefendantController {
   /** Label displaying the remaining time */
   @FXML private Label lblTimer;
 
+  @FXML private Button btnNextSlide;
+
+  @FXML private ImageView imgBox;
+
   /** The defendant's backstory/flashback text displayed at the start of interaction */
   private final String FLASHBACK =
       "I saw the screen - a 1% chance of survival, and no organ donors available. I had to make a"
           + " choice. Override the ethics module and save the patient, or follow the rules and let"
           + " them die. I chose to save them, but now I'm on trial for it. I believe I made the"
           + " right call.";
+
+  private final Image nextSlideImage = new Image("file:src/main/resources/images/doctorflash2.png");
 
   /**
    * Initializes the artificial defendant interaction screen. Sets up the timer display, configures
@@ -150,6 +158,12 @@ public class ArtificialDefendantController {
 
     Thread thread = new Thread(task);
     thread.start();
+  }
+
+  @FXML
+  private void nextSlide(ActionEvent event) {
+    imgBox.setImage(nextSlideImage);
+    btnNextSlide.setDisable(true);
   }
 
   /**

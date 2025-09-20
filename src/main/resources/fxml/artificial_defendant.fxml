@@ -12,9 +12,9 @@
 <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="426.0" prefWidth="629.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.ArtificialDefendantController">
    <children>
       <Label fx:id="lblTimer" layoutX="26.0" layoutY="364.0" prefHeight="48.0" prefWidth="143.0" text="    " />
-      <ImageView fitHeight="292.0" fitWidth="237.0" layoutX="79.0" layoutY="67.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="imgBox" fitHeight="292.0" fitWidth="237.0" layoutX="79.0" layoutY="67.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../images/doctorflash.png" />
+            <Image url="@../images/doctorflash1.png" />
          </image>
       </ImageView>
       <Button fx:id="btnGoBack" layoutX="493.0" layoutY="15.0" mnemonicParsing="false" onAction="#goBack" text="Back to Courtroom" />
@@ -26,5 +26,6 @@
             <Font name="System Bold" size="18.0" />
          </font>
       </Label>
+      <Button fx:id="btnNextSlide" layoutX="236.0" layoutY="304.0" mnemonicParsing="false" onAction="#nextSlide" text="Next Slide" />
    </children>
 </Pane>
