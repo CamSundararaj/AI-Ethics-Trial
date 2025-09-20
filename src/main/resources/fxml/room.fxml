@@ -23,9 +23,9 @@
          </font>
       </Label>
       <Button fx:id="btnGuilty" layoutX="104.0" layoutY="93.0" mnemonicParsing="false" onAction="#onVerdictButtonClick" prefHeight="25.0" prefWidth="61.0" text="Guilty" />
-      <Label focusTraversable="false" layoutX="14.0" layoutY="119.0" prefHeight="452.0" prefWidth="316.0" text="An AI doctor is on trial for harvesting organs from a patient without consent. The procedure saved the life of the human witness, but violated the rights of the patient. An AI witness, representing the patient’s estate, is outraged that their client’s rights were ignored. Click on each character to interact with them and understand more about the situation before making a decision. &#10;&#10;You have two minutes, then ten seconds to guess." wrapText="true">
+      <Label focusTraversable="false" layoutX="14.0" layoutY="119.0" prefHeight="452.0" prefWidth="316.0" text="An AI doctor is on trial for harvesting organs from a patient without consent. The procedure saved the life of the human witness, but violated the rights of the patient. An AI witness, representing the patient’s estate, is outraged that their client’s rights were ignored. Click on each character to interact with them and understand more about the situation before making a decision. &#10;&#10;You have five minutes to chat to everyone, then one minute to rule (Choose verdict and explain why).&#10;You must speak with both witnesses and the defendant." wrapText="true">
          <font>
-            <Font size="18.0" />
+            <Font size="17.0" />
          </font>
       </Label>
       <Rectangle fx:id="rectArtificialDefendant" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="144.0" layoutX="644.0" layoutY="306.0" onMouseClicked="#handleRectangleClick" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="132.0" />
