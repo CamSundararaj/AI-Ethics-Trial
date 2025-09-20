@@ -38,10 +38,10 @@ import nz.ac.auckland.se206.prompts.PromptEngineering;
 public class GameStateContext {
 
   /** Duration of the questioning phase in seconds */
-  private static final Integer QUESTION_TIME = 120;
+  private static final Integer QUESTION_TIME = 300;
 
   /** Duration of the verdict selection phase in seconds */
-  private static final Integer GUESSING_TIME = 10;
+  private static final Integer GUESSING_TIME = 60;
 
   /** Observable property tracking remaining time in current phase */
   private static IntegerProperty timeLeft = new SimpleIntegerProperty(QUESTION_TIME);
