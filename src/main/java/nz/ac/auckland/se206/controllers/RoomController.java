@@ -3,11 +3,17 @@ package nz.ac.auckland.se206.controllers;
 import java.io.IOException;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Rectangle;
+import javafx.stage.Stage;
 import nz.ac.auckland.se206.App;
+import nz.ac.auckland.se206.GameCharacter;
 import nz.ac.auckland.se206.GameStateContext;
 
 /**
@@ -126,16 +132,34 @@ public class RoomController {
     // Navigate to the appropriate character interaction screen
     switch (rectangleId) {
       case "rectArtificialDefendant":
-        App.setRoot("artificial_defendant");
+        openNewScene(GameStateContext.artificialDefendant, event);
         break;
       case "rectArtificialWitness":
-        App.setRoot("artificial_witness");
+        openNewScene(GameStateContext.artificialWitness, event);
         break;
       case "rectHumanWitness":
-        App.setRoot("human_witness");
+        openNewScene(GameStateContext.humanWitness, event);
         break;
     }
   }
+  
+  private void openNewScene(GameCharacter character, MouseEvent e) throws IOException {
+    if (!character.getHasDoneFlashback()) {
+    FXMLLoader loader = new FXMLLoader();
+    loader.setLocation(getClass().getResource("/fxml/flashback.fxml"));
+    Parent root = loader.load();
+
+    // Get controller and pass image path
+    FlashbackController controller = loader.getController();
+    controller.setCharacter(character);
+
+    Stage stage = (Stage) ((Node) e.getSource()).getScene().getWindow();
+    stage.setScene(new Scene(root));
+    stage.show();
+  } else {
+    // Go to the memory for the character
+  }
+}
 
   /**
    * Handles verdict button clicks (Guilty/Not Guilty). Stops the timer, resets game state, and

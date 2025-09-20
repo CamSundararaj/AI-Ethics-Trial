@@ -69,6 +69,28 @@ public class GameStateContext {
     GUESSING,
   }
 
+  public static GameCharacter artificialDefendant =
+      new GameCharacter(
+          Characters.ARTIFICIAL_DEFENDANT,
+          new String[] {
+            "file:src/main/resources/images/doctorflash1.png",
+            "file:src/main/resources/images/doctorflash2.png"
+          });
+  public static GameCharacter artificialWitness =
+      new GameCharacter(
+          Characters.ARTIFICIAL_WITNESS,
+          new String[] {
+            "file:src/main/resources/images/aiflash1.png",
+            "file:src/main/resources/images/aiflash2.png"
+          });
+  public static GameCharacter humanWitness =
+      new GameCharacter(
+          Characters.HUMAN_WITNESS,
+          new String[] {
+            "file:src/main/resources/images/humanflash1.png",
+            "file:src/main/resources/images/humanflash2.png"
+          });
+
   /** Current state of the game */
   public static GameState gameState = GameState.GAME_STARTED;
 
