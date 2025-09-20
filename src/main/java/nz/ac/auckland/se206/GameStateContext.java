@@ -211,17 +211,6 @@ public class GameStateContext {
     }
 
     /**
-     * Checks if all characters have been asked at least one question.
-     *
-     * @return
-     */
-    private static boolean everyoneWasAskedQuestion() {
-      return artificialDefendant.getHasBeenAskedQuestion()
-          && artificialWitness.getHasBeenAskedQuestion()
-          && humanWitness.getHasBeenAskedQuestion();
-    }
-
-    /**
      * Manually resets the timer and stops the current scheduler. This method is called when the
      * game needs to be reset or restarted.
      */
@@ -246,6 +235,17 @@ public class GameStateContext {
     public static IntegerProperty timeLeftProperty() {
       return GameStateContext.timeLeft;
     }
+  }
+
+  /**
+   * Checks if all characters have been asked at least one question.
+   *
+   * @return
+   */
+  public static boolean everyoneWasAskedQuestion() {
+    return artificialDefendant.getHasBeenAskedQuestion()
+        && artificialWitness.getHasBeenAskedQuestion()
+        && humanWitness.getHasBeenAskedQuestion();
   }
 
   /**
