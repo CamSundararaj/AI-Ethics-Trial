@@ -156,7 +156,13 @@ public class RoomController {
       stage.setScene(new Scene(root));
       stage.show();
     } else {
-      // Go to the memory for the character
+      // navigate to the character's specific chat room
+      FXMLLoader loader = new FXMLLoader();
+      loader.setLocation(getClass().getResource("/fxml/" + character.getRoomFxml() + ".fxml"));
+      Parent root = loader.load();
+      Stage stage = (Stage) ((Node) e.getSource()).getScene().getWindow();
+      stage.setScene(new Scene(root));
+      stage.show();
     }
   }
 
