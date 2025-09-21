@@ -34,4 +34,30 @@ public class GameCharacter {
   public void setHasBeenAskedQuestion() {
     this.hasBeenAskedQuestion = true;
   }
+
+  public String getRoomFxml() {
+    switch (name) {
+      case ARTIFICIAL_DEFENDANT:
+        return "artificial_defendant";
+      case ARTIFICIAL_WITNESS:
+        return "artificial_witness";
+      case HUMAN_WITNESS:
+        return "human_witness";
+      default:
+        throw new IllegalStateException("Unknown character: " + name);
+    }
+  }
+
+  public String getController() {
+    switch (name) {
+      case ARTIFICIAL_DEFENDANT:
+        return "ArtificialDefendantController";
+      case ARTIFICIAL_WITNESS:
+        return "ArtificialWitnessController";
+      case HUMAN_WITNESS:
+        return "HumanWitnessController";
+      default:
+        throw new IllegalStateException("Unknown character: " + name);
+    }
+  }
 }
