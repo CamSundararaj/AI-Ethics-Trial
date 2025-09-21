@@ -5,16 +5,20 @@ import javafx.application.Platform;
 import javafx.concurrent.Task;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.stage.Stage;
 import nz.ac.auckland.apiproxy.chat.openai.ChatMessage;
 import nz.ac.auckland.apiproxy.config.ApiProxyConfig;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
-import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
 import nz.ac.auckland.se206.speech.TextToSpeech;
 
@@ -112,7 +116,15 @@ public class HumanWitnessController {
    */
   @FXML
   private void goBack(ActionEvent event) throws IOException {
-    App.setRoot("room");
+    // Load the room scene
+    FXMLLoader loader = new FXMLLoader();
+    loader.setLocation(getClass().getResource("/fxml/room.fxml"));
+    Parent root = loader.load();
+
+    // Get the current stage and set the scene back to room
+    Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+    stage.setScene(new Scene(root));
+    stage.show();
   }
 
   /**
@@ -135,6 +147,9 @@ public class HumanWitnessController {
     // Create and display user message
     ChatMessage userMessage = new ChatMessage("user", input);
     appendChatMessage(userMessage);
+
+    // Mark that the witness has been asked a question
+    GameStateContext.humanWitness.setHasBeenAskedQuestion();
 
     // Process AI response asynchronously to avoid blocking UI
     Task<Void> task =

@@ -12,7 +12,6 @@ import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
-import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameCharacter;
 import nz.ac.auckland.se206.GameStateContext;
 
@@ -142,24 +141,30 @@ public class RoomController {
         break;
     }
   }
-  
+
   private void openNewScene(GameCharacter character, MouseEvent e) throws IOException {
     if (!character.getHasDoneFlashback()) {
-    FXMLLoader loader = new FXMLLoader();
-    loader.setLocation(getClass().getResource("/fxml/flashback.fxml"));
-    Parent root = loader.load();
+      FXMLLoader loader = new FXMLLoader();
+      loader.setLocation(getClass().getResource("/fxml/flashback.fxml"));
+      Parent root = loader.load();
 
-    // Get controller and pass image path
-    FlashbackController controller = loader.getController();
-    controller.setCharacter(character);
+      // Get controller and pass image path
+      FlashbackController controller = loader.getController();
+      controller.setCharacter(character);
 
-    Stage stage = (Stage) ((Node) e.getSource()).getScene().getWindow();
-    stage.setScene(new Scene(root));
-    stage.show();
-  } else {
-    // Go to the memory for the character
+      Stage stage = (Stage) ((Node) e.getSource()).getScene().getWindow();
+      stage.setScene(new Scene(root));
+      stage.show();
+    } else {
+      // navigate to the character's specific chat room
+      FXMLLoader loader = new FXMLLoader();
+      loader.setLocation(getClass().getResource("/fxml/" + character.getRoomFxml() + ".fxml"));
+      Parent root = loader.load();
+      Stage stage = (Stage) ((Node) e.getSource()).getScene().getWindow();
+      stage.setScene(new Scene(root));
+      stage.show();
+    }
   }
-}
 
   /**
    * Handles verdict button clicks (Guilty/Not Guilty). Stops the timer, resets game state, and
@@ -169,6 +174,12 @@ public class RoomController {
    */
   @FXML
   private void onVerdictButtonClick(ActionEvent event) {
+    // Send warning to ask everyone a question if there is still time remaining
+    if (!GameStateContext.everyoneWasAskedQuestion()) {
+      notSpokenToEveryoneWarning();
+      return;
+    }
+
     // Clear verdict instructions and stop timer
     lblGuessTime.textProperty().unbind();
     lblGuessTime.setText("");
@@ -185,6 +196,16 @@ public class RoomController {
     } else {
       onIncorrectVerdict();
     }
+  }
+
+  private void notSpokenToEveryoneWarning() {
+    javafx.scene.control.Alert alert =
+        new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
+    alert.setTitle("Talk to Everyone");
+    alert.setHeaderText(null);
+    alert.setContentText("Please make sure to talk to everyone before making your final decision.");
+    alert.showAndWait();
+    return;
   }
 
   /**

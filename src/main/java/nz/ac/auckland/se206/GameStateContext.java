@@ -38,10 +38,10 @@ import nz.ac.auckland.se206.prompts.PromptEngineering;
 public class GameStateContext {
 
   /** Duration of the questioning phase in seconds */
-  private static final Integer QUESTION_TIME = 120;
+  private static final Integer QUESTION_TIME = 300;
 
   /** Duration of the verdict selection phase in seconds */
-  private static final Integer GUESSING_TIME = 10;
+  private static final Integer GUESSING_TIME = 60;
 
   /** Observable property tracking remaining time in current phase */
   private static IntegerProperty timeLeft = new SimpleIntegerProperty(QUESTION_TIME);
@@ -149,6 +149,11 @@ public class GameStateContext {
                     timeLeft.set(timeLeft.get() - 1);
                   }
                   if (timeLeft.get() <= 0) {
+                    // Skip past chance to guess if not all characters were asked a question
+                    if (!everyoneWasAskedQuestion()) {
+                      GameStateContext.setState(GameState.GUESSING);
+                    }
+
                     if (gameState == GameState.GAME_STARTED) {
                       // Transition to guessing phase
                       GameStateContext.setState(GameState.GUESSING);
@@ -175,13 +180,24 @@ public class GameStateContext {
                       Alert alert = new Alert(Alert.AlertType.INFORMATION);
                       alert.setTitle("Time's Up!");
                       alert.setHeaderText(null);
-                      alert.setContentText(
-                          "You ran out of time to give a verdict. The correct verdict was: "
-                              + correctVerdict
-                              + "\n Click OK to continue.");
+                      if (everyoneWasAskedQuestion()) {
+                        alert.setContentText(
+                            "You ran out of time to give a verdict. The correct verdict was: "
+                                + correctVerdict
+                                + "\n Click OK to continue.");
+                      } else {
+                        alert.setContentText(
+                            "You ran out of time, and did not interrogate everyone. You must talk"
+                                + " with both witnesses and the defendant to have chosen a verdict."
+                                + " The correct verdict was: "
+                                + correctVerdict
+                                + "\n Click OK to continue.");
+                      }
+
                       alert.showAndWait();
 
                       // Restart the game after user dismisses the alert
+                      timeLeft.set(QUESTION_TIME);
                       try {
                         App.setRoot("room");
                       } catch (IOException e) {
@@ -219,6 +235,17 @@ public class GameStateContext {
     public static IntegerProperty timeLeftProperty() {
       return GameStateContext.timeLeft;
     }
+  }
+
+  /**
+   * Checks if all characters have been asked at least one question.
+   *
+   * @return
+   */
+  public static boolean everyoneWasAskedQuestion() {
+    return artificialDefendant.getHasBeenAskedQuestion()
+        && artificialWitness.getHasBeenAskedQuestion()
+        && humanWitness.getHasBeenAskedQuestion();
   }
 
   /**
