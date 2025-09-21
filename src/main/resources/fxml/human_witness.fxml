@@ -17,7 +17,7 @@
          </font></Label>
       <Button fx:id="btnGoBack" layoutX="662.0" layoutY="26.0" mnemonicParsing="false" onAction="#goBack" text="Back to Courtroom" />
       <TextArea fx:id="txtOutput" layoutX="497.0" layoutY="69.0" prefHeight="303.0" prefWidth="282.0" wrapText="true" />
-      <TextField fx:id="txtInput" layoutX="337.0" layoutY="387.0" prefHeight="25.0" prefWidth="384.0" promptText="Ask your question..." />
+      <TextField fx:id="txtInput" layoutX="337.0" layoutY="387.0" prefHeight="25.0" prefWidth="384.0" promptText="Ask your question..." onAction="#sendMessage" />
       <Button fx:id="btnSend" layoutX="737.0" layoutY="387.0" mnemonicParsing="false" onAction="#sendMessage" text="Ask" />
       <ImageView fx:id="imgBox" fitHeight="303.0" fitWidth="528.0" layoutX="31.0" layoutY="70.0" pickOnBounds="true" preserveRatio="true">
          <image>
