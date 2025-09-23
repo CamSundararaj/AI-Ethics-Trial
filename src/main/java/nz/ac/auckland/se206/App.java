@@ -14,6 +14,7 @@ import javafx.stage.Stage;
 public class App extends Application {
 
   private static Scene scene;
+  public static Stage primaryStage;
 
   /**
    * The main method that launches the JavaFX application.
@@ -64,6 +65,7 @@ public class App extends Application {
     scene = new Scene(root);
     stage.setScene(scene);
     stage.show();
+    primaryStage = stage;
     root.requestFocus();
   }
 }

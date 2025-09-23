@@ -9,6 +9,9 @@ import java.util.concurrent.TimeUnit;
 import javafx.application.Platform;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest.Model;
@@ -149,6 +152,14 @@ public class GameStateContext {
                     timeLeft.set(timeLeft.get() - 1);
                   }
                   if (timeLeft.get() <= 0) {
+                    FXMLLoader loader = new FXMLLoader();
+                    loader.setLocation(App.class.getResource("/fxml/room.fxml"));
+                    try {
+                      Parent root = loader.load();
+                      App.primaryStage.setScene(new Scene(root));
+                    } catch (IOException e) {
+                      e.printStackTrace();
+                    }
                     // Skip past chance to guess if not all characters were asked a question
                     if (!everyoneWasAskedQuestion()) {
                       GameStateContext.setState(GameState.GUESSING);
