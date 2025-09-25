@@ -188,6 +188,29 @@ public class GameStateContext {
                       chatCompletionRequestHumanWitness = null;
                       chatCompletionRequestArtificialWitness = null;
 
+                      // Reset character states
+                      artificialDefendant =
+                          new GameCharacter(
+                              Characters.ARTIFICIAL_DEFENDANT,
+                              new String[] {
+                                "file:src/main/resources/images/doctorflash1.png",
+                                "file:src/main/resources/images/doctorflash2.png"
+                              });
+                      artificialWitness =
+                          new GameCharacter(
+                              Characters.ARTIFICIAL_WITNESS,
+                              new String[] {
+                                "file:src/main/resources/images/aiflash1.png",
+                                "file:src/main/resources/images/aiflash2.png"
+                              });
+                      humanWitness =
+                          new GameCharacter(
+                              Characters.HUMAN_WITNESS,
+                              new String[] {
+                                "file:src/main/resources/images/humanflash1.png",
+                                "file:src/main/resources/images/humanflash2.png"
+                              });
+
                       Alert alert = new Alert(Alert.AlertType.INFORMATION);
                       alert.setTitle("Time's Up!");
                       alert.setHeaderText(null);
@@ -278,6 +301,29 @@ public class GameStateContext {
     chatCompletionRequestArtificialDefendant = null;
     chatCompletionRequestHumanWitness = null;
     chatCompletionRequestArtificialWitness = null;
+
+    // Reset character states
+    artificialDefendant =
+        new GameCharacter(
+            Characters.ARTIFICIAL_DEFENDANT,
+            new String[] {
+              "file:src/main/resources/images/doctorflash1.png",
+              "file:src/main/resources/images/doctorflash2.png"
+            });
+    artificialWitness =
+        new GameCharacter(
+            Characters.ARTIFICIAL_WITNESS,
+            new String[] {
+              "file:src/main/resources/images/aiflash1.png",
+              "file:src/main/resources/images/aiflash2.png"
+            });
+    humanWitness =
+        new GameCharacter(
+            Characters.HUMAN_WITNESS,
+            new String[] {
+              "file:src/main/resources/images/humanflash1.png",
+              "file:src/main/resources/images/humanflash2.png"
+            });
 
     // Update the UI labels for the reset state
     RoomController.updateCurrentInstanceLabels();
