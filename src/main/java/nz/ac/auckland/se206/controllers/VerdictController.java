@@ -32,7 +32,10 @@ public class VerdictController {
     // Bind timer display to the game state countdown
     lblTimer
         .textProperty()
-        .bind(GameStateContext.CountdownTask.timeLeftProperty().asString("%d seconds left"));
+        .bind(
+            GameStateContext.CountdownTask.timeLeftProperty()
+                .asString(
+                    "%d seconds left"));
 
     GameStateContext.gameState = GameStateContext.GameState.GUESSING;
   }

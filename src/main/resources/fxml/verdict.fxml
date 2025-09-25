@@ -20,5 +20,6 @@
       <Button fx:id="btnSubmit" layoutX="89.0" layoutY="200.0" mnemonicParsing="false" onAction="#submitVerdict" text="Submit" />
       <Label fx:id="lblTimer" layoutX="400.0" layoutY="357.0" />
       <Label fx:id="lblLoading" layoutX="316.0" layoutY="140.0" text="Evaluating the verdict - please wait..." visible="false" />
+      <Label layoutX="281.0" layoutY="357.0" text="Final 60 seconds can only be used to give the verdict. " />
    </children>
 </Pane>

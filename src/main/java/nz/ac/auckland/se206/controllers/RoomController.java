@@ -70,7 +70,10 @@ public class RoomController {
     updateLabelBindings();
     lblTimer
         .textProperty()
-        .bind(GameStateContext.CountdownTask.timeLeftProperty().asString("%d seconds left"));
+        .bind(
+            GameStateContext.CountdownTask.timeLeftProperty()
+                .asString(
+                    "%d seconds left"));
   }
 
   /**

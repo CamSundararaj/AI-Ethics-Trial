@@ -88,7 +88,10 @@ public class HumanWitnessController {
     // Bind timer display to the game state countdown
     lblTimer
         .textProperty()
-        .bind(GameStateContext.CountdownTask.timeLeftProperty().asString("%d seconds left"));
+        .bind(
+            GameStateContext.CountdownTask.timeLeftProperty()
+                .asString(
+                    "%d seconds left"));
 
     // Initialize API configuration and chat requests
     ApiProxyConfig config;
