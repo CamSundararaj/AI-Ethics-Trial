@@ -129,10 +129,10 @@ public class RoomController {
 
   @FXML
   private void goToVerdict(ActionEvent e) throws IOException {
-    // if (!GameStateContext.everyoneWasAskedQuestion()) {
-    //   notSpokenToEveryoneWarning();
-    //   return;
-    // }
+    if (!GameStateContext.everyoneWasAskedQuestion()) {
+      notSpokenToEveryoneWarning();
+      return;
+    }
     FXMLLoader loader = new FXMLLoader();
     loader.setLocation(getClass().getResource("/fxml/" + "verdict" + ".fxml"));
     Parent root = loader.load();
