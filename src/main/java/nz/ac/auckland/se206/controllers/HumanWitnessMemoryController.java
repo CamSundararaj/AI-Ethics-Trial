@@ -265,14 +265,6 @@ public class HumanWitnessMemoryController {
   }
 
   /**
-   * Handles the continue button to transition to the regular human witness room after the memory
-   * interaction is complete.
-   *
-   * @param event the action event from the continue button
-   * @throws IOException if there is an error loading the human witness view
-   */
-
-  /**
    * Handles sending a message to the human witness. Processes user input asynchronously to avoid
    * blocking the UI while waiting for the AI response. The witness is aware of whether the player
    * has discovered the hidden messages and will respond accordingly.
@@ -380,11 +372,6 @@ public class HumanWitnessMemoryController {
               GameStateContext.chatCompletionRequestHumanWitness.addMessage(contextMsg);
               GameStateContext.chatCompletionRequestHumanWitness.addMessage(historyMsg);
 
-              for (ChatMessage m :
-                  GameStateContext.chatCompletionRequestHumanWitness.getMessages()) {
-                System.out.println(m.getRole() + ": " + m.getContent());
-              }
-
               ChatMessage responseMessage =
                   GameStateContext.runGpt(
                       userMessage,
@@ -399,12 +386,12 @@ public class HumanWitnessMemoryController {
                       + "\nHuman Witness: "
                       + responseMessage.getContent();
               GameStateContext.humanWitness.setContext(structuredContext);
-              // System.out.println(structuredContext);
 
               // Update UI on JavaFX Application Thread
               Platform.runLater(
                   () -> {
                     appendChatMessage(responseMessage);
+                    txtOutput.setScrollTop(Double.MAX_VALUE); // Auto-scroll to the bottom
                   });
             } catch (ApiProxyException e) {
               e.printStackTrace();
