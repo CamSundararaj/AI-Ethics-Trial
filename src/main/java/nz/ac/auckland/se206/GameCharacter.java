@@ -23,16 +23,16 @@ public class GameCharacter {
     return hasDoneFlashback;
   }
 
-  public void setHasDoneFlashback() {
-    this.hasDoneFlashback = true;
+  public void setHasDoneFlashback(boolean value) {
+    this.hasDoneFlashback = value;
   }
 
   public boolean getHasBeenAskedQuestion() {
     return hasBeenAskedQuestion;
   }
 
-  public void setHasBeenAskedQuestion() {
-    this.hasBeenAskedQuestion = true;
+  public void setHasBeenAskedQuestion(boolean value) {
+    this.hasBeenAskedQuestion = value;
   }
 
   public String getRoomFxml() {

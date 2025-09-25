@@ -4,14 +4,20 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.RadioButton?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.layout.Pane?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.VerdictController">
+<Pane fx:id="verdict" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.VerdictController">
    <children>
       <Label layoutX="143.0" layoutY="34.0" prefHeight="17.0" prefWidth="276.0" text="Time to enter a verdict! You have sixty seconds" />
       <TextField fx:id="txtRationale" layoutX="69.0" layoutY="84.0" prefHeight="25.0" prefWidth="494.0" promptText="Enter rationale here..." />
-      <RadioButton fx:id="radioGuilty" layoutX="78.0" layoutY="131.0" mnemonicParsing="false" text="Guilty" />
-      <RadioButton fx:id="radioNotGuilty" layoutX="78.0" layoutY="155.0" mnemonicParsing="false" text="Not guilty" />
+      <RadioButton fx:id="radioGuilty" layoutX="78.0" layoutY="131.0" mnemonicParsing="false" text="Guilty">
+         <toggleGroup>
+            <ToggleGroup fx:id="toggleGroupVerdict" />
+         </toggleGroup>
+      </RadioButton>
+      <RadioButton fx:id="radioNotGuilty" layoutX="78.0" layoutY="155.0" mnemonicParsing="false" text="Not guilty" toggleGroup="$toggleGroupVerdict" />
       <Button fx:id="btnSubmit" layoutX="89.0" layoutY="200.0" mnemonicParsing="false" onAction="#submitVerdict" text="Submit" />
+      <Label fx:id="lblTimer" layoutX="535.0" layoutY="357.0" />
    </children>
 </Pane>

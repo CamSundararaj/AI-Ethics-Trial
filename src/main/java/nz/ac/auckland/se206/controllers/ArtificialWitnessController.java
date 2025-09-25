@@ -160,7 +160,7 @@ public class ArtificialWitnessController {
     appendChatMessage(userMessage);
 
     // Mark that the witness has been asked a question
-    GameStateContext.artificialWitness.setHasBeenAskedQuestion();
+    GameStateContext.artificialWitness.setHasBeenAskedQuestion(true);
 
     // Process AI response asynchronously to avoid blocking UI
     Task<Void> task =

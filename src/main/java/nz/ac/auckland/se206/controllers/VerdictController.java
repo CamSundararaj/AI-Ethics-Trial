@@ -5,6 +5,7 @@ import java.util.Map;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest;
@@ -19,16 +20,18 @@ import nz.ac.auckland.se206.prompts.PromptEngineering;
 public class VerdictController {
   @FXML private TextField txtRationale;
   @FXML private Button btnSubmit;
-  // @FXML private Label lblTimer;
+  @FXML private Label lblTimer;
   @FXML private RadioButton radioGuilty;
   @FXML private RadioButton radioNotGuilty;
 
   @FXML
   private void initialize() {
     // Bind timer display to the game state countdown
-    // lblTimer
-    //     .textProperty()
-    //     .bind(GameStateContext.CountdownTask.timeLeftProperty().asString("%d seconds left"));
+    lblTimer
+        .textProperty()
+        .bind(GameStateContext.CountdownTask.timeLeftProperty().asString("%d seconds left"));
+
+    GameStateContext.gameState = GameStateContext.GameState.GUESSING;
   }
 
   @FXML
@@ -56,6 +59,11 @@ public class VerdictController {
       alert.showAndWait();
       return;
     }
+
+    // Update game state to reflect that a verdict has been given
+    GameStateContext.gameState = GameStateContext.GameState.VERDICT_GIVEN;
+    // Stop the timer as the game is concluding
+    GameStateContext.CountdownTask.setTimerRunning(false);
 
     String verdict = radioGuilty.isSelected() ? "Guilty" : "Not Guilty";
     ApiProxyConfig config;
@@ -88,6 +96,7 @@ public class VerdictController {
       alert.setHeaderText(null);
       alert.setContentText(responseMessage.getContent());
       alert.showAndWait();
+      GameStateContext.CountdownTask.restartGame();
     } catch (ApiProxyException e) {
       e.printStackTrace();
       return;

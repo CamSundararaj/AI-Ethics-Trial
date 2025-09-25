@@ -62,7 +62,7 @@ public class RoomController {
 
     // Start the game timer if it's not already running
     if (!GameStateContext.timerRunning) {
-      GameStateContext.timerRunning = true;
+      GameStateContext.CountdownTask.setTimerRunning(true);
       GameStateContext.CountdownTask.main(new String[0]);
     }
 
@@ -164,12 +164,16 @@ public class RoomController {
 
   @FXML
   private void goToVerdict(ActionEvent e) throws IOException {
+    // if (!GameStateContext.everyoneWasAskedQuestion()) {
+    //   notSpokenToEveryoneWarning();
+    //   return;
+    // }
     FXMLLoader loader = new FXMLLoader();
-      loader.setLocation(getClass().getResource("/fxml/" + "verdict" + ".fxml"));
-      Parent root = loader.load();
-      Stage stage = (Stage) ((Node) e.getSource()).getScene().getWindow();
-      stage.setScene(new Scene(root));
-      stage.show();
+    loader.setLocation(getClass().getResource("/fxml/" + "verdict" + ".fxml"));
+    Parent root = loader.load();
+    Stage stage = (Stage) ((Node) e.getSource()).getScene().getWindow();
+    stage.setScene(new Scene(root));
+    stage.show();
   }
 
   private void notSpokenToEveryoneWarning() {

@@ -41,13 +41,13 @@ import nz.ac.auckland.se206.prompts.PromptEngineering;
 public class GameStateContext {
 
   /** Duration of the questioning phase in seconds */
-  private static final Integer QUESTION_TIME = 300;
+  private static final Integer QUESTION_TIME = 5;
 
   /** Duration of the verdict selection phase in seconds */
-  private static final Integer GUESSING_TIME = 60;
+  private static final Integer GUESSING_TIME = 5;
 
   /** Observable property tracking remaining time in current phase */
-  private static IntegerProperty timeLeft = new SimpleIntegerProperty(QUESTION_TIME);
+  private static IntegerProperty timeLeft = new SimpleIntegerProperty(QUESTION_TIME + GUESSING_TIME);
 
   /** Flag indicating whether the countdown timer is currently active */
   public static boolean timerRunning = false;
@@ -70,6 +70,8 @@ public class GameStateContext {
     GAME_STARTED,
     /** Final state where players must choose a verdict within the time limit */
     GUESSING,
+    /** State indicating that a verdict has been given */
+    VERDICT_GIVEN
   }
 
   public static GameCharacter artificialDefendant =
@@ -148,77 +150,108 @@ public class GameStateContext {
             Platform.runLater(
                 () -> {
                   // Update UI on the JavaFX Application Thread
-                  if (timeLeft.get() > 0) {
+                  if (timeLeft.get() > 0 && timerRunning) {
                     timeLeft.set(timeLeft.get() - 1);
                   }
-                  if (timeLeft.get() <= 0) {
-                    FXMLLoader loader = new FXMLLoader();
-                    loader.setLocation(App.class.getResource("/fxml/room.fxml"));
-                    try {
-                      Parent root = loader.load();
-                      App.primaryStage.setScene(new Scene(root));
-                    } catch (IOException e) {
-                      e.printStackTrace();
-                    }
-                    // Skip past chance to guess if not all characters were asked a question
-                    if (!everyoneWasAskedQuestion()) {
-                      GameStateContext.setState(GameState.GUESSING);
-                    }
-
+                  if (timeLeft.get() == GUESSING_TIME) {
                     if (gameState == GameState.GAME_STARTED) {
                       // Transition to guessing phase
                       GameStateContext.setState(GameState.GUESSING);
-                      timeLeft.set(GUESSING_TIME); // Reset countdown time for guessing phase
-
-                      // Update the UI labels for the new state
-                      RoomController.updateCurrentInstanceLabels();
-                    } else if (gameState == GameState.GUESSING) {
-                      // Time's up - end the game and show result
-
-                      // Shutdown the scheduler first to prevent further executions
-                      if (scheduler != null && !scheduler.isShutdown()) {
-                        scheduler.shutdown();
-                      }
-
-                      // Reset game state after shutting down timer
-                      gameState = GameState.GAME_STARTED;
-                      timerRunning = false;
-                      correctVerdict = "Guilty";
-                      chatCompletionRequestArtificialDefendant = null;
-                      chatCompletionRequestHumanWitness = null;
-                      chatCompletionRequestArtificialWitness = null;
-
-                      Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                      alert.setTitle("Time's Up!");
-                      alert.setHeaderText(null);
-                      if (everyoneWasAskedQuestion()) {
-                        alert.setContentText(
-                            "You ran out of time to give a verdict. The correct verdict was: "
-                                + correctVerdict
-                                + "\n Click OK to continue.");
-                      } else {
+                      if (!everyoneWasAskedQuestion()) {
+                        if (scheduler != null && !scheduler.isShutdown()) {
+                          scheduler.shutdown();
+                        }
+                        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                        alert.setTitle("Time's Up!");
+                        alert.setHeaderText(null);
                         alert.setContentText(
                             "You ran out of time, and did not interrogate everyone. You must talk"
                                 + " with both witnesses and the defendant to have chosen a verdict."
                                 + " The correct verdict was: "
                                 + correctVerdict
                                 + "\n Click OK to continue.");
+                        alert.showAndWait();
+                        restartGame();
+                        return;
                       }
+                    }
+                    // Switch to verdict screen if not already there
+                    if (!App.primaryStage.getScene().getRoot().getId().equals("verdict")) {
+                      kickToRoom("verdict");
+                    }
+
+                    // Update the UI labels for the new state
+                    RoomController.updateCurrentInstanceLabels();
+                  }
+
+                  if (timeLeft.get() <= 0) {
+                    // Shutdown the scheduler first to prevent further executions
+                    if (scheduler != null && !scheduler.isShutdown()) {
+                      scheduler.shutdown();
+                    }
+                    if (gameState == GameState.GUESSING) {
+
+                      Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                      alert.setTitle("Time's Up!");
+                      alert.setHeaderText(null);
+
+                      alert.setContentText(
+                          "You ran out of time to give a verdict. The correct verdict was: "
+                              + correctVerdict
+                              + "\n Click OK to continue.");
 
                       alert.showAndWait();
 
+                      kickToRoom("room");
                       // Restart the game after user dismisses the alert
-                      timeLeft.set(QUESTION_TIME);
-                      try {
-                        App.setRoot("room");
-                      } catch (IOException e) {
-                        e.printStackTrace();
-                      }
+                      restartGame();
                     }
                   }
                 });
           };
       scheduler.scheduleAtFixedRate(task, 0, 1, TimeUnit.SECONDS);
+    }
+
+    public static void resetGameState() {
+      gameState = GameState.GAME_STARTED;
+      timerRunning = false;
+      correctVerdict = "Guilty";
+      chatCompletionRequestArtificialDefendant = null;
+      chatCompletionRequestHumanWitness = null;
+      chatCompletionRequestArtificialWitness = null;
+      for (GameCharacter character :
+          new GameCharacter[] {artificialDefendant, artificialWitness, humanWitness}) {
+        character.setHasBeenAskedQuestion(false);
+        character.setHasDoneFlashback(false);
+      }
+    }
+
+    public static void kickToRoom(String roomFxml) {
+      FXMLLoader loader = new FXMLLoader();
+      loader.setLocation(App.class.getResource("/fxml/" + roomFxml + ".fxml"));
+      try {
+        Parent root = loader.load();
+        App.primaryStage.setScene(new Scene(root));
+      } catch (IOException e) {
+        e.printStackTrace();
+      }
+    }
+
+    public static void setTimerRunning(boolean value) {
+      timerRunning = value;
+    }
+
+    public static void restartGame() {
+      resetGameState();
+      kickToRoom("room");
+      timeLeft.set(QUESTION_TIME + GUESSING_TIME);
+      if (!timerRunning) {
+        startTimer();
+      }
+    }
+
+    public static void startTimer() {
+      timerRunning = true;
     }
 
     /**
@@ -233,7 +266,7 @@ public class GameStateContext {
       timerRunning = false;
       Platform.runLater(
           () -> {
-            timeLeft.set(QUESTION_TIME);
+            timeLeft.set(QUESTION_TIME + GUESSING_TIME);
           });
     }
 
