@@ -231,7 +231,16 @@ public class HumanWitnessMemoryController {
         return;
       }
 
-      // Any 4-digit code works - phone unlocked!
+      // Check if the code is correct (must be 1308 - the birthday date 13th of August)
+      if (!code.equals("1308")) {
+        lblPhoneError.setText("Incorrect code. Try again.");
+        lblPhoneError.setVisible(true);
+        txtPhoneCode.clear();
+        txtPhoneCode.requestFocus();
+        return;
+      }
+
+      // Correct code entered - phone unlocked!
       GameStateContext.humanWitness.setHasUsedInteractable();
 
       // Hide phone interface and show messages

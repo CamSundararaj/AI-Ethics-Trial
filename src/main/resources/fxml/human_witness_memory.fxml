@@ -28,7 +28,7 @@
       </Label>
       
       <!-- Centered Phone Unlock Interface (replaces simple button) -->
-      <Rectangle fill="#2c3e50" height="120.0" layoutX="170.0" layoutY="140.0" stroke="#34495e" strokeWidth="3.0" width="180.0" />
+      <Rectangle fill="#2c3e50" height="130.0" layoutX="170.0" layoutY="140.0" stroke="#34495e" strokeWidth="3.0" width="180.0" />
       <Label layoutX="210.0" layoutY="150.0" text="📱 Phone Found" textFill="#ecf0f1">
          <font>
             <Font name="System Bold" size="14.0" />
@@ -40,10 +40,10 @@
          </font>
       </Label>
       <TextField fx:id="txtPhoneCode" layoutX="195.0" layoutY="195.0" prefHeight="25.0" prefWidth="130.0" promptText="0000" onAction="#unlockPhone" style="-fx-alignment: center; -fx-font-size: 18px; -fx-font-weight: bold; -fx-background-color: #34495e; -fx-text-fill: #ecf0f1; -fx-border-color: #7f8c8d; -fx-border-width: 2px;" />
-      <Button fx:id="btnUnlock" layoutX="220.0" layoutY="230.0" mnemonicParsing="false" onAction="#unlockPhone" prefHeight="25.0" prefWidth="80.0" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;" text="Unlock" />
+      <Button fx:id="btnUnlock" layoutX="220.0" layoutY="240.0" mnemonicParsing="false" onAction="#unlockPhone" prefHeight="25.0" prefWidth="80.0" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;" text="Unlock" />
       
       <!-- Error message for wrong attempts -->
-      <Label fx:id="lblPhoneError" layoutX="180.0" layoutY="265.0" text="" textFill="#e74c3c" visible="false">
+      <Label fx:id="lblPhoneError" layoutX="180.0" layoutY="275.0" text="" textFill="#e74c3c" visible="false">
          <font>
             <Font size="10.0" />
          </font>
