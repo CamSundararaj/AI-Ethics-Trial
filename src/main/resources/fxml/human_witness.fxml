@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="430.0" prefWidth="807.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.HumanWitnessController">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="440.0" prefWidth="807.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.HumanWitnessController">
    <children>
       <Label layoutX="337.0" layoutY="25.0" text="Human Witness">
          <font>
@@ -17,14 +17,15 @@
          </font></Label>
       <Button fx:id="btnGoBack" layoutX="662.0" layoutY="26.0" mnemonicParsing="false" onAction="#goBack" text="Back to Courtroom" />
       <TextArea fx:id="txtOutput" layoutX="497.0" layoutY="69.0" prefHeight="303.0" prefWidth="282.0" wrapText="true" />
-      <TextField fx:id="txtInput" layoutX="337.0" layoutY="387.0" prefHeight="25.0" prefWidth="384.0" promptText="Ask your question..." onAction="#sendMessage" />
+      <TextField fx:id="txtInput" layoutX="337.0" layoutY="387.0" onAction="#sendMessage" prefHeight="25.0" prefWidth="384.0" promptText="Ask your question..." />
       <Button fx:id="btnSend" layoutX="737.0" layoutY="387.0" mnemonicParsing="false" onAction="#sendMessage" text="Ask" />
       <ImageView fx:id="imgBox" fitHeight="303.0" fitWidth="528.0" layoutX="31.0" layoutY="70.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../images/humanflash1.png" />
          </image>
       </ImageView>
-      <Label fx:id="lblTimer" layoutX="31.0" layoutY="391.0" prefHeight="17.0" prefWidth="163.0" text="" />
+      <Label fx:id="lblTimer" layoutX="31.0" layoutY="418.0" prefHeight="17.0" prefWidth="485.0" text="" />
       <Button fx:id="btnNextSlide" layoutX="258.0" layoutY="387.0" mnemonicParsing="false" onAction="#nextSlide" text="Next Slide" />
+      <Label layoutX="345.0" layoutY="417.0" text="Final 60 seconds can only be used to give the verdict. " />
    </children>
 </Pane>

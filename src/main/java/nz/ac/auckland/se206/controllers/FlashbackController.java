@@ -29,7 +29,7 @@ public class FlashbackController {
   private void handleNextSlide(ActionEvent event) {
     imgBox.setImage(new Image(character.getImagePaths()[1]));
     btnNextSlide.setDisable(true);
-    character.setHasDoneFlashback();
+    character.setHasDoneFlashback(true);
   }
 
   /**

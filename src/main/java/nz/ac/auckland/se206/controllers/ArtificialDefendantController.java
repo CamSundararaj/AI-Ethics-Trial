@@ -80,8 +80,10 @@ public class ArtificialDefendantController {
     // Bind timer display to the game state countdown
     lblTimer
         .textProperty()
-        .bind(GameStateContext.CountdownTask.timeLeftProperty().asString("%d seconds left"));
-
+        .bind(
+            GameStateContext.CountdownTask.timeLeftProperty()
+                .asString(
+                    "%d seconds left"));
     // Initialize API configuration and chat requests
     ApiProxyConfig config;
     try {
@@ -146,7 +148,7 @@ public class ArtificialDefendantController {
     txtInput.clear();
 
     // Mark that the defendant has been asked a question
-    GameStateContext.artificialDefendant.setHasBeenAskedQuestion();
+    GameStateContext.artificialDefendant.setHasBeenAskedQuestion(true);
 
     // Process AI response asynchronously to avoid blocking UI
     Task<Void> task =

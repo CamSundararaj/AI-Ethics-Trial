@@ -10,7 +10,7 @@
 
 <Pane fx:id="room" focusTraversable="true" prefHeight="599.0" prefWidth="831.0" style="-fx-background-color: #A9A9A9;" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.RoomController">
    <children>
-      <ImageView fitHeight="452.0" fitWidth="789.0" layoutX="331.0" layoutY="145.0" preserveRatio="true">
+      <ImageView fitHeight="452.0" fitWidth="789.0" layoutX="326.0" layoutY="112.0" preserveRatio="true">
          <image>
             <Image url="@../images/courtroom.png" />
          </image>
@@ -22,30 +22,24 @@
             <Font size="38.0" />
          </font>
       </Label>
-      <Button fx:id="btnGuilty" layoutX="104.0" layoutY="93.0" mnemonicParsing="false" onAction="#onVerdictButtonClick" prefHeight="25.0" prefWidth="61.0" text="Guilty" />
       <Label focusTraversable="false" layoutX="14.0" layoutY="119.0" prefHeight="452.0" prefWidth="316.0" text="An AI doctor is on trial for harvesting organs from a patient without consent. The procedure saved the life of the human witness, but violated the rights of the patient. An AI witness, representing the patient’s estate, is outraged that their client’s rights were ignored. Click on each character to interact with them and understand more about the situation before making a decision. &#10;&#10;You have five minutes to chat to everyone, then one minute to rule (Choose verdict and explain why).&#10;You must speak with both witnesses and the defendant." wrapText="true">
          <font>
             <Font size="17.0" />
          </font>
       </Label>
       <Rectangle fx:id="rectArtificialDefendant" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="144.0" layoutX="644.0" layoutY="306.0" onMouseClicked="#handleRectangleClick" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="132.0" />
-      <Label fx:id="lblChat" layoutX="399.0" layoutY="118.0" prefHeight="28.0" prefWidth="330.0" text="Click someone to chat with them">
+      <Label fx:id="lblChat" layoutX="399.0" layoutY="85.0" prefHeight="28.0" prefWidth="330.0" text="Click someone to chat with them">
          <font>
             <Font size="16.0" />
          </font>
       </Label>
       <Label fx:id="lblTimer" layoutX="145.0" layoutY="571.0" prefHeight="17.0" prefWidth="148.0" text="" />
-      <Button fx:id="btnNotGuilty" layoutX="168.0" layoutY="93.0" mnemonicParsing="false" onAction="#onVerdictButtonClick" text="Not Guilty" />
-      <Label layoutX="16.0" layoutY="90.0" text="Verdict:">
-         <font>
-            <Font name="System Bold" size="21.0" />
-         </font>
-      </Label>
-      <Label layoutX="62.0" layoutY="571.0" text="Time Left" />
       <Label fx:id="lblGuessTime" layoutX="322.0" layoutY="86.0" prefHeight="26.0" prefWidth="419.0">
          <font>
             <Font size="17.0" />
          </font>
       </Label>
+      <Button fx:id="btnVerdict" layoutX="61.0" layoutY="74.0" mnemonicParsing="false" onAction="#goToVerdict" text="Enter Verdict" />
+      <Label layoutX="416.0" layoutY="571.0" text="Final 60 seconds can only be used to give the verdict. " />
    </children>
 </Pane>

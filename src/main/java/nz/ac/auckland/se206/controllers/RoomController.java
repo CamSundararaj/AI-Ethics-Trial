@@ -40,17 +40,10 @@ public class RoomController {
   /** Rectangle representing the artificial witness character */
   @FXML private Rectangle rectArtificialWitness;
 
-  /** Button for submitting a "Guilty" verdict */
-  @FXML private Button btnGuilty;
-
-  /** Button for submitting a "Not Guilty" verdict */
-  @FXML private Button btnNotGuilty;
-
   /** Label displaying the main countdown timer */
   @FXML private Label lblTimer;
 
-  /** Label displaying phase-specific instructions during verdict selection */
-  @FXML private Label lblGuessTime;
+  @FXML private Button btnVerdict;
 
   /** Static reference to current instance for external state updates */
   private static RoomController currentInstance;
@@ -66,48 +59,16 @@ public class RoomController {
 
     // Start the game timer if it's not already running
     if (!GameStateContext.timerRunning) {
-      GameStateContext.timerRunning = true;
+      GameStateContext.CountdownTask.setTimerRunning(true);
       GameStateContext.CountdownTask.main(new String[0]);
     }
 
-    // Configure UI label bindings
-    updateLabelBindings();
     lblTimer
         .textProperty()
-        .bind(GameStateContext.CountdownTask.timeLeftProperty().asString("%d seconds left"));
-  }
-
-  /**
-   * Updates the label bindings based on the current game state. Configures different display text
-   * for questioning vs verdict phases.
-   */
-  private void updateLabelBindings() {
-    if (GameStateContext.gameState.equals(GameStateContext.GameState.GUESSING)) {
-      // During verdict phase: show urgent countdown message
-      lblGuessTime.textProperty().unbind();
-      lblGuessTime
-          .textProperty()
-          .bind(
-              GameStateContext.CountdownTask.timeLeftProperty()
-                  .asString("%d seconds left to choose a verdict!"));
-    } else {
-      // During questioning phase: hide verdict instructions
-      lblGuessTime.textProperty().unbind();
-      lblGuessTime.setText("");
-    }
-  }
-
-  /**
-   * Static method to update label bindings from external classes. Used by GameStateContext to
-   * update UI when state changes occur.
-   */
-  public static void updateCurrentInstanceLabels() {
-    if (currentInstance != null) {
-      javafx.application.Platform.runLater(
-          () -> {
-            currentInstance.updateLabelBindings();
-          });
-    }
+        .bind(
+            GameStateContext.CountdownTask.timeLeftProperty()
+                .asString(
+                    "%d seconds left"));
   }
 
   /**
@@ -131,18 +92,18 @@ public class RoomController {
     // Navigate to the appropriate character interaction screen
     switch (rectangleId) {
       case "rectArtificialDefendant":
-        openNewScene(GameStateContext.artificialDefendant, event);
+        openCharacterScene(GameStateContext.artificialDefendant, event);
         break;
       case "rectArtificialWitness":
-        openNewScene(GameStateContext.artificialWitness, event);
+        openCharacterScene(GameStateContext.artificialWitness, event);
         break;
       case "rectHumanWitness":
-        openNewScene(GameStateContext.humanWitness, event);
+        openCharacterScene(GameStateContext.humanWitness, event);
         break;
     }
   }
 
-  private void openNewScene(GameCharacter character, MouseEvent e) throws IOException {
+  private void openCharacterScene(GameCharacter character, MouseEvent e) throws IOException {
     if (!character.getHasDoneFlashback()) {
       FXMLLoader loader = new FXMLLoader();
       loader.setLocation(getClass().getResource("/fxml/flashback.fxml"));
@@ -166,36 +127,18 @@ public class RoomController {
     }
   }
 
-  /**
-   * Handles verdict button clicks (Guilty/Not Guilty). Stops the timer, resets game state, and
-   * displays the appropriate result message based on whether the player chose correctly.
-   *
-   * @param event the action event from clicking a verdict button
-   */
   @FXML
-  private void onVerdictButtonClick(ActionEvent event) {
-    // Send warning to ask everyone a question if there is still time remaining
+  private void goToVerdict(ActionEvent e) throws IOException {
     if (!GameStateContext.everyoneWasAskedQuestion()) {
       notSpokenToEveryoneWarning();
       return;
     }
-
-    // Clear verdict instructions and stop timer
-    lblGuessTime.textProperty().unbind();
-    lblGuessTime.setText("");
-
-    // Stop the current timer before resetting game state
-    GameStateContext.CountdownTask.resetTimer();
-    GameStateContext.resetGameState();
-
-    // Check if the selected verdict matches the correct answer
-    if ((event.getSource() == btnGuilty && GameStateContext.correctVerdict.equals("Guilty"))
-        || (event.getSource() == btnNotGuilty
-            && GameStateContext.correctVerdict.equals("Not Guilty"))) {
-      onCorrectVerdict();
-    } else {
-      onIncorrectVerdict();
-    }
+    FXMLLoader loader = new FXMLLoader();
+    loader.setLocation(getClass().getResource("/fxml/" + "verdict" + ".fxml"));
+    Parent root = loader.load();
+    Stage stage = (Stage) ((Node) e.getSource()).getScene().getWindow();
+    stage.setScene(new Scene(root));
+    stage.show();
   }
 
   private void notSpokenToEveryoneWarning() {
