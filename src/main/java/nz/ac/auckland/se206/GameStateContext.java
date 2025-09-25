@@ -222,8 +222,8 @@ public class GameStateContext {
                     }
                     // Switch to verdict screen if not already there - but only if everyone was
                     // asked
-                    if (everyoneWasAskedQuestion()
-                        && !App.primaryStage.getScene().getRoot().getId().equals("verdict")) {
+                    String currentRootId = App.primaryStage.getScene().getRoot().getId();
+                    if (everyoneWasAskedQuestion() && !"verdict".equals(currentRootId)) {
                       kickToRoom("verdict");
                     }
                   }
@@ -522,7 +522,6 @@ public class GameStateContext {
       // Add the AI response to the conversation history
       chatCompletionRequest.addMessage(result.getChatMessage());
 
-      // TODO: Uncomment when text-to-speech is implemented
       // TextToSpeech.speak(result.getChatMessage().getContent());
 
       return result.getChatMessage();
