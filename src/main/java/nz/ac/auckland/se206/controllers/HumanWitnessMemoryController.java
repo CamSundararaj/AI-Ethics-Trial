@@ -290,6 +290,9 @@ public class HumanWitnessMemoryController {
     appendChatMessage(userMessage);
 
     // Mark that the witness has been asked a question
+    if (!GameStateContext.humanWitness.getHasBeenAskedQuestion()) {
+      GameStateContext.humanWitness.setHasBeenAskedQuestion(true);
+    }
     GameStateContext.humanWitness.setHasBeenAskedQuestion(true);
 
     // Process AI response asynchronously to avoid blocking UI

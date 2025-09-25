@@ -220,8 +220,10 @@ public class GameStateContext {
                         return;
                       }
                     }
-                    // Switch to verdict screen if not already there
-                    if (!App.primaryStage.getScene().getRoot().getId().equals("verdict")) {
+                    // Switch to verdict screen if not already there - but only if everyone was
+                    // asked
+                    if (everyoneWasAskedQuestion()
+                        && !App.primaryStage.getScene().getRoot().getId().equals("verdict")) {
                       kickToRoom("verdict");
                     }
                   }
