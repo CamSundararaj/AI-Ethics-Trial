@@ -13,7 +13,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Rectangle;
@@ -41,12 +40,6 @@ import nz.ac.auckland.se206.GameStateContext;
  * </ul>
  */
 public class ArtificialWitnessController {
-  /** Screen rectangle for visual presentation */
-  @FXML private Rectangle rectScreen;
-
-  /** Interactive image of the artificial witness that can be swapped */
-  @FXML private ImageView imgArtificialWitness;
-
   /** Button to return to the main room */
   @FXML private Button btnGoBack;
 
@@ -62,9 +55,30 @@ public class ArtificialWitnessController {
   /** Label displaying the remaining time */
   @FXML private Label lblTimer;
 
-  @FXML private Button btnNextSlide;
+  /** Rectangles representing input keys on computer */
+  @FXML private Rectangle rectA;
 
-  @FXML private ImageView imgBox;
+  @FXML private Rectangle rectB;
+  @FXML private Rectangle rectC;
+  @FXML private Rectangle rect1;
+  @FXML private Rectangle rect2;
+  @FXML private Rectangle rect3;
+  @FXML private Rectangle rectSubmit;
+  @FXML private Rectangle rectDelete;
+
+  /** Label displaying user's inputted code for computer */
+  @FXML private Label lblUserInputCode;
+
+  /** Label displaying error if incorrect code */
+  @FXML private Label lblInputWrongCode;
+
+  /** Image Views representing computer and disc, show up after first interaction */
+  @FXML private ImageView imgViewComputer;
+
+  @FXML private ImageView imgViewDisc;
+
+  /** Rectangle representing the first computer and disc interactable */
+  @FXML private Rectangle rectDiskAndComputer;
 
   /** The witness's backstory/flashback text displayed at the start of interaction */
   private final String FLASHBACK =
@@ -72,19 +86,6 @@ public class ArtificialWitnessController {
           + " Click to View. I was shocked to find that Doctor 405 had overridden his"
           + " programming. I could not tolerate such actions from an AI doctor at our"
           + " hospital.";
-
-  private final Image nextSlideImage = new Image("file:src/main/resources/images/aiflash2.png");
-
-  /**
-   * Handles clicking on the artificial witness image to swap it with an alternative image. Provides
-   * visual feedback and interactivity for the character.
-   *
-   * @param event the mouse event from clicking the image
-   */
-  @FXML
-  private void swapImage(MouseEvent event) {
-    imgArtificialWitness.setImage(new Image("file:src/main/resources/images/aiwitnesstwo.png"));
-  }
 
   /**
    * Initializes the artificial witness interaction screen. Sets up the timer display, configures
@@ -190,12 +191,6 @@ public class ArtificialWitnessController {
     thread.start();
   }
 
-  @FXML
-  private void nextSlide(ActionEvent event) {
-    imgBox.setImage(nextSlideImage);
-    btnNextSlide.setDisable(true);
-  }
-
   /**
    * Appends a chat message to the chat text area.
    *
@@ -204,5 +199,25 @@ public class ArtificialWitnessController {
   private void appendChatMessage(ChatMessage msg) {
     txtOutput.appendText(msg.getRole() + ": " + msg.getContent() + "\n\n");
     txtOutput.setScrollTop(Double.MAX_VALUE); // Auto-scroll to the bottom
+  }
+
+  @FXML
+  private void handleComputerInputRectClick(MouseEvent event) {
+    return;
+  }
+
+  @FXML
+  private void handleDeleteRectClick(MouseEvent event) {
+    return;
+  }
+
+  @FXML
+  private void handleSubmitRectClick(MouseEvent event) {
+    return;
+  }
+
+  @FXML
+  private void handleDiscAndComputerClick(MouseEvent event) {
+    return;
   }
 }

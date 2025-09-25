@@ -74,5 +74,26 @@
             <Image url="@../images/aiwitnessmemoryinputcomputer.png" />
          </image>
       </ImageView>
+      
+      <!-- Error message for wrong attempts -->
+      <Label fx:id="lblInputWrongCode" layoutX="625.0" layoutY="303.0" prefHeight="16.0" prefWidth="60.0" text="" textFill="#e74c3c">
+         <font>
+            <Font size="11.0" />
+         </font>
+      </Label>
+      <Label fx:id="lblUserInputCode" layoutX="650.0" layoutY="155.0">
+         <font>
+            <Font size="31.0" />
+         </font>
+      </Label>
+      <Rectangle fx:id="rectA" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="46.0" layoutX="555.0" layoutY="203.0" onMouseClicked="#handleComputerInputRectClick" stroke="TRANSPARENT" strokeType="INSIDE" width="48.0" />
+      <Rectangle fx:id="rectB" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="46.0" layoutX="611.0" layoutY="203.0" onMouseClicked="#handleComputerInputRectClick" stroke="TRANSPARENT" strokeType="INSIDE" width="41.0" />
+      <Rectangle fx:id="rectC" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="46.0" layoutX="663.0" layoutY="203.0" onMouseClicked="#handleComputerInputRectClick" stroke="TRANSPARENT" strokeType="INSIDE" width="41.0" />
+      <Rectangle fx:id="rect1" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="46.0" layoutX="552.0" layoutY="254.0" onMouseClicked="#handleComputerInputRectClick" stroke="TRANSPARENT" strokeType="INSIDE" width="48.0" />
+      <Rectangle fx:id="rect2" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="46.0" layoutX="608.0" layoutY="254.0" onMouseClicked="#handleComputerInputRectClick" stroke="TRANSPARENT" strokeType="INSIDE" width="48.0" />
+      <Rectangle fx:id="rect3" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="46.0" layoutX="659.0" layoutY="254.0" onMouseClicked="#handleComputerInputRectClick" stroke="TRANSPARENT" strokeType="INSIDE" width="48.0" />
+      <Rectangle fx:id="rectSubmit" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="30.0" layoutX="722.0" layoutY="254.0" onMouseClicked="#handleSubmitRectClick" stroke="TRANSPARENT" strokeType="INSIDE" width="48.0" />
+      <Rectangle fx:id="rectDelete" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="30.0" layoutX="722.0" layoutY="211.0" onMouseClicked="#handleDeleteRectClick" stroke="TRANSPARENT" strokeType="INSIDE" width="48.0" />
+      <Rectangle fx:id="rectDiskAndComputer" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="148.0" layoutX="140.0" layoutY="155.0" onMouseClicked="#handleDiscAndComputerClick" stroke="TRANSPARENT" strokeType="INSIDE" width="126.0" />
    </children>
 </Pane>
