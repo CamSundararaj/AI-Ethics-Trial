@@ -41,13 +41,14 @@ import nz.ac.auckland.se206.prompts.PromptEngineering;
 public class GameStateContext {
 
   /** Duration of the questioning phase in seconds */
-  private static final Integer QUESTION_TIME = 5;
+  private static final Integer QUESTION_TIME = 300;
 
   /** Duration of the verdict selection phase in seconds */
-  private static final Integer GUESSING_TIME = 5;
+  private static final Integer GUESSING_TIME = 60;
 
   /** Observable property tracking remaining time in current phase */
-  private static IntegerProperty timeLeft = new SimpleIntegerProperty(QUESTION_TIME + GUESSING_TIME);
+  private static IntegerProperty timeLeft =
+      new SimpleIntegerProperty(QUESTION_TIME + GUESSING_TIME);
 
   /** Flag indicating whether the countdown timer is currently active */
   public static boolean timerRunning = false;
@@ -214,7 +215,6 @@ public class GameStateContext {
 
     public static void resetGameState() {
       gameState = GameState.GAME_STARTED;
-      timerRunning = false;
       correctVerdict = "Guilty";
       chatCompletionRequestArtificialDefendant = null;
       chatCompletionRequestHumanWitness = null;

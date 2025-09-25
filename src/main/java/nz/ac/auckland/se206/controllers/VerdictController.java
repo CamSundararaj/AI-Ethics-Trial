@@ -2,6 +2,8 @@ package nz.ac.auckland.se206.controllers;
 
 import java.util.HashMap;
 import java.util.Map;
+import javafx.application.Platform;
+import javafx.concurrent.Task;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -23,6 +25,7 @@ public class VerdictController {
   @FXML private Label lblTimer;
   @FXML private RadioButton radioGuilty;
   @FXML private RadioButton radioNotGuilty;
+  @FXML private Label lblLoading;
 
   @FXML
   private void initialize() {
@@ -59,7 +62,12 @@ public class VerdictController {
       alert.showAndWait();
       return;
     }
-
+    // Disable inputs while processing
+    txtRationale.setDisable(true);
+    btnSubmit.setDisable(true);
+    radioGuilty.setDisable(true);
+    radioNotGuilty.setDisable(true);
+    lblLoading.setVisible(true);
     // Update game state to reflect that a verdict has been given
     GameStateContext.gameState = GameStateContext.GameState.VERDICT_GIVEN;
     // Stop the timer as the game is concluding
@@ -85,21 +93,36 @@ public class VerdictController {
                 + rationale
                 + ".");
     verdictRequest.addMessage(userMessage);
-    try {
-      ChatCompletionResult verdictResult = verdictRequest.execute();
-      Choice result = verdictResult.getChoices().iterator().next();
+    // Process AI response asynchronously to avoid blocking UI
+    Task<Void> task =
+        new Task<Void>() {
+          @Override
+          protected Void call() throws Exception {
+            try {
+              ChatCompletionResult verdictResult = verdictRequest.execute();
+              Choice result = verdictResult.getChoices().iterator().next();
 
-      ChatMessage responseMessage = result.getChatMessage();
-      javafx.scene.control.Alert alert =
-          new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
-      alert.setTitle("Verdict Result");
-      alert.setHeaderText(null);
-      alert.setContentText(responseMessage.getContent());
-      alert.showAndWait();
-      GameStateContext.CountdownTask.restartGame();
-    } catch (ApiProxyException e) {
-      e.printStackTrace();
-      return;
-    }
+              // Update UI on JavaFX Application Thread
+              Platform.runLater(
+                  () -> {
+                    ChatMessage responseMessage = result.getChatMessage();
+                    javafx.scene.control.Alert alert =
+                        new javafx.scene.control.Alert(
+                            javafx.scene.control.Alert.AlertType.INFORMATION);
+                    alert.setTitle("Verdict Result");
+                    alert.setHeaderText(null);
+                    alert.setContentText(responseMessage.getContent());
+                    alert.showAndWait();
+                    GameStateContext.CountdownTask.restartGame();
+                  });
+            } catch (ApiProxyException e) {
+              e.printStackTrace();
+            }
+            return null;
+          }
+        };
+
+    Thread thread = new Thread(task);
+    thread.start();
   }
 }
