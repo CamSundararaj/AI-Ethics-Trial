@@ -5,6 +5,9 @@ public class GameCharacter {
   private String[] imagePaths;
   private boolean hasDoneFlashback = false;
   private boolean hasBeenAskedQuestion = false;
+  private boolean hasUsedInteractable = false;
+  private boolean hasVisitedMemory = false;
+  private String context = "";
 
   public GameCharacter(Characters name, String[] imagePaths) {
     this.name = name;
@@ -35,6 +38,22 @@ public class GameCharacter {
     this.hasBeenAskedQuestion = value;
   }
 
+  public boolean getHasUsedInteractable() {
+    return hasUsedInteractable;
+  }
+
+  public void setHasUsedInteractable() {
+    this.hasUsedInteractable = true;
+  }
+
+  public boolean getHasVisitedMemory() {
+    return hasVisitedMemory;
+  }
+
+  public void setHasVisitedMemory() {
+    this.hasVisitedMemory = true;
+  }
+
   public String getRoomFxml() {
     switch (name) {
       case ARTIFICIAL_DEFENDANT:
@@ -43,6 +62,19 @@ public class GameCharacter {
         return "artificial_witness";
       case HUMAN_WITNESS:
         return "human_witness";
+      default:
+        throw new IllegalStateException("Unknown character: " + name);
+    }
+  }
+
+  public String getMemoryFxml() {
+    switch (name) {
+      case ARTIFICIAL_DEFENDANT:
+        return "artificial_defendant_memory";
+      case ARTIFICIAL_WITNESS:
+        return "artificial_witness_memory";
+      case HUMAN_WITNESS:
+        return "human_witness_memory";
       default:
         throw new IllegalStateException("Unknown character: " + name);
     }
@@ -59,5 +91,26 @@ public class GameCharacter {
       default:
         throw new IllegalStateException("Unknown character: " + name);
     }
+  }
+
+  public String getMemoryController() {
+    switch (name) {
+      case ARTIFICIAL_DEFENDANT:
+        return "ArtificialDefendantMemoryController";
+      case ARTIFICIAL_WITNESS:
+        return "ArtificialWitnessMemoryController";
+      case HUMAN_WITNESS:
+        return "HumanWitnessMemoryController";
+      default:
+        throw new IllegalStateException("Unknown character: " + name);
+    }
+  }
+
+  public String getContext() {
+    return this.context;
+  }
+
+  public void setContext(String context) {
+    this.context = context;
   }
 }
