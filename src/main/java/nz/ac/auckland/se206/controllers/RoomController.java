@@ -43,9 +43,6 @@ public class RoomController {
   /** Label displaying the main countdown timer */
   @FXML private Label lblTimer;
 
-  /** Label displaying phase-specific instructions during verdict selection */
-  @FXML private Label lblGuessTime;
-
   @FXML private Button btnVerdict;
 
   /** Static reference to current instance for external state updates */
@@ -66,47 +63,12 @@ public class RoomController {
       GameStateContext.CountdownTask.main(new String[0]);
     }
 
-    // Configure UI label bindings
-    updateLabelBindings();
     lblTimer
         .textProperty()
         .bind(
             GameStateContext.CountdownTask.timeLeftProperty()
                 .asString(
                     "%d seconds left"));
-  }
-
-  /**
-   * Updates the label bindings based on the current game state. Configures different display text
-   * for questioning vs verdict phases.
-   */
-  private void updateLabelBindings() {
-    if (GameStateContext.gameState.equals(GameStateContext.GameState.GUESSING)) {
-      // During verdict phase: show urgent countdown message
-      lblGuessTime.textProperty().unbind();
-      lblGuessTime
-          .textProperty()
-          .bind(
-              GameStateContext.CountdownTask.timeLeftProperty()
-                  .asString("%d seconds left to choose a verdict!"));
-    } else {
-      // During questioning phase: hide verdict instructions
-      lblGuessTime.textProperty().unbind();
-      lblGuessTime.setText("");
-    }
-  }
-
-  /**
-   * Static method to update label bindings from external classes. Used by GameStateContext to
-   * update UI when state changes occur.
-   */
-  public static void updateCurrentInstanceLabels() {
-    if (currentInstance != null) {
-      javafx.application.Platform.runLater(
-          () -> {
-            currentInstance.updateLabelBindings();
-          });
-    }
   }
 
   /**

@@ -180,9 +180,6 @@ public class GameStateContext {
                     if (!App.primaryStage.getScene().getRoot().getId().equals("verdict")) {
                       kickToRoom("verdict");
                     }
-
-                    // Update the UI labels for the new state
-                    RoomController.updateCurrentInstanceLabels();
                   }
 
                   if (timeLeft.get() <= 0) {
@@ -315,9 +312,6 @@ public class GameStateContext {
     chatCompletionRequestArtificialDefendant = null;
     chatCompletionRequestHumanWitness = null;
     chatCompletionRequestArtificialWitness = null;
-
-    // Update the UI labels for the reset state
-    RoomController.updateCurrentInstanceLabels();
   }
 
   /**
