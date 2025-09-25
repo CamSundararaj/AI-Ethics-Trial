@@ -271,6 +271,7 @@ public class GameStateContext {
         character.setHasBeenAskedQuestion(false);
         character.setHasDoneFlashback(false);
         character.setHasVisitedMemory(false);
+        character.setHasUsedInteractable(false);
       }
     }
 

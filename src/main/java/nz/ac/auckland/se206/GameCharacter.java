@@ -42,8 +42,8 @@ public class GameCharacter {
     return hasUsedInteractable;
   }
 
-  public void setHasUsedInteractable() {
-    this.hasUsedInteractable = true;
+  public void setHasUsedInteractable(boolean value) {
+    this.hasUsedInteractable = value;
   }
 
   public boolean getHasVisitedMemory() {

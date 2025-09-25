@@ -232,7 +232,7 @@ public class HumanWitnessMemoryController {
       }
 
       // Correct code entered - phone unlocked!
-      GameStateContext.humanWitness.setHasUsedInteractable();
+      GameStateContext.humanWitness.setHasUsedInteractable(true);
 
       // Hide phone interface and show messages
       hidePhoneInterface();
