@@ -522,6 +522,10 @@ public class GameStateContext {
       // Add the AI response to the conversation history
       chatCompletionRequest.addMessage(result.getChatMessage());
 
+      for (ChatMessage m : chatCompletionRequest.getMessages()) {
+        System.out.println(m.getRole() + ": " + m.getContent());
+      }
+
       // TextToSpeech.speak(result.getChatMessage().getContent());
 
       return result.getChatMessage();

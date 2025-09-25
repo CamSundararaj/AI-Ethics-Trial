@@ -240,23 +240,27 @@ public class HumanWitnessMemoryController {
 
       GameStateContext.humanWitness.setHasVisitedMemory(true);
 
-      // Add a system message about the discovery
-      appendChatMessage(
+      ChatMessage unlockMessageOne =
           new ChatMessage(
               "system",
               "You successfully unlocked the phone with code "
                   + code
                   + " and discovered hidden text messages revealing the patient wanted to become an"
-                  + " organ donor."));
-
+                  + " organ donor.");
+      // Add a system message about the discovery
+      appendChatMessage(unlockMessageOne);
+      GameStateContext.chatCompletionRequestHumanWitness.addMessage(unlockMessageOne);
       // The witness reacts to the discovery
-      appendChatMessage(
+      ChatMessage unlockMessageTwo =
           new ChatMessage(
               "assistant",
-              "Oh no... you found those messages. I... I didn't want anyone to see them. He changed"
-                  + " his mind at the last minute, but I couldn't bear the thought of losing him"
-                  + " completely. I hid this from everyone because I thought it would dishonor his"
-                  + " original wishes."));
+              "Oh no... you found those messages on his phone. I... I didn't want anyone to see"
+                  + " them. He changed his mind about organ donation at the last minute, but I"
+                  + " couldn't bear the thought of losing him completely. I hid this from everyone"
+                  + " because I thought it would dishonor his original wishes.");
+
+      appendChatMessage(unlockMessageTwo);
+      GameStateContext.chatCompletionRequestHumanWitness.addMessage(unlockMessageTwo);
     }
   }
 
@@ -376,6 +380,11 @@ public class HumanWitnessMemoryController {
               GameStateContext.chatCompletionRequestHumanWitness.addMessage(contextMsg);
               GameStateContext.chatCompletionRequestHumanWitness.addMessage(historyMsg);
 
+              for (ChatMessage m :
+                  GameStateContext.chatCompletionRequestHumanWitness.getMessages()) {
+                System.out.println(m.getRole() + ": " + m.getContent());
+              }
+
               ChatMessage responseMessage =
                   GameStateContext.runGpt(
                       userMessage,
@@ -390,6 +399,7 @@ public class HumanWitnessMemoryController {
                       + "\nHuman Witness: "
                       + responseMessage.getContent();
               GameStateContext.humanWitness.setContext(structuredContext);
+              // System.out.println(structuredContext);
 
               // Update UI on JavaFX Application Thread
               Platform.runLater(
