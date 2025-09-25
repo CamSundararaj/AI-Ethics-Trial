@@ -63,9 +63,6 @@ public class HumanWitnessMemoryController {
   /** Text area to display the revealed text messages */
   @FXML private TextArea txtMessages;
 
-  /** Button to continue to regular witness room after memory interaction */
-  @FXML private Button btnContinue;
-
   /** Header label for the message box */
   @FXML private Label messageHeader;
 
@@ -102,19 +99,6 @@ public class HumanWitnessMemoryController {
       if (!msg.getRole().equals("system")) {
         appendChatMessage(msg);
       }
-    }
-
-    // Set initial state of interactable
-    if (GameStateContext.humanWitness.getHasUsedInteractable()) {
-      // Messages have been viewed - show messages, hide phone interface
-      hidePhoneInterface();
-      showMessages();
-      btnContinue.setVisible(true);
-    } else {
-      // Messages not viewed yet - show phone interface, hide messages
-      showPhoneInterface();
-      hideMessages();
-      btnContinue.setVisible(false);
     }
 
     // Add initial context message if this is the first time in memory
@@ -246,7 +230,6 @@ public class HumanWitnessMemoryController {
       // Hide phone interface and show messages
       hidePhoneInterface();
       showMessages();
-      btnContinue.setVisible(true);
 
       // Add a system message about the discovery
       appendChatMessage(
@@ -275,18 +258,6 @@ public class HumanWitnessMemoryController {
    * @param event the action event from the continue button
    * @throws IOException if there is an error loading the human witness view
    */
-  @FXML
-  private void continueToWitnessRoom(ActionEvent event) throws IOException {
-    // Load the regular human witness scene
-    FXMLLoader loader = new FXMLLoader();
-    loader.setLocation(getClass().getResource("/fxml/human_witness.fxml"));
-    Parent root = loader.load();
-
-    // Get the current stage and set the scene to regular human witness room
-    Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-    stage.setScene(new Scene(root));
-    stage.show();
-  }
 
   /**
    * Handles sending a message to the human witness. Processes user input asynchronously to avoid
