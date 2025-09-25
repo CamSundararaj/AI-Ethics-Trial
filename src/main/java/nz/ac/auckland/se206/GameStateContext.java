@@ -157,58 +157,13 @@ public class GameStateContext {
                     if (gameState == GameState.GAME_STARTED) {
                       // Transition to guessing phase
                       GameStateContext.setState(GameState.GUESSING);
-                      timeLeft.set(GUESSING_TIME); // Reset countdown time for guessing phase
-
-                      // Update the UI labels for the new state would be done here if method existed
-                      // RoomController.updateCurrentInstanceLabels();
-                    } else if (gameState == GameState.GUESSING) {
-                      // Time's up - end the game and show result
-
-                      // Shutdown the scheduler first to prevent further executions
-                      if (scheduler != null && !scheduler.isShutdown()) {
-                        scheduler.shutdown();
-                      }
-
-                      // Reset game state after shutting down timer
-                      gameState = GameState.GAME_STARTED;
-                      timerRunning = false;
-                      correctVerdict = "Guilty";
-                      chatCompletionRequestArtificialDefendant = null;
-                      chatCompletionRequestHumanWitness = null;
-                      chatCompletionRequestArtificialWitness = null;
-
-                      // Reset character states
-                      artificialDefendant =
-                          new GameCharacter(
-                              Characters.ARTIFICIAL_DEFENDANT,
-                              new String[] {
-                                "file:src/main/resources/images/doctorflash1.png",
-                                "file:src/main/resources/images/doctorflash2.png"
-                              });
-                      artificialWitness =
-                          new GameCharacter(
-                              Characters.ARTIFICIAL_WITNESS,
-                              new String[] {
-                                "file:src/main/resources/images/aiflash1.png",
-                                "file:src/main/resources/images/aiflash2.png"
-                              });
-                      humanWitness =
-                          new GameCharacter(
-                              Characters.HUMAN_WITNESS,
-                              new String[] {
-                                "file:src/main/resources/images/humanflash1.png",
-                                "file:src/main/resources/images/humanflash2.png"
-                              });
-
-                      Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                      alert.setTitle("Time's Up!");
-                      alert.setHeaderText(null);
-                      if (everyoneWasAskedQuestion()) {
-                        alert.setContentText(
-                            "You ran out of time to give a verdict. The correct verdict was: "
-                                + correctVerdict
-                                + "\n Click OK to continue.");
-                      } else {
+                      if (!everyoneWasAskedQuestion()) {
+                        if (scheduler != null && !scheduler.isShutdown()) {
+                          scheduler.shutdown();
+                        }
+                        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                        alert.setTitle("Time's Up!");
+                        alert.setHeaderText(null);
                         alert.setContentText(
                             "You ran out of time, and did not interrogate everyone. You must talk"
                                 + " with both witnesses and the defendant to have chosen a verdict."
@@ -220,10 +175,8 @@ public class GameStateContext {
                         return;
                       }
                     }
-                    // Switch to verdict screen if not already there - but only if everyone was
-                    // asked
-                    String currentRootId = App.primaryStage.getScene().getRoot().getId();
-                    if (everyoneWasAskedQuestion() && !"verdict".equals(currentRootId)) {
+                    // Switch to verdict screen if not already there
+                    if (!App.primaryStage.getScene().getRoot().getId().equals("verdict")) {
                       kickToRoom("verdict");
                     }
                   }
@@ -272,8 +225,6 @@ public class GameStateContext {
           new GameCharacter[] {artificialDefendant, artificialWitness, humanWitness}) {
         character.setHasBeenAskedQuestion(false);
         character.setHasDoneFlashback(false);
-        character.setHasVisitedMemory(false);
-        character.setHasUsedInteractable(false);
       }
     }
 
@@ -361,32 +312,6 @@ public class GameStateContext {
     chatCompletionRequestArtificialDefendant = null;
     chatCompletionRequestHumanWitness = null;
     chatCompletionRequestArtificialWitness = null;
-
-    // Reset character states
-    artificialDefendant =
-        new GameCharacter(
-            Characters.ARTIFICIAL_DEFENDANT,
-            new String[] {
-              "file:src/main/resources/images/doctorflash1.png",
-              "file:src/main/resources/images/doctorflash2.png"
-            });
-    artificialWitness =
-        new GameCharacter(
-            Characters.ARTIFICIAL_WITNESS,
-            new String[] {
-              "file:src/main/resources/images/aiflash1.png",
-              "file:src/main/resources/images/aiflash2.png"
-            });
-    humanWitness =
-        new GameCharacter(
-            Characters.HUMAN_WITNESS,
-            new String[] {
-              "file:src/main/resources/images/humanflash1.png",
-              "file:src/main/resources/images/humanflash2.png"
-            });
-
-    // Update the UI labels for the reset state would be done here if method existed
-    // RoomController.updateCurrentInstanceLabels();
   }
 
   /**
@@ -522,10 +447,7 @@ public class GameStateContext {
       // Add the AI response to the conversation history
       chatCompletionRequest.addMessage(result.getChatMessage());
 
-      for (ChatMessage m : chatCompletionRequest.getMessages()) {
-        System.out.println(m.getRole() + ": " + m.getContent());
-      }
-
+      // TODO: Uncomment when text-to-speech is implemented
       // TextToSpeech.speak(result.getChatMessage().getContent());
 
       return result.getChatMessage();
