@@ -38,6 +38,8 @@ import nz.ac.auckland.se206.GameStateContext;
  * </ul>
  */
 public class HumanWitnessMemoryController {
+  private boolean phoneUnlocked = false;
+
   /** Button to return to the main room */
   @FXML private Button btnGoBack;
 
@@ -77,8 +79,13 @@ public class HumanWitnessMemoryController {
   @FXML
   private void initialize() {
     // Mark that we've visited the memory space
-    GameStateContext.humanWitness.setHasVisitedMemory();
-
+    if (!GameStateContext.humanWitness.getHasVisitedMemory()) {
+      showPhoneInterface();
+      hideMessages();
+    } else {
+      hidePhoneInterface();
+      showMessages();
+    }
     // Bind timer display to the game state countdown
     lblTimer
         .textProperty()
@@ -230,6 +237,8 @@ public class HumanWitnessMemoryController {
       // Hide phone interface and show messages
       hidePhoneInterface();
       showMessages();
+
+      GameStateContext.humanWitness.setHasVisitedMemory();
 
       // Add a system message about the discovery
       appendChatMessage(
