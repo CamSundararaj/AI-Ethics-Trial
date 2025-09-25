@@ -212,6 +212,8 @@ public class GameStateContext {
     public static void resetGameState() {
       gameState = GameState.GAME_STARTED;
       correctVerdict = "Guilty";
+      timerRunning = false;
+      timeLeft.set(QUESTION_TIME + GUESSING_TIME);
       chatCompletionRequestArtificialDefendant = null;
       chatCompletionRequestHumanWitness = null;
       chatCompletionRequestArtificialWitness = null;
@@ -244,7 +246,6 @@ public class GameStateContext {
     public static void restartGame() {
       resetGameState();
       kickToRoom("room");
-      timeLeft.set(QUESTION_TIME + GUESSING_TIME);
       if (!timerRunning) {
         startTimer();
       }
