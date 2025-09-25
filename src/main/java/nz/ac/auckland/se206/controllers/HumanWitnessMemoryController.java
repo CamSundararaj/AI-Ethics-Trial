@@ -238,7 +238,7 @@ public class HumanWitnessMemoryController {
       hidePhoneInterface();
       showMessages();
 
-      GameStateContext.humanWitness.setHasVisitedMemory();
+      GameStateContext.humanWitness.setHasVisitedMemory(true);
 
       // Add a system message about the discovery
       appendChatMessage(

@@ -270,6 +270,7 @@ public class GameStateContext {
           new GameCharacter[] {artificialDefendant, artificialWitness, humanWitness}) {
         character.setHasBeenAskedQuestion(false);
         character.setHasDoneFlashback(false);
+        character.setHasVisitedMemory(false);
       }
     }
 

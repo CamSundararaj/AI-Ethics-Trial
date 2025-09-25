@@ -50,8 +50,8 @@ public class GameCharacter {
     return hasVisitedMemory;
   }
 
-  public void setHasVisitedMemory() {
-    this.hasVisitedMemory = true;
+  public void setHasVisitedMemory(boolean value) {
+    this.hasVisitedMemory = value;
   }
 
   public String getRoomFxml() {
