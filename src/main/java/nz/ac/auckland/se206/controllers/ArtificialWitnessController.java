@@ -74,6 +74,9 @@ public class ArtificialWitnessController {
   /** Label displaying error if incorrect code */
   @FXML private Label lblInputWrongCode;
 
+  /** Label identifying the module disk */
+  @FXML private Label lblModuleDisc;
+
   /** Image Views representing computer and disc, show up after first interaction */
   @FXML private ImageView imgViewComputer;
 
@@ -154,6 +157,7 @@ public class ArtificialWitnessController {
     // Show the initial interactable photo
     rectDiskAndComputer.setVisible(true);
     lblUserInputCode.setVisible(true);
+    lblModuleDisc.setVisible(false);
   }
 
   /** Hides the phone unlock interface elements. */
@@ -165,6 +169,7 @@ public class ArtificialWitnessController {
     imgViewDisc.setVisible(true);
     rectDiskAndComputer.setVisible(false);
     lblUserInputCode.setVisible(false);
+    lblModuleDisc.setVisible(true);
   }
 
   /** Hide all computer search interactable elements */
@@ -262,6 +267,7 @@ public class ArtificialWitnessController {
     rect3.setVisible(true);
     rectSubmit.setVisible(true);
     rectDelete.setVisible(true);
+    lblModuleDisc.setVisible(true);
 
     ChatMessage startComputerSearchMessage =
         new ChatMessage(
