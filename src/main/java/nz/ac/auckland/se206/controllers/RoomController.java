@@ -154,49 +154,4 @@ public class RoomController {
     alert.showAndWait();
     return;
   }
-
-  /**
-   * Handles the case where the player selected the correct verdict. Shows a success message and
-   * restarts the game.
-   */
-  private void onCorrectVerdict() {
-    javafx.scene.control.Alert alert =
-        new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
-    alert.setTitle("Correct Verdict");
-    alert.setHeaderText(null);
-    alert.setContentText("Congratulations! You chose the correct verdict. Click OK to play again.");
-    alert.showAndWait();
-
-    restartGame();
-  }
-
-  /**
-   * Handles the case where the player selected the incorrect verdict. Shows a failure message and
-   * restarts the game.
-   */
-  private void onIncorrectVerdict() {
-    javafx.scene.control.Alert alert =
-        new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
-    alert.setTitle("Incorrect Verdict");
-    alert.setHeaderText(null);
-    alert.setContentText("Sorry, you chose the wrong verdict. Click OK to play again.");
-    alert.showAndWait();
-
-    restartGame();
-  }
-
-  /**
-   * Restarts the game by resetting timer state and reinitializing the controller. Called after
-   * verdict result dialogs are dismissed.
-   */
-  private void restartGame() {
-    // Reset timer state to allow reinitialization
-    GameStateContext.timerRunning = false;
-
-    // Reinitialize the controller on the next JavaFX application thread cycle
-    javafx.application.Platform.runLater(
-        () -> {
-          initialize();
-        });
-  }
 }
