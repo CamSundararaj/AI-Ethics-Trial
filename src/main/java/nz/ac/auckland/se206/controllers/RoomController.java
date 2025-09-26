@@ -117,10 +117,10 @@ public class RoomController {
 
   @FXML
   private void goToVerdict(ActionEvent e) throws IOException {
-    if (!GameStateContext.everyoneWasAskedQuestion()) {
-      notSpokenToEveryoneWarning();
-      return;
-    }
+    // if (!GameStateContext.everyoneWasAskedQuestion()) {
+    //   notSpokenToEveryoneWarning();
+    //   return;
+    // }
     GameStateContext.moveToRoom("verdict");
   }
 
