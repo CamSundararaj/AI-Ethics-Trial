@@ -5,22 +5,16 @@ import javafx.application.Platform;
 import javafx.concurrent.Task;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.stage.Stage;
 import nz.ac.auckland.apiproxy.chat.openai.ChatMessage;
 import nz.ac.auckland.apiproxy.config.ApiProxyConfig;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.GameStateContext;
-import nz.ac.auckland.se206.speech.TextToSpeech;
 
 /**
  * Controller class for the human witness interaction screen.
@@ -70,21 +64,6 @@ public class HumanWitnessController {
    */
   @FXML
   private void initialize() {
-    // Start text-to-speech for the human witness's opening statement
-    Task<Void> speechTask =
-        new Task<Void>() {
-          @Override
-          protected Void call() throws Exception {
-            TextToSpeech.speak(
-                "I thought I'd never see my family again. I'm still conflicted, but I'm glad that I"
-                    + " got to see my family again. When everything went black - that was"
-                    + " terrifying.");
-            return null;
-          }
-        };
-    Thread speechThread = new Thread(speechTask);
-    speechThread.start();
-
     // Bind timer display to the game state countdown
     lblTimer
         .textProperty()
