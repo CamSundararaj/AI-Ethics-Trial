@@ -76,7 +76,7 @@
       </ImageView>
       
       <!-- Error message for wrong attempts -->
-      <Label fx:id="lblInputWrongCode" layoutX="625.0" layoutY="303.0" prefHeight="16.0" prefWidth="60.0" text="" textFill="#e74c3c">
+      <Label fx:id="lblInputWrongCode" layoutX="615.0" layoutY="303.0" prefHeight="16.0" prefWidth="89.0" text="No Results Found" textFill="#e74c3c" visible="false">
          <font>
             <Font size="11.0" />
          </font>

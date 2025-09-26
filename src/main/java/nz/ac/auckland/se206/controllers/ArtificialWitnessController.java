@@ -203,6 +203,7 @@ public class ArtificialWitnessController {
     }
 
     lblUserInputCode.setText(lblUserInputCode.getText() + inputDigit);
+    lblInputWrongCode.setVisible(false);
   }
 
   /**
@@ -217,6 +218,7 @@ public class ArtificialWitnessController {
     if (userInputCode != null && userInputCode.length() > 0) {
       lblUserInputCode.setText(userInputCode.substring(0, userInputCode.length() - 1));
     }
+    lblInputWrongCode.setVisible(false);
   }
 
   /**
@@ -244,6 +246,7 @@ public class ArtificialWitnessController {
       lblInputWrongCode.setVisible(false);
     } else {
       lblInputWrongCode.setVisible(true); // Show user input was incorrect
+      lblUserInputCode.setText(""); // Clear input for retry
     }
   }
 
