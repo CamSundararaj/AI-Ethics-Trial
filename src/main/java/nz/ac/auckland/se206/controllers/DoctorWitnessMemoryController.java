@@ -119,7 +119,20 @@ public class DoctorWitnessMemoryController {
       txtInput.clear();
       // Mark that the character has been asked a question
       GameStateContext.artificialDefendant.setHasBeenAskedQuestion(true);
-
+      if (GameStateContext.artificialWitness.getHasVisitedMemory()) {
+        GameStateContext.chatCompletionRequestArtificialDefendant.addMessage(
+            "system",
+            "The context and memory of the AI witness was (you can refer to this if the user speaks"
+                + " to you about it): "
+                + GameStateContext.artificialWitness.getContext());
+      }
+      if (GameStateContext.humanWitness.getHasVisitedMemory()) {
+        GameStateContext.chatCompletionRequestArtificialDefendant.addMessage(
+            "system",
+            "The context and memory of the human witness was (you can refer to this if the user"
+                + " speaks to you about it): "
+                + GameStateContext.humanWitness.getContext());
+      }
       // Run GPT request in background thread to avoid blocking UI
       Thread gptThread =
           new Thread(
