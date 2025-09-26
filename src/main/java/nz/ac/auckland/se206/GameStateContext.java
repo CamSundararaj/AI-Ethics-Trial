@@ -43,7 +43,7 @@ public class GameStateContext {
   private static final Integer QUESTION_TIME = 300;
 
   /** Duration of the verdict selection phase in seconds */
-  private static final Integer GUESSING_TIME = 60;
+  public static final Integer GUESSING_TIME = 60;
 
   /** Observable property tracking remaining time in current phase */
   private static IntegerProperty timeLeft =
