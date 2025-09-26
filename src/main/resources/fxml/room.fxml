@@ -16,7 +16,7 @@
          </image>
       </ImageView>
       <Rectangle fx:id="rectArtificialWitness" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="188.0" layoutX="507.0" layoutY="306.0" onMouseClicked="#handleRectangleClick" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="89.0" />
-      <Rectangle fx:id="rectHumanWitness" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="171.0" layoutX="354.0" layoutY="323.0" onMouseClicked="#handleRectangleClick" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="77.0" />
+      <Rectangle fx:id="rectHumanWitness" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="171.0" layoutX="361.0" layoutY="293.0" onMouseClicked="#handleRectangleClick" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="77.0" />
       <Label layoutX="278.0" layoutY="22.0" text="SOFTENG206 - TrialAI">
          <font>
             <Font size="38.0" />
@@ -27,18 +27,13 @@
             <Font size="17.0" />
          </font>
       </Label>
-      <Rectangle fx:id="rectArtificialDefendant" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="144.0" layoutX="644.0" layoutY="306.0" onMouseClicked="#handleRectangleClick" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="132.0" />
-      <Label fx:id="lblChat" layoutX="399.0" layoutY="85.0" prefHeight="28.0" prefWidth="330.0" text="Click someone to chat with them">
+      <Rectangle fx:id="rectArtificialDefendant" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="164.0" layoutX="642.0" layoutY="283.0" onMouseClicked="#handleRectangleClick" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="132.0" />
+      <Label fx:id="lblChat" layoutX="400.0" layoutY="85.0" prefHeight="28.0" prefWidth="330.0" text="Click someone to chat with them">
          <font>
             <Font size="16.0" />
          </font>
       </Label>
       <Label fx:id="lblTimer" layoutX="145.0" layoutY="571.0" prefHeight="17.0" prefWidth="148.0" text="" />
-      <Label fx:id="lblGuessTime" layoutX="322.0" layoutY="86.0" prefHeight="26.0" prefWidth="419.0">
-         <font>
-            <Font size="17.0" />
-         </font>
-      </Label>
       <Button fx:id="btnVerdict" layoutX="61.0" layoutY="74.0" mnemonicParsing="false" onAction="#goToVerdict" text="Enter Verdict" />
       <Label layoutX="416.0" layoutY="571.0" text="Final 60 seconds can only be used to give the verdict. " />
    </children>
