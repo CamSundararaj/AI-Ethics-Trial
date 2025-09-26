@@ -9,5 +9,6 @@
       <ImageView fx:id="imgBox" fitHeight="288.0" fitWidth="308.0" layoutX="46.0" layoutY="21.0" pickOnBounds="true" preserveRatio="true" />
       <Button fx:id="btnNextSlide" layoutX="368.0" layoutY="297.0" mnemonicParsing="false" onAction="#handleNextSlide" text="Next Slide" />
       <Button fx:id="btnGoBack" layoutX="450.0" layoutY="15.0" mnemonicParsing="false" onAction="#goBack" text="Back to Courtroom" />
+      <Button fx:id="btnMemory" disable="true" layoutX="450.0" layoutY="47.0" mnemonicParsing="false" onAction="#goToMemory" prefHeight="25.0" prefWidth="116.0" text="Go to Memory" />
    </children>
 </Pane>

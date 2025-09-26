@@ -23,7 +23,6 @@ import nz.ac.auckland.se206.GameStateContext;
  * <ul>
  *   <li>Interact with different characters (witnesses and defendant) by clicking their rectangles
  *   <li>Monitor the countdown timer for both questioning and verdict phases
- *   <li>Submit their final verdict (Guilty/Not Guilty) during the guessing phase
  * </ul>
  *
  * <p>The controller handles state transitions between questioning and verdict phases, manages timer
@@ -45,18 +44,12 @@ public class RoomController {
 
   @FXML private Button btnVerdict;
 
-  /** Static reference to current instance for external state updates */
-  private static RoomController currentInstance;
-
   /**
    * Initializes the room controller when the FXML is loaded. Sets up the current instance
    * reference, starts the game timer if needed, and binds the timer display to the game state.
    */
   @FXML
   private void initialize() {
-    // Set this as the current instance for external updates
-    currentInstance = this;
-
     // Start the game timer if it's not already running
     if (!GameStateContext.timerRunning) {
       GameStateContext.CountdownTask.setTimerRunning(true);
@@ -102,6 +95,7 @@ public class RoomController {
 
   private void openCharacterScene(GameCharacter character, MouseEvent e) throws IOException {
     if (!character.getHasDoneFlashback()) {
+      // Load flashback scene using custom logic
       FXMLLoader loader = new FXMLLoader();
       loader.setLocation(getClass().getResource("/fxml/flashback.fxml"));
       Parent root = loader.load();
@@ -114,13 +108,10 @@ public class RoomController {
       stage.setScene(new Scene(root));
       stage.show();
     } else {
-      // For human witness: go to memory space first time after flashback, then regular room
-      FXMLLoader loader = new FXMLLoader();
-      loader.setLocation(getClass().getResource("/fxml/" + character.getMemoryFxml() + ".fxml"));
-      Parent root = loader.load();
-      Stage stage = (Stage) ((Node) e.getSource()).getScene().getWindow();
-      stage.setScene(new Scene(root));
-      stage.show();
+
+      GameStateContext.moveToRoom(character.getMemoryFxml());
+
+     
     }
   }
 
@@ -130,12 +121,7 @@ public class RoomController {
       notSpokenToEveryoneWarning();
       return;
     }
-    FXMLLoader loader = new FXMLLoader();
-    loader.setLocation(getClass().getResource("/fxml/" + "verdict" + ".fxml"));
-    Parent root = loader.load();
-    Stage stage = (Stage) ((Node) e.getSource()).getScene().getWindow();
-    stage.setScene(new Scene(root));
-    stage.show();
+    GameStateContext.moveToRoom("verdict");
   }
 
   private void notSpokenToEveryoneWarning() {
@@ -146,50 +132,5 @@ public class RoomController {
     alert.setContentText("Please make sure to talk to everyone before making your final decision.");
     alert.showAndWait();
     return;
-  }
-
-  /**
-   * Handles the case where the player selected the correct verdict. Shows a success message and
-   * restarts the game.
-   */
-  private void onCorrectVerdict() {
-    javafx.scene.control.Alert alert =
-        new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
-    alert.setTitle("Correct Verdict");
-    alert.setHeaderText(null);
-    alert.setContentText("Congratulations! You chose the correct verdict. Click OK to play again.");
-    alert.showAndWait();
-
-    restartGame();
-  }
-
-  /**
-   * Handles the case where the player selected the incorrect verdict. Shows a failure message and
-   * restarts the game.
-   */
-  private void onIncorrectVerdict() {
-    javafx.scene.control.Alert alert =
-        new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
-    alert.setTitle("Incorrect Verdict");
-    alert.setHeaderText(null);
-    alert.setContentText("Sorry, you chose the wrong verdict. Click OK to play again.");
-    alert.showAndWait();
-
-    restartGame();
-  }
-
-  /**
-   * Restarts the game by resetting timer state and reinitializing the controller. Called after
-   * verdict result dialogs are dismissed.
-   */
-  private void restartGame() {
-    // Reset timer state to allow reinitialization
-    GameStateContext.timerRunning = false;
-
-    // Reinitialize the controller on the next JavaFX application thread cycle
-    javafx.application.Platform.runLater(
-        () -> {
-          initialize();
-        });
   }
 }
