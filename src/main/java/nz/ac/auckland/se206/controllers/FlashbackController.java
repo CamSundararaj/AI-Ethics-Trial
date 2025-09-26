@@ -17,6 +17,7 @@ public class FlashbackController {
   @FXML private Button btnNextSlide;
   @FXML private Button btnGoBack;
   @FXML private ImageView imgBox;
+  @FXML private Button btnMemory;
   private GameCharacter character;
 
   public void setCharacter(GameCharacter character) {
@@ -30,6 +31,7 @@ public class FlashbackController {
     imgBox.setImage(new Image(character.getImagePaths()[1]));
     btnNextSlide.setDisable(true);
     character.setHasDoneFlashback(true);
+    btnMemory.setDisable(false);
   }
 
   /**
@@ -46,6 +48,20 @@ public class FlashbackController {
     Parent root = loader.load();
 
     // Get the current stage and set the scene back to room
+    Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+    stage.setScene(new Scene(root));
+    stage.show();
+  }
+
+  @FXML
+  private void goToMemory(ActionEvent event) throws IOException {
+    // Load the character's memory scene
+    FXMLLoader loader = new FXMLLoader();
+    loader.setLocation(
+        getClass().getResource("/fxml/" + character.getMemoryFxml() + ".fxml"));
+    Parent root = loader.load();
+
+    // Get the current stage and set the scene to the character's memory
     Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
     stage.setScene(new Scene(root));
     stage.show();
