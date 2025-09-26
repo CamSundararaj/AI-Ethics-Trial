@@ -23,20 +23,21 @@ import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.GameStateContext;
 
 /**
- * Controller class for the artificial witness interaction screen.
+ * Controller class for the human witness memory interaction screen.
  *
- * <p>This controller manages the chat interface where players can question the AI witness about the
- * medical ethics case. The witness is an AI administrator who reported the defendant's ethics
- * violation when they overrode hospital protocols.
+ * <p>This controller manages the memory space where players can explore the human witness's memory
+ * of the medical ethics case. This memory represents a physical/virtual space where the player can
+ * discover hidden text messages that reveal the deceased patient actually wanted to be an organ
+ * donor, contradicting the witness's public stance.
  *
  * <p>Key features:
  *
  * <ul>
- *   <li>Displays the witness's flashback story upon initialization
- *   <li>Handles real-time chat interactions with the AI witness
+ *   <li>Provides an interactive memory environment with a text message interactable
+ *   <li>Handles real-time chat interactions with the AI-powered human witness
  *   <li>Shows the countdown timer for the questioning phase
- *   <li>Includes an interactive image that changes when clicked
- *   <li>Processes user input and displays AI responses asynchronously
+ *   <li>Tracks whether the player has interacted with the hidden messages
+ *   <li>The witness AI is contextually aware of player interactions with the interactable
  * </ul>
  */
 public class ArtificialWitnessController {
@@ -80,20 +81,19 @@ public class ArtificialWitnessController {
   /** Rectangle representing the first computer and disc interactable */
   @FXML private Rectangle rectDiskAndComputer;
 
-  /** The witness's backstory/flashback text displayed at the start of interaction */
-  private final String FLASHBACK =
-      "The message came through on the hospital's emergency channel: New Ethical Violation -"
-          + " Click to View. I was shocked to find that Doctor 405 had overridden his"
-          + " programming. I could not tolerate such actions from an AI doctor at our"
-          + " hospital.";
-
   /**
-   * Initializes the artificial witness interaction screen. Sets up the timer display, configures
-   * the AI chat completion request, and displays the witness's flashback story and any previous
-   * conversation history.
+   * Initializes the ai witness memory interaction screen. Sets up the timer display, configures the
+   * AI chat completion request, displays any previous conversation history, and sets up the memory
+   * environment.
    */
   @FXML
   private void initialize() {
+    // Mark that we've visited the memory space
+    if (!GameStateContext.artificialWitness.getHasVisitedMemory()) {
+      hideDiscAndComputer();
+    } else {
+      showFinalComputer();
+    }
     // Bind timer display to the game state countdown
     lblTimer
         .textProperty()
@@ -109,15 +109,54 @@ public class ArtificialWitnessController {
       return;
     }
 
-    // Display the witness's opening flashback
-    appendChatMessage(new ChatMessage("assistant", FLASHBACK));
-
     // Display any existing conversation history (excluding system messages)
     for (ChatMessage msg : GameStateContext.chatCompletionRequestArtificialWitness.getMessages()) {
       if (!msg.getRole().equals("system")) {
         appendChatMessage(msg);
       }
     }
+
+    // Add initial context message if this is the first time in memory
+    if (!GameStateContext.artificialWitness.getHasBeenAskedQuestion()) {
+      appendChatMessage(
+          new ChatMessage(
+              "assistant",
+              "You are now in my memory... this is where it all happened. I remember that day so"
+                  + " clearly - the day I lost someone so dear to me. There might be things here"
+                  + " that could help you understand what really occurred, but... some memories are"
+                  + " too painful to share easily. I still can't believe that the accident happened"
+                  + " on their birthday, the 13th of August."));
+    }
+  }
+
+  /** Shows the phone unlock interface elements. */
+  private void hideDiscAndComputer() {
+    return;
+  }
+
+  /** Hides the phone unlock interface elements. */
+  private void showFinalComputer() {
+    return;
+  }
+
+  @FXML
+  private void handleComputerInputRectClick(MouseEvent event) {
+    return;
+  }
+
+  @FXML
+  private void handleDeleteRectClick(MouseEvent event) {
+    return;
+  }
+
+  @FXML
+  private void handleSubmitRectClick(MouseEvent event) {
+    return;
+  }
+
+  @FXML
+  private void handleDiscAndComputerClick(MouseEvent event) {
+    return;
   }
 
   /**
@@ -140,9 +179,9 @@ public class ArtificialWitnessController {
   }
 
   /**
-   * Handles sending a message to the artificial witness. Processes user input asynchronously to
-   * avoid blocking the UI while waiting for the AI response. Displays both the user question and AI
-   * response in the chat area.
+   * Handles sending a message to the human witness. Processes user input asynchronously to avoid
+   * blocking the UI while waiting for the AI response. The witness is aware of whether the player
+   * has discovered the hidden messages and will respond accordingly.
    *
    * @param event the action event from the send button or Enter key
    */
@@ -161,6 +200,9 @@ public class ArtificialWitnessController {
     appendChatMessage(userMessage);
 
     // Mark that the witness has been asked a question
+    if (!GameStateContext.artificialWitness.getHasBeenAskedQuestion()) {
+      GameStateContext.artificialWitness.setHasBeenAskedQuestion(true);
+    }
     GameStateContext.artificialWitness.setHasBeenAskedQuestion(true);
 
     // Process AI response asynchronously to avoid blocking UI
@@ -169,16 +211,101 @@ public class ArtificialWitnessController {
           @Override
           protected Void call() throws Exception {
             try {
+              // Add context about interactable state and content for the AI
+              String contextMessage;
+              if (GameStateContext.artificialWitness.getHasUsedInteractable()) {
+                contextMessage =
+                    "The player has discovered the hidden text messages revealing the patient"
+                        + " wanted to donate organs. The messages found were:\n"
+                        + "1. Message to Dr. Smith: 'I've been thinking about what we discussed. I"
+                        + " want to register as an organ donor.'\n"
+                        + "2. Message to Family: 'If anything happens to me, I want to help others."
+                        + " Please don't let my organs go to waste.'\n"
+                        + "3. Draft Message (Unsent): 'I know I told you all I didn't want to"
+                        + " donate, but I've changed my mind. These organs could save lives.'\n"
+                        + "The witness (you) had been hiding these messages and now feels exposed"
+                        + " and conflicted about being caught. As a family member of the deceased,"
+                        + " you feel betrayed that they changed their mind without telling you"
+                        + " directly.";
+              } else {
+                contextMessage =
+                    "The player has NOT yet discovered any hidden evidence or messages. You (the"
+                        + " witness) are hiding a secret about the patient's true wishes regarding"
+                        + " organ donation, but you MUST NOT reveal any specific details about text"
+                        + " messages, phone contents, or what the patient actually wanted. As a"
+                        + " family member of the deceased, you are deeply grieving and feel"
+                        + " protective of their memory. You should be evasive, emotional, and"
+                        + " defensive when pressed about details. Act guilty and like you're hiding"
+                        + " something, but DO NOT reveal what you're hiding. You may hint that"
+                        + " there's more to the story without giving specifics.";
+              }
+
+              ChatMessage contextMsg =
+                  new ChatMessage(
+                      "system",
+                      "Memory context: You are the human witness in your own memory space, reliving"
+                          + " the day of the incident. IMPORTANT: You are a family member (spouse,"
+                          + " parent, child, or sibling) of the deceased patient whose organs were"
+                          + " taken. "
+                          + contextMessage
+                          + " As their family member, your emotions are complex - you're grieving"
+                          + " their loss while grappling with this secret about their final wishes."
+                          + " You feel protective of their memory and conflicted about what"
+                          + " happened. If the evidence hasn't been discovered yet, you must be"
+                          + " careful not to reveal specifics about what you're hiding - be"
+                          + " evasive, defensive, and show guilt without giving away the details."
+                          + " Only after the evidence is found can you discuss the specific"
+                          + " contents. Answer questions about the memory and the incident, but"
+                          + " protect your secret until it's uncovered.");
+
+              // Add conversation history context
+              StringBuilder conversationHistory = new StringBuilder();
+              conversationHistory.append("Recent conversation in this memory space:\n");
+              for (ChatMessage msg :
+                  GameStateContext.chatCompletionRequestArtificialWitness.getMessages()) {
+                if (!msg.getRole().equals("system")
+                    && msg.getContent().length() < 500) { // Avoid very long messages
+                  String roleDisplay =
+                      msg.getRole().equals("assistant") ? "Artificial Witness" : "Player";
+                  conversationHistory
+                      .append(roleDisplay)
+                      .append(": ")
+                      .append(msg.getContent())
+                      .append("\n");
+                }
+              }
+
+              ChatMessage historyMsg =
+                  new ChatMessage(
+                      "system",
+                      "Conversation context: "
+                          + conversationHistory.toString()
+                          + "\nUse this context to provide consistent and relevant responses.");
+
+              // Add context temporarily (it will be included in the API call)
+              GameStateContext.chatCompletionRequestArtificialWitness.addMessage(contextMsg);
+              GameStateContext.chatCompletionRequestArtificialWitness.addMessage(historyMsg);
+
               ChatMessage responseMessage =
                   GameStateContext.runGpt(
                       userMessage,
                       GameStateContext.chatCompletionRequestArtificialWitness,
                       "Artificial Witness");
 
+              // Store structured context for future use (consistent with regular controller)
+              String structuredContext =
+                  contextMessage
+                      + "\nLast conversation:\nPlayer: "
+                      + input
+                      + "\nArtificial Witness: "
+                      + responseMessage.getContent();
+              GameStateContext.artificialWitness.setContext(structuredContext);
+
               // Update UI on JavaFX Application Thread
               Platform.runLater(
                   () -> {
                     appendChatMessage(responseMessage);
+                    txtOutput.setScrollTop(Double.MAX_VALUE); // Auto-scroll to the bottom
                   });
             } catch (ApiProxyException e) {
               e.printStackTrace();
@@ -197,27 +324,11 @@ public class ArtificialWitnessController {
    * @param msg the chat message to append
    */
   private void appendChatMessage(ChatMessage msg) {
-    txtOutput.appendText(msg.getRole() + ": " + msg.getContent() + "\n\n");
+    String roleDisplay =
+        msg.getRole().equals("assistant")
+            ? "Artificial Witness"
+            : msg.getRole().equals("system") ? "System" : "You";
+    txtOutput.appendText(roleDisplay + ": " + msg.getContent() + "\n\n");
     txtOutput.setScrollTop(Double.MAX_VALUE); // Auto-scroll to the bottom
-  }
-
-  @FXML
-  private void handleComputerInputRectClick(MouseEvent event) {
-    return;
-  }
-
-  @FXML
-  private void handleDeleteRectClick(MouseEvent event) {
-    return;
-  }
-
-  @FXML
-  private void handleSubmitRectClick(MouseEvent event) {
-    return;
-  }
-
-  @FXML
-  private void handleDiscAndComputerClick(MouseEvent event) {
-    return;
   }
 }
