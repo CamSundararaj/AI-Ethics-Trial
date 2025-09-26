@@ -44,7 +44,6 @@ public class RoomController {
 
   @FXML private Button btnVerdict;
 
-
   /**
    * Initializes the room controller when the FXML is loaded. Sets up the current instance
    * reference, starts the game timer if needed, and binds the timer display to the game state.
@@ -96,6 +95,7 @@ public class RoomController {
 
   private void openCharacterScene(GameCharacter character, MouseEvent e) throws IOException {
     if (!character.getHasDoneFlashback()) {
+      // Load flashback scene using custom logic
       FXMLLoader loader = new FXMLLoader();
       loader.setLocation(getClass().getResource("/fxml/flashback.fxml"));
       Parent root = loader.load();
@@ -108,20 +108,7 @@ public class RoomController {
       stage.setScene(new Scene(root));
       stage.show();
     } else {
-      // For human witness: go to memory space first time after flashback, then regular room
-      FXMLLoader loader = new FXMLLoader();
-      if (character.getName() == nz.ac.auckland.se206.Characters.HUMAN_WITNESS
-          || character.getName() == nz.ac.auckland.se206.Characters.ARTIFICIAL_WITNESS) {
-        // First visit after flashback - go to memory
-        loader.setLocation(getClass().getResource("/fxml/" + character.getMemoryFxml() + ".fxml"));
-      } else {
-        // All other characters OR human witness after visiting memory - go to regular room
-        loader.setLocation(getClass().getResource("/fxml/" + character.getRoomFxml() + ".fxml"));
-      }
-      Parent root = loader.load();
-      Stage stage = (Stage) ((Node) e.getSource()).getScene().getWindow();
-      stage.setScene(new Scene(root));
-      stage.show();
+      GameStateContext.moveToRoom(character.getMemoryFxml());
     }
   }
 
@@ -131,12 +118,7 @@ public class RoomController {
       notSpokenToEveryoneWarning();
       return;
     }
-    FXMLLoader loader = new FXMLLoader();
-    loader.setLocation(getClass().getResource("/fxml/" + "verdict" + ".fxml"));
-    Parent root = loader.load();
-    Stage stage = (Stage) ((Node) e.getSource()).getScene().getWindow();
-    stage.setScene(new Scene(root));
-    stage.show();
+    GameStateContext.moveToRoom("verdict");
   }
 
   private void notSpokenToEveryoneWarning() {

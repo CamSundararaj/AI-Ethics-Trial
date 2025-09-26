@@ -5,15 +5,10 @@ import javafx.application.Platform;
 import javafx.concurrent.Task;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-import javafx.stage.Stage;
 import nz.ac.auckland.apiproxy.chat.openai.ChatMessage;
 import nz.ac.auckland.apiproxy.config.ApiProxyConfig;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
@@ -191,14 +186,7 @@ public class HumanWitnessMemoryController {
   @FXML
   private void goBack(ActionEvent event) throws IOException {
     // Load the room scene
-    FXMLLoader loader = new FXMLLoader();
-    loader.setLocation(getClass().getResource("/fxml/room.fxml"));
-    Parent root = loader.load();
-
-    // Get the current stage and set the scene back to room
-    Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-    stage.setScene(new Scene(root));
-    stage.show();
+    GameStateContext.moveToRoom("room");
   }
 
   /**

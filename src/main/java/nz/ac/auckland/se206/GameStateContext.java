@@ -177,7 +177,7 @@ public class GameStateContext {
                     }
                     // Switch to verdict screen if not already there
                     if (!App.primaryStage.getScene().getRoot().getId().equals("verdict")) {
-                      kickToRoom("verdict");
+                      moveToRoom("verdict");
                     }
                   }
 
@@ -199,7 +199,7 @@ public class GameStateContext {
 
                       alert.showAndWait();
 
-                      kickToRoom("room");
+                      moveToRoom("room");
                       // Restart the game after user dismisses the alert
                       restartGame();
                     }
@@ -228,24 +228,13 @@ public class GameStateContext {
       }
     }
 
-    public static void kickToRoom(String roomFxml) {
-      FXMLLoader loader = new FXMLLoader();
-      loader.setLocation(App.class.getResource("/fxml/" + roomFxml + ".fxml"));
-      try {
-        Parent root = loader.load();
-        App.primaryStage.setScene(new Scene(root));
-      } catch (IOException e) {
-        e.printStackTrace();
-      }
-    }
-
     public static void setTimerRunning(boolean value) {
       timerRunning = value;
     }
 
     public static void restartGame() {
       resetGameState();
-      kickToRoom("room");
+      moveToRoom("room");
       if (!timerRunning) {
         startTimer();
       }
@@ -279,6 +268,17 @@ public class GameStateContext {
      */
     public static IntegerProperty timeLeftProperty() {
       return GameStateContext.timeLeft;
+    }
+  }
+
+  public static void moveToRoom(String roomFxml) {
+    FXMLLoader loader = new FXMLLoader();
+    loader.setLocation(App.class.getResource("/fxml/" + roomFxml + ".fxml"));
+    try {
+      Parent root = loader.load();
+      App.primaryStage.setScene(new Scene(root));
+    } catch (IOException e) {
+      e.printStackTrace();
     }
   }
 

@@ -12,6 +12,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
 import nz.ac.auckland.se206.GameCharacter;
+import nz.ac.auckland.se206.GameStateContext;
 
 public class FlashbackController {
   @FXML private Button btnNextSlide;
@@ -42,28 +43,11 @@ public class FlashbackController {
    */
   @FXML
   private void goBack(ActionEvent event) throws IOException {
-    // Load the room scene
-    FXMLLoader loader = new FXMLLoader();
-    loader.setLocation(getClass().getResource("/fxml/room.fxml"));
-    Parent root = loader.load();
-
-    // Get the current stage and set the scene back to room
-    Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-    stage.setScene(new Scene(root));
-    stage.show();
+    GameStateContext.moveToRoom("room");
   }
 
   @FXML
   private void goToMemory(ActionEvent event) throws IOException {
-    // Load the character's memory scene
-    FXMLLoader loader = new FXMLLoader();
-    loader.setLocation(
-        getClass().getResource("/fxml/" + character.getMemoryFxml() + ".fxml"));
-    Parent root = loader.load();
-
-    // Get the current stage and set the scene to the character's memory
-    Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-    stage.setScene(new Scene(root));
-    stage.show();
+    GameStateContext.moveToRoom(character.getMemoryFxml());
   }
 }

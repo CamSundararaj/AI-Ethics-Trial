@@ -112,15 +112,7 @@ public class ArtificialDefendantController {
   @FXML
   private void goBack(ActionEvent event) throws IOException {
     // Load the room scene
-    FXMLLoader loader = new FXMLLoader();
-    loader.setLocation(getClass().getResource("/fxml/room.fxml"));
-    System.out.println(getClass());
-    Parent root = loader.load();
-
-    // Get the current stage and set the scene back to room
-    Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-    stage.setScene(new Scene(root));
-    stage.show();
+    GameStateContext.moveToRoom("room");
   }
 
   /**
