@@ -32,16 +32,13 @@ public class VerdictController {
     // Bind timer display to the game state countdown
     lblTimer
         .textProperty()
-        .bind(
-            GameStateContext.CountdownTask.timeLeftProperty()
-                .asString(
-                    "%d seconds left"));
+        .bind(GameStateContext.CountdownTask.timeLeftProperty().asString("%d seconds left"));
 
     GameStateContext.gameState = GameStateContext.GameState.GUESSING;
   }
 
   @FXML
-  private void submitVerdict(ActionEvent event) {
+  private void handleSubmitVerdict(ActionEvent event) {
     String rationale = txtRationale.getText().trim();
     if (rationale.isEmpty()) {
       // Handle empty rationale (e.g., show an error message)
