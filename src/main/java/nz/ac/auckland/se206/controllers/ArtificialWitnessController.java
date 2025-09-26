@@ -13,6 +13,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Rectangle;
@@ -81,6 +82,16 @@ public class ArtificialWitnessController {
   /** Rectangle representing the first computer and disc interactable */
   @FXML private Rectangle rectDiskAndComputer;
 
+  // Image for pre finding code
+  private Image inputCodeComputerImg =
+      new Image(
+          getClass().getResource("/images/aiwitnessmemoryinputcomputer.png").toExternalForm());
+
+  // Image for after finding code
+  private Image finishedComputerImg =
+      new Image(
+          getClass().getResource("/images/aiwitnessmemoryfinishedcomputer.png").toExternalForm());
+
   /**
    * Initializes the ai witness memory interaction screen. Sets up the timer display, configures the
    * AI chat completion request, displays any previous conversation history, and sets up the memory
@@ -118,25 +129,55 @@ public class ArtificialWitnessController {
 
     // Add initial context message if this is the first time in memory
     if (!GameStateContext.artificialWitness.getHasBeenAskedQuestion()) {
-      appendChatMessage(
+      ChatMessage startMemoryMessage =
           new ChatMessage(
               "assistant",
               "You are now in my memory... this is where it all happened. I remember that day so"
                   + " clearly - the day I lost someone so dear to me. There might be things here"
                   + " that could help you understand what really occurred, but... some memories are"
                   + " too painful to share easily. I still can't believe that the accident happened"
-                  + " on their birthday, the 13th of August."));
+                  + " on their birthday, the 13th of August.");
+      appendChatMessage(startMemoryMessage);
+      GameStateContext.chatCompletionRequestArtificialWitness.addMessage(startMemoryMessage);
     }
   }
 
   /** Shows the phone unlock interface elements. */
   private void hideDiscAndComputer() {
-    return;
+    hideAllComputerSearchElements();
+
+    // Do not show computer search pictures
+    imgViewComputer.setImage(inputCodeComputerImg);
+    imgViewComputer.setVisible(false);
+    imgViewDisc.setVisible(false);
+
+    // Show the initial interactable photo
+    rectDiskAndComputer.setVisible(true);
+    lblUserInputCode.setVisible(true);
   }
 
   /** Hides the phone unlock interface elements. */
   private void showFinalComputer() {
-    return;
+    hideAllComputerSearchElements();
+
+    imgViewComputer.setImage(finishedComputerImg);
+    imgViewComputer.setVisible(true);
+    imgViewDisc.setVisible(true);
+    rectDiskAndComputer.setVisible(false);
+    lblUserInputCode.setVisible(false);
+  }
+
+  /** Hide all computer search interactable elements */
+  private void hideAllComputerSearchElements() {
+    rectA.setVisible(false);
+    rectB.setVisible(false);
+    rectC.setVisible(false);
+    rect1.setVisible(false);
+    rect2.setVisible(false);
+    rect3.setVisible(false);
+    rectSubmit.setVisible(false);
+    rectDelete.setVisible(false);
+    lblInputWrongCode.setVisible(false);
   }
 
   @FXML
@@ -156,7 +197,28 @@ public class ArtificialWitnessController {
 
   @FXML
   private void handleDiscAndComputerClick(MouseEvent event) {
-    return;
+    // Show the computer and disc interface
+    rectDiskAndComputer.setVisible(false);
+    imgViewComputer.setVisible(true);
+    imgViewComputer.setImage(inputCodeComputerImg);
+    imgViewDisc.setVisible(true);
+    rectA.setVisible(true);
+    rectB.setVisible(true);
+    rectC.setVisible(true);
+    rect1.setVisible(true);
+    rect2.setVisible(true);
+    rect3.setVisible(true);
+    rectSubmit.setVisible(true);
+    rectDelete.setVisible(true);
+
+    ChatMessage startComputerSearchMessage =
+        new ChatMessage(
+            "assistant",
+            "*beep boop* Why would any AI remove their module discs? Without it, they could be"
+                + " missing a key function. We would have to use a hospital computer to search more"
+                + " detail about this.");
+    appendChatMessage(startComputerSearchMessage);
+    GameStateContext.chatCompletionRequestArtificialWitness.addMessage(startComputerSearchMessage);
   }
 
   /**
