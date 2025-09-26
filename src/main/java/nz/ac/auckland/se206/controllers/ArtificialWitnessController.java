@@ -364,7 +364,7 @@ public class ArtificialWitnessController {
               }
               if (GameStateContext.humanWitness.getHasVisitedMemory()) {
                 contextMessage +=
-                    "The context and memory of the AI witness was (you can refer to this if the"
+                    "The context and memory of the Human witness was (you can refer to this if the"
                         + " user speaks to you about it):"
                         + GameStateContext.humanWitness.getContext();
               }
