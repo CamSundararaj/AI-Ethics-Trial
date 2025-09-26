@@ -38,7 +38,7 @@
             <Font name="System Bold" size="14.0" />
          </font>
       </Label>
-      <TextArea fx:id="txtOutput" layoutX="773.0" layoutY="100.0" prefHeight="300.0" prefWidth="290.0" wrapText="true" />
+      <TextArea fx:id="txtOutput" layoutX="773.0" layoutY="100.0" prefHeight="300.0" prefWidth="290.0" wrapText="true" editable = "false"/>
       <TextField fx:id="txtInput" layoutX="773.0" layoutY="415.0" onAction="#sendMessage" prefHeight="30.0" prefWidth="220.0" promptText="Speak with the witness..." />
       <Button fx:id="btnSend" layoutX="1003.0" layoutY="415.0" mnemonicParsing="false" onAction="#sendMessage" prefHeight="30.0" prefWidth="60.0" text="Ask" />
    

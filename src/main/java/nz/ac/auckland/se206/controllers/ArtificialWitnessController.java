@@ -5,10 +5,6 @@ import javafx.application.Platform;
 import javafx.concurrent.Task;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
@@ -17,7 +13,6 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Rectangle;
-import javafx.stage.Stage;
 import nz.ac.auckland.apiproxy.chat.openai.ChatMessage;
 import nz.ac.auckland.apiproxy.config.ApiProxyConfig;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
@@ -122,7 +117,11 @@ public class ArtificialWitnessController {
       e.printStackTrace();
       return;
     }
-
+    // Ensure chat scrolls to bottom after all messages are displayed
+    Platform.runLater(
+        () -> {
+          txtOutput.setScrollTop(Double.MAX_VALUE);
+        });
     // Display any existing conversation history (excluding system messages)
     for (ChatMessage msg : GameStateContext.chatCompletionRequestArtificialWitness.getMessages()) {
       if (!msg.getRole().equals("system")) {
