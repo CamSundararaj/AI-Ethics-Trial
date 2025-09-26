@@ -132,11 +132,11 @@ public class ArtificialWitnessController {
       ChatMessage startMemoryMessage =
           new ChatMessage(
               "assistant",
-              "You are now in my memory... this is where it all happened. I remember that day so"
-                  + " clearly - the day I lost someone so dear to me. There might be things here"
-                  + " that could help you understand what really occurred, but... some memories are"
-                  + " too painful to share easily. I still can't believe that the accident happened"
-                  + " on their birthday, the 13th of August.");
+              "*beep boop* We are now viewing my long-term memory files... This is the operating"
+                  + " theatre where the organs were transplanted. The room has been mostly cleared"
+                  + " up after the surgery and few items remain. This event was placed in my"
+                  + " long-term storage files, and many parts I cannot recollect exactly from"
+                  + " subconscious storage.");
       appendChatMessage(startMemoryMessage);
       GameStateContext.chatCompletionRequestArtificialWitness.addMessage(startMemoryMessage);
     }
@@ -242,6 +242,11 @@ public class ArtificialWitnessController {
     }
   }
 
+  /**
+   * Handles mouse clicks on the disc and computer rectangle to reveal the computer interface.
+   *
+   * @param event
+   */
   @FXML
   private void handleDiscAndComputerClick(MouseEvent event) {
     // Show the computer and disc interface
@@ -324,48 +329,45 @@ public class ArtificialWitnessController {
               String contextMessage;
               if (GameStateContext.artificialWitness.getHasUsedInteractable()) {
                 contextMessage =
-                    "The player has discovered the hidden text messages revealing the patient"
-                        + " wanted to donate organs. The messages found were:\n"
-                        + "1. Message to Dr. Smith: 'I've been thinking about what we discussed. I"
-                        + " want to register as an organ donor.'\n"
-                        + "2. Message to Family: 'If anything happens to me, I want to help others."
-                        + " Please don't let my organs go to waste.'\n"
-                        + "3. Draft Message (Unsent): 'I know I told you all I didn't want to"
-                        + " donate, but I've changed my mind. These organs could save lives.'\n"
-                        + "The witness (you) had been hiding these messages and now feels exposed"
-                        + " and conflicted about being caught. As a family member of the deceased,"
-                        + " you feel betrayed that they changed their mind without telling you"
-                        + " directly.";
+                    "The player has discovered the hidden missing ethics module disc from the"
+                        + " doctor (Dr. 405). Inside your memory you had this information and the"
+                        + " player discovered it by searching your long term storage. The doctor"
+                        + " must have removed his ethical and moral subroutines before performing"
+                        + " the surgery! This disc is proof the doctor was not thinking morally"
+                        + " when he took the organs.";
               } else {
                 contextMessage =
-                    "The player has NOT yet discovered any hidden evidence or messages. You (the"
-                        + " witness) are hiding a secret about the patient's true wishes regarding"
-                        + " organ donation, but you MUST NOT reveal any specific details about text"
-                        + " messages, phone contents, or what the patient actually wanted. As a"
-                        + " family member of the deceased, you are deeply grieving and feel"
-                        + " protective of their memory. You should be evasive, emotional, and"
-                        + " defensive when pressed about details. Act guilty and like you're hiding"
-                        + " something, but DO NOT reveal what you're hiding. You may hint that"
-                        + " there's more to the story without giving specifics.";
+                    "The player has NOT yet discovered any hidden module discs. You (the hospital"
+                        + " ethics chairperson) are concealing a secret in your long term storage"
+                        + " that could prove useful in determining if the doctor acted ethically or"
+                        + " not, but you MUST NOT reveal any specific details about this concealed"
+                        + " evidence, ethical module disks, or what the doctor did with his ethical"
+                        + " module disc. As the hospital ethics chairperson, you are ensuring that"
+                        + " all decisions within the hospital are made with the utmost care and"
+                        + " consideration for ethical implications. You should try to be helpful,"
+                        + " when pressed about details. Act unknowing and like you really cannot"
+                        + " remember every detail in long term storage because it's like a"
+                        + " subconcious something, but DO NOT reveal what you're hiding. You may"
+                        + " hint that there's more to the story without giving specifics.";
               }
 
               ChatMessage contextMsg =
                   new ChatMessage(
                       "system",
-                      "Memory context: You are the human witness in your own memory space, reliving"
-                          + " the day of the incident. IMPORTANT: You are a family member (spouse,"
-                          + " parent, child, or sibling) of the deceased patient whose organs were"
-                          + " taken. "
+                      "Memory context: You are the AI witness in your own memory space (the"
+                          + " long-term memory storage of your AI brain), reliving the day of the"
+                          + " incident after the transplant had occured. IMPORTANT: You are the"
+                          + " hospital ethics chairperson and care that all decisions from doctors"
+                          + " within the hospital were ethical and moral. "
                           + contextMessage
-                          + " As their family member, your emotions are complex - you're grieving"
-                          + " their loss while grappling with this secret about their final wishes."
-                          + " You feel protective of their memory and conflicted about what"
-                          + " happened. If the evidence hasn't been discovered yet, you must be"
-                          + " careful not to reveal specifics about what you're hiding - be"
-                          + " evasive, defensive, and show guilt without giving away the details."
-                          + " Only after the evidence is found can you discuss the specific"
-                          + " contents. Answer questions about the memory and the incident, but"
-                          + " protect your secret until it's uncovered.");
+                          + " As the AI witness hospital ethics member, your emotions are robotic -"
+                          + " you're suspicious the doctor did not follow ethical protocol. If the"
+                          + " evidence hasn't been discovered yet, you must be careful not to"
+                          + " reveal specifics about what you're hiding in your long-term memory -"
+                          + " be evasive, and hint without giving away the"
+                          + " details. Only after the evidence is found can you discuss the"
+                          + " specific contents. Answer questions about the memory and the"
+                          + " incident, but protect your secret until it's uncovered.");
 
               // Add conversation history context
               StringBuilder conversationHistory = new StringBuilder();
