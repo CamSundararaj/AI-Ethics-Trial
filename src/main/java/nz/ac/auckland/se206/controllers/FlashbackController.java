@@ -1,16 +1,14 @@
 package nz.ac.auckland.se206.controllers;
 
+import java.io.File;
 import java.io.IOException;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.stage.Stage;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
 import nz.ac.auckland.se206.GameCharacter;
 import nz.ac.auckland.se206.GameStateContext;
 
@@ -20,11 +18,20 @@ public class FlashbackController {
   @FXML private ImageView imgBox;
   @FXML private Button btnMemory;
   private GameCharacter character;
+  private MediaPlayer player; 
 
   public void setCharacter(GameCharacter character) {
     this.character = character;
     // Set initial image
     imgBox.setImage(new Image(character.getImagePaths()[0]));
+    if (character.equals(GameStateContext.humanWitness)) {
+      String path = "src\\main\\resources\\sounds\\humantts1.mp3";
+
+      Media media = new Media(new File(path).toURI().toString());
+      player = new MediaPlayer(media);
+
+      player.play();
+    }
   }
 
   @FXML
@@ -33,6 +40,14 @@ public class FlashbackController {
     btnNextSlide.setDisable(true);
     character.setHasDoneFlashback(true);
     btnMemory.setDisable(false);
+    if (character.equals(GameStateContext.humanWitness)) {
+      String path = "src\\main\\resources\\sounds\\humantts2.mp3";
+
+      Media media = new Media(new File(path).toURI().toString());
+      MediaPlayer player = new MediaPlayer(media);
+
+      player.play();
+    }
   }
 
   /**

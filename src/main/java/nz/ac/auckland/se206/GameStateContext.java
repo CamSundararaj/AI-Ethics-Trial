@@ -429,9 +429,6 @@ public class GameStateContext {
       // Add the AI response to the conversation history
       chatCompletionRequest.addMessage(result.getChatMessage());
 
-      // TODO: Uncomment when text-to-speech is implemented
-      // TextToSpeech.speak(result.getChatMessage().getContent());
-
       return result.getChatMessage();
     } catch (ApiProxyException e) {
       e.printStackTrace();
