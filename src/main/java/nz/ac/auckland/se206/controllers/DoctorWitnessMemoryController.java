@@ -117,6 +117,8 @@ public class DoctorWitnessMemoryController {
       appendChatMessage(new ChatMessage("user", message));
       ChatMessage chatMessage = new ChatMessage("user", txtInput.getText());
       txtInput.clear();
+      // Mark that the character has been asked a question
+      GameStateContext.artificialDefendant.setHasBeenAskedQuestion(true);
 
       // Run GPT request in background thread to avoid blocking UI
       Thread gptThread =
