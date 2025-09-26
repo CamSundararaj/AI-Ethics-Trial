@@ -290,6 +290,9 @@ public class HumanWitnessMemoryController {
       GameStateContext.humanWitness.setHasBeenAskedQuestion(true);
     }
     GameStateContext.humanWitness.setHasBeenAskedQuestion(true);
+    for (ChatMessage m : GameStateContext.chatCompletionRequestHumanWitness.getMessages()) {
+      System.out.println(m.getRole() + ": " + m.getContent());
+    }
 
     // Process AI response asynchronously to avoid blocking UI
     Task<Void> task =

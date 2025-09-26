@@ -70,7 +70,7 @@ public class GameCharacter {
   public String getMemoryFxml() {
     switch (name) {
       case ARTIFICIAL_DEFENDANT:
-        return "artificial_defendant_memory";
+        return "doctor_witness_memory";
       case ARTIFICIAL_WITNESS:
         return "artificial_witness_memory";
       case HUMAN_WITNESS:
