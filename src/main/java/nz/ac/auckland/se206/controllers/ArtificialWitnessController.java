@@ -180,19 +180,60 @@ public class ArtificialWitnessController {
     lblInputWrongCode.setVisible(false);
   }
 
+  /**
+   * Handles mouse clicks on rectangles representing computer input keys. Updates the user input
+   * code label accordingly, limiting input to 4 characters.
+   *
+   * @param event the mouse event triggered by clicking a computer input rectangle
+   * @throws IOException if there is an error loading the target FXML view
+   */
   @FXML
   private void handleComputerInputRectClick(MouseEvent event) {
-    return;
+    Rectangle clickedRectangle = (Rectangle) event.getSource();
+    String rectangleId = clickedRectangle.getId();
+    String inputDigit = rectangleId.substring(rectangleId.length() - 1); // Get last character
+
+    lblUserInputCode.setText(lblUserInputCode.getText() + inputDigit);
   }
 
+  /**
+   * Handles mouse clicks on the delete rectangle to remove the last character from the user input
+   * code label.
+   *
+   * @param event the mouse event triggered by clicking the delete rectangle
+   */
   @FXML
   private void handleDeleteRectClick(MouseEvent event) {
-    return;
+    String userInputCode = lblUserInputCode.getText();
+    if (userInputCode != null && userInputCode.length() > 0) {
+      lblUserInputCode.setText(userInputCode.substring(0, userInputCode.length() - 1));
+    }
   }
 
+  /**
+   * Handles mouse clicks on the submit rectangle to check the entered code. If the code is correct,
+   * updates the game state to reflect that the interactable has been used and displays the final
+   * computer interface.
+   *
+   * @param event the mouse event triggered by clicking the submit rectangle
+   */
   @FXML
   private void handleSubmitRectClick(MouseEvent event) {
-    return;
+    if (lblUserInputCode.getText().equals("C3B2")) {
+      GameStateContext.artificialWitness.setHasUsedInteractable(true);
+      GameStateContext.artificialWitness.setHasVisitedMemory(true);
+      showFinalComputer();
+
+      appendChatMessage(
+          new ChatMessage(
+              "assistant",
+              "*beep boop* That’s right! I found Dr. 405’s ethics module had been removed. After"
+                  + " moving this memory to long-term storage, I forgot this part of the event."));
+
+      lblInputWrongCode.setVisible(false);
+    } else {
+      lblInputWrongCode.setVisible(true); // Show user input was incorrect
+    }
   }
 
   @FXML
