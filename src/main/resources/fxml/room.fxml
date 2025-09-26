@@ -16,8 +16,10 @@
          </image>
       </ImageView>
       <Rectangle fx:id="rectArtificialWitness" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="188.0" layoutX="507.0" layoutY="306.0" onMouseClicked="#handleRectangleClick" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="89.0" />
+    
       <Rectangle fx:id="rectHumanWitness" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="171.0" layoutX="354.0" layoutY="323.0" onMouseClicked="#handleRectangleClick" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="77.0" />
       <Label layoutX="236.0" layoutY="19.0" text="SOFTENG206 - TrialAI" textFill="WHITE">
+  
          <font>
             <Font name="System Bold" size="38.0" />
          </font>
@@ -50,5 +52,6 @@
          <font>
             <Font size="14.0" />
          </font></Label>
+
    </children>
 </Pane>
