@@ -23,7 +23,6 @@ import nz.ac.auckland.se206.GameStateContext;
  * <ul>
  *   <li>Interact with different characters (witnesses and defendant) by clicking their rectangles
  *   <li>Monitor the countdown timer for both questioning and verdict phases
- *   <li>Submit their final verdict (Guilty/Not Guilty) during the guessing phase
  * </ul>
  *
  * <p>The controller handles state transitions between questioning and verdict phases, manages timer
@@ -45,8 +44,6 @@ public class RoomController {
 
   @FXML private Button btnVerdict;
 
-  /** Static reference to current instance for external state updates */
-  private static RoomController currentInstance;
 
   /**
    * Initializes the room controller when the FXML is loaded. Sets up the current instance
@@ -54,9 +51,6 @@ public class RoomController {
    */
   @FXML
   private void initialize() {
-    // Set this as the current instance for external updates
-    currentInstance = this;
-
     // Start the game timer if it's not already running
     if (!GameStateContext.timerRunning) {
       GameStateContext.CountdownTask.setTimerRunning(true);
