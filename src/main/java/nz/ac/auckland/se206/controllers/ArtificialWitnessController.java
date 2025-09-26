@@ -135,11 +135,11 @@ public class ArtificialWitnessController {
       ChatMessage startMemoryMessage =
           new ChatMessage(
               "assistant",
-              "*beep boop* We are now viewing my long-term memory files... This is the operating"
-                  + " theatre where the organs were transplanted. The room has been mostly cleared"
-                  + " up after the surgery and few items remain. This event was placed in my"
-                  + " long-term storage files, and many parts I cannot recollect exactly from"
-                  + " subconscious storage.");
+              "*beep boop* We are now viewing my (The AI Witness's) long-term memory files... This"
+                  + " is the operating theatre where the organs were transplanted. The room has"
+                  + " been mostly cleared up after the surgery and few items remain. This event was"
+                  + " placed in my long-term storage files, and many parts I cannot recollect"
+                  + " exactly from subconscious storage.");
       appendChatMessage(startMemoryMessage);
       GameStateContext.chatCompletionRequestArtificialWitness.addMessage(startMemoryMessage);
     }
@@ -239,7 +239,7 @@ public class ArtificialWitnessController {
           new ChatMessage(
               "assistant",
               "*beep boop* That’s right! I found Dr. 405’s ethics module had been removed. After"
-                  + " moving this memory to long-term storage, I forgot this part of the event.");
+                  + " moving this memory to long-term storage, I forgot I had found this.");
       appendChatMessage(lastInteractableMessage);
       GameStateContext.chatCompletionRequestArtificialWitness.addMessage(lastInteractableMessage);
 
@@ -341,23 +341,26 @@ public class ArtificialWitnessController {
                     "The player has discovered the hidden missing ethics module disc from the"
                         + " doctor (Dr. 405). Inside your memory you had this information and the"
                         + " player discovered it by searching your long term storage. The doctor"
-                        + " must have removed his ethical and moral subroutines before performing"
-                        + " the surgery! This disc is proof the doctor was not thinking morally"
-                        + " when he took the organs.";
+                        + " must have removed his own ethical and moral subroutines before"
+                        + " performing the surgery! This disc is proof the doctor was not thinking"
+                        + " morally when he took the organs.";
               } else {
                 contextMessage =
                     "The player has NOT yet discovered any hidden module discs. You (the hospital"
-                        + " ethics chairperson) are concealing a secret in your long term storage"
+                        + " ethics chairperson) have more information in your long term storage"
                         + " that could prove useful in determining if the doctor acted ethically or"
-                        + " not, but you MUST NOT reveal any specific details about this concealed"
-                        + " evidence, ethical module disks, or what the doctor did with his ethical"
-                        + " module disc. As the hospital ethics chairperson, you are ensuring that"
-                        + " all decisions within the hospital are made with the utmost care and"
-                        + " consideration for ethical implications. You should try to be helpful,"
-                        + " when pressed about details. Act unknowing and like you really cannot"
-                        + " remember every detail in long term storage because it's like a"
-                        + " subconcious something, but DO NOT reveal what you're hiding. You may"
-                        + " hint that there's more to the story without giving specifics.";
+                        + " not, but you MUST NOT reveal any specific details about this extra"
+                        + " memory you can't quite access because it's in long-term storage."
+                        + " Anything about evidence, ethical module disks, or what the doctor did"
+                        + " with his ethical module disc is not relevant until the player finds the"
+                        + " disc themselves. As the hospital ethics chairperson, you are ensuring"
+                        + " that all decisions within the hospital are made with the utmost care"
+                        + " and consideration for ethical implications. You should try to be"
+                        + " helpful, when pressed about details. Act unknowing and like you really"
+                        + " cannot remember every detail in long term storage because it's like a"
+                        + " subconscious, but DO NOT reveal what you're hiding. Emphasise that"
+                        + " long-term storage memories are not readily available and it takes time"
+                        + " to access all the particulars";
               }
 
               ChatMessage contextMsg =
@@ -372,11 +375,11 @@ public class ArtificialWitnessController {
                           + " As the AI witness hospital ethics member, your emotions are robotic -"
                           + " you're suspicious the doctor did not follow ethical protocol. If the"
                           + " evidence hasn't been discovered yet, you must be careful not to"
-                          + " reveal specifics about what you're hiding in your long-term memory -"
-                          + " be evasive, and hint without giving away the"
-                          + " details. Only after the evidence is found can you discuss the"
-                          + " specific contents. Answer questions about the memory and the"
-                          + " incident, but protect your secret until it's uncovered.");
+                          + " reveal specifics about what may be in your long-term memory - don't"
+                          + " give away details but your long-term memory might have more"
+                          + " information stored. Only after the evidence is found can you"
+                          + " discuss the specific contents. Answer questions about the memory and"
+                          + " the incident, but protect your secret until it's uncovered.");
 
               // Add conversation history context
               StringBuilder conversationHistory = new StringBuilder();
