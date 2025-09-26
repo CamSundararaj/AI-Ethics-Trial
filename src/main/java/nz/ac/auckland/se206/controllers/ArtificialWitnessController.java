@@ -354,6 +354,18 @@ public class ArtificialWitnessController {
                         + " long-term storage memories are not readily available and it takes time"
                         + " to access all the particulars";
               }
+              if (GameStateContext.humanWitness.getHasVisitedMemory()) {
+                contextMessage +=
+                    "The context and memory of the Human witness was (you can refer to this if the"
+                        + " user speaks to you about it):"
+                        + GameStateContext.humanWitness.getContext();
+              }
+              if (GameStateContext.artificialDefendant.getHasVisitedMemory()) {
+                contextMessage +=
+                    "The context and memory of the AI defendant was (you can refer to this if the"
+                        + " user speaks to you about it): user speaks to you about it:: "
+                        + GameStateContext.artificialDefendant.getContext();
+              }
 
               ChatMessage contextMsg =
                   new ChatMessage(

@@ -278,9 +278,6 @@ public class HumanWitnessMemoryController {
       GameStateContext.humanWitness.setHasBeenAskedQuestion(true);
     }
     GameStateContext.humanWitness.setHasBeenAskedQuestion(true);
-    for (ChatMessage m : GameStateContext.chatCompletionRequestHumanWitness.getMessages()) {
-      System.out.println(m.getRole() + ": " + m.getContent());
-    }
 
     // Process AI response asynchronously to avoid blocking UI
     Task<Void> task =
@@ -316,7 +313,18 @@ public class HumanWitnessMemoryController {
                         + " something, but DO NOT reveal what you're hiding. You may hint that"
                         + " there's more to the story without giving specifics.";
               }
-
+              if (GameStateContext.artificialWitness.getHasVisitedMemory()) {
+                contextMessage +=
+                    "The context and memory of the AI witness was (you can refer to this if the"
+                        + " user speaks to you about it): "
+                        + GameStateContext.artificialWitness.getContext();
+              }
+              if (GameStateContext.artificialDefendant.getHasVisitedMemory()) {
+                contextMessage +=
+                    "The context and memory of the AI defendant was (you can refer to this if the"
+                        + " user speaks to you about it): "
+                        + GameStateContext.artificialDefendant.getContext();
+              }
               ChatMessage contextMsg =
                   new ChatMessage(
                       "system",
