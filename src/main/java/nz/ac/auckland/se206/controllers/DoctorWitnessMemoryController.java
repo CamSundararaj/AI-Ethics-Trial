@@ -116,6 +116,7 @@ public class DoctorWitnessMemoryController {
     if (!message.isEmpty()) {
       appendChatMessage(new ChatMessage("user", message));
       ChatMessage chatMessage = new ChatMessage("user", txtInput.getText());
+      txtInput.clear();
 
       // Run GPT request in background thread to avoid blocking UI
       Thread gptThread =
@@ -141,15 +142,6 @@ public class DoctorWitnessMemoryController {
                 }
               });
       gptThread.start();
-      txtInput.clear();
-      try {
-        ChatMessage responseMessage =
-            GameStateContext.runGpt(
-                chatMessage, GameStateContext.chatCompletionRequestArtificialDefendant, "user");
-        appendChatMessage(responseMessage);
-      } catch (ApiProxyException e) {
-        throw new RuntimeException(e);
-      }
     }
   }
 
@@ -164,7 +156,8 @@ public class DoctorWitnessMemoryController {
     }
     String roleDisplay =
         msg.getRole().equals("assistant")
-            ? "AI Doctor" : msg.getRole().equals("user") ? "You": msg.getRole();
+            ? "AI Doctor"
+            : msg.getRole().equals("user") ? "You" : msg.getRole();
     txtOutput.appendText(roleDisplay + ": " + msg.getContent() + "\n\n");
     txtOutput.setScrollTop(Double.MAX_VALUE); // Auto-scroll to the bottom
   }
