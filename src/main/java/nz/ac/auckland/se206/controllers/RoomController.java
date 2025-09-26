@@ -110,13 +110,11 @@ public class RoomController {
     } else {
 
       GameStateContext.moveToRoom(character.getMemoryFxml());
-
-     
     }
   }
 
   @FXML
-  private void goToVerdict(ActionEvent e) throws IOException {
+  private void handleGoToVerdict(ActionEvent e) throws IOException {
     if (!GameStateContext.everyoneWasAskedQuestion()) {
       notSpokenToEveryoneWarning();
       return;
@@ -124,13 +122,15 @@ public class RoomController {
     GameStateContext.moveToRoom("verdict");
   }
 
+  // Displays a warning alert if the player tries to proceed to verdict without talking to all
+  // characters
   private void notSpokenToEveryoneWarning() {
+    // Show an alert dialog to inform the player
     javafx.scene.control.Alert alert =
         new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
     alert.setTitle("Talk to Everyone");
     alert.setHeaderText(null);
     alert.setContentText("Please make sure to talk to everyone before making your final decision.");
     alert.showAndWait();
-    return;
   }
 }

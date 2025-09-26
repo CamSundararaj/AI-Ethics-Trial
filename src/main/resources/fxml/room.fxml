@@ -39,7 +39,7 @@
             <Font size="17.0" />
          </font>
       </Label>
-      <Button fx:id="btnVerdict" layoutX="61.0" layoutY="74.0" mnemonicParsing="false" onAction="#goToVerdict" text="Enter Verdict" />
+      <Button fx:id="btnVerdict" layoutX="61.0" layoutY="74.0" mnemonicParsing="false" onAction="#handleGoToVerdict" text="Enter Verdict" />
       <Label layoutX="416.0" layoutY="571.0" text="Final 60 seconds can only be used to give the verdict. " />
    </children>
 </Pane>
