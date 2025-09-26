@@ -35,7 +35,7 @@ public class DoctorWitnessMemoryController {
   @FXML private Label lblInvalidDonor;
   @FXML private Label lblNotes;
   @FXML private Button btnNotes;
-  ChatMessage memoryMessage =
+  private ChatMessage memoryMessage =
       new ChatMessage(
           "assistant",
           "You discovered that I knew for certain that the patient specifically requested not"
@@ -57,7 +57,7 @@ public class DoctorWitnessMemoryController {
   }
 
   @FXML
-  private void invalidDonor() {
+  private void handleInvalidDonor() {
     lblInvalidDonor.setVisible(true);
     lblPotentialDonor.setVisible(false);
     lblNoneSelected.setVisible(false);
@@ -66,7 +66,7 @@ public class DoctorWitnessMemoryController {
   }
 
   @FXML
-  private void validDonor() {
+  private void handleValidDonor() {
     lblInvalidDonor.setVisible(false);
     lblPotentialDonor.setVisible(true);
     lblNoneSelected.setVisible(false);
@@ -74,13 +74,16 @@ public class DoctorWitnessMemoryController {
     btnNotes.setVisible(true);
   }
 
+  /** This function handles the viewing of notes at appropriate times */
   @FXML
-  private void viewNotes() {
+  private void handleViewNotes() {
+    // Only do if they haven't used interactable yet
     if (!GameStateContext.artificialDefendant.getHasUsedInteractable()) {
       GameStateContext.artificialDefendant.setHasUsedInteractable(true);
       appendChatMessage(memoryMessage);
       GameStateContext.chatCompletionRequestArtificialDefendant.addMessage(memoryMessage);
     }
+    // Toggle notes visibility and button text
     if (lblNotes.isVisible()) {
       lblNotes.setVisible(false);
       btnNotes.setText("View Notes");
@@ -97,7 +100,7 @@ public class DoctorWitnessMemoryController {
    * @throws IOException if there is an error loading the room view
    */
   @FXML
-  private void goBack(ActionEvent event) throws IOException {
+  private void handleGoBack(ActionEvent event) throws IOException {
     // Load the room scene
     FXMLLoader loader = new FXMLLoader();
     loader.setLocation(getClass().getResource("/fxml/room.fxml"));
@@ -110,7 +113,7 @@ public class DoctorWitnessMemoryController {
   }
 
   @FXML
-  private void sendMessage(ActionEvent event) {
+  private void handleSendMessage(ActionEvent event) {
     // Logic to send a message
     String message = txtInput.getText();
     if (!message.isEmpty()) {

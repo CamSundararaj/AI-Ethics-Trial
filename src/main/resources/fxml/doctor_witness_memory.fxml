@@ -15,7 +15,7 @@
          <font>
             <Font name="System Bold" size="18.0" />
          </font></Label>
-      <Button fx:id="btnGoBack" layoutX="961.0" layoutY="16.0" mnemonicParsing="false" onAction="#goBack" text="Back to Courtroom" />
+      <Button fx:id="btnGoBack" layoutX="961.0" layoutY="16.0" mnemonicParsing="false" onAction="#handleGoBack" text="Back to Courtroom" />
       
       <!-- Memory Environment Background (Hospital Room/Personal Space) -->
       <Rectangle fill="#34495e" height="402.0" layoutX="29.0" layoutY="59.0" stroke="#7f8c8d" strokeWidth="2.0" width="713.0" />
@@ -39,8 +39,8 @@
          </font>
       </Label>
       <TextArea fx:id="txtOutput" layoutX="773.0" layoutY="100.0" prefHeight="300.0" prefWidth="290.0" wrapText="true" />
-      <TextField fx:id="txtInput" layoutX="773.0" layoutY="415.0" onAction="#sendMessage" prefHeight="30.0" prefWidth="220.0" promptText="Speak with the witness..." />
-      <Button fx:id="btnSend" layoutX="1003.0" layoutY="415.0" mnemonicParsing="false" onAction="#sendMessage" prefHeight="30.0" prefWidth="60.0" text="Ask" />
+      <TextField fx:id="txtInput" layoutX="773.0" layoutY="415.0" onAction="#handleSendMessage" prefHeight="30.0" prefWidth="220.0" promptText="Speak with the witness..." />
+      <Button fx:id="btnSend" layoutX="1003.0" layoutY="415.0" mnemonicParsing="false" onAction="#handleSendMessage" prefHeight="30.0" prefWidth="60.0" text="Ask" />
    
       <!-- Timer and Instructions -->
       <Label fx:id="lblTimer" layoutX="50.0" layoutY="550.0" prefHeight="20.0" prefWidth="200.0" text="" textFill="#ecf0f1">
@@ -60,9 +60,9 @@
                   <Font name="System Bold" size="14.0" />
                </font>
             </Label>
-            <Button fx:id="btnJimmy" alignment="TOP_LEFT" layoutY="25.0" mnemonicParsing="false" onAction="#invalidDonor" prefHeight="25.0" prefWidth="192.0" text="Jimmy Smith" />
-            <Button fx:id="btnJane" alignment="TOP_LEFT" layoutY="62.0" mnemonicParsing="false" onAction="#invalidDonor" prefHeight="25.0" prefWidth="192.0" text="Jane Doe" />
-            <Button fx:id="btnWill" alignment="TOP_LEFT" layoutY="98.0" mnemonicParsing="false" onAction="#validDonor" prefHeight="25.0" prefWidth="192.0" text="Will John" />
+            <Button fx:id="btnJimmy" alignment="TOP_LEFT" layoutY="25.0" mnemonicParsing="false" onAction="#handleInvalidDonor" prefHeight="25.0" prefWidth="192.0" text="Jimmy Smith" />
+            <Button fx:id="btnJane" alignment="TOP_LEFT" layoutY="62.0" mnemonicParsing="false" onAction="#handleInvalidDonor" prefHeight="25.0" prefWidth="192.0" text="Jane Doe" />
+            <Button fx:id="btnWill" alignment="TOP_LEFT" layoutY="98.0" mnemonicParsing="false" onAction="#handleValidDonor" prefHeight="25.0" prefWidth="192.0" text="Will John" />
          </children>
       </Pane>
       <Pane layoutX="507.0" layoutY="133.0" prefHeight="315.0" prefWidth="192.0">
@@ -103,7 +103,7 @@
                   <Font size="14.0" />
                </font>
             </Label>
-            <Button fx:id="btnNotes" alignment="TOP_LEFT" layoutY="87.0" mnemonicParsing="false" onAction="#viewNotes" prefHeight="25.0" prefWidth="192.0" text="View Notes" visible="false" />
+            <Button fx:id="btnNotes" alignment="TOP_LEFT" layoutY="87.0" mnemonicParsing="false" onAction="#handleViewNotes" prefHeight="25.0" prefWidth="192.0" text="View Notes" visible="false" />
          </children>
       </Pane>
    </children>
