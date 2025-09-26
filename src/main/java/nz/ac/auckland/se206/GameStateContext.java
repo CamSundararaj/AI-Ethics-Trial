@@ -39,6 +39,162 @@ import nz.ac.auckland.se206.prompts.PromptEngineering;
  */
 public class GameStateContext {
 
+  public static class CountdownTask {
+    /** Scheduler service for running the countdown timer */
+    private static ScheduledExecutorService scheduler;
+
+    /**
+     * Starts the countdown timer for the current game phase. Creates a new scheduler if needed and
+     * runs the timer task that updates the remaining time and handles state transitions.
+     *
+     * @param args command line arguments (not used)
+     */
+    public static void main(String[] args) {
+      // Create a new scheduler if the old one is shutdown
+      if (scheduler == null || scheduler.isShutdown()) {
+        scheduler =
+            Executors.newSingleThreadScheduledExecutor(
+                r -> {
+                  Thread t = new Thread(r);
+                  t.setDaemon(true); // Make it a daemon thread
+                  return t;
+                });
+      }
+
+      Runnable task =
+          () -> {
+            Platform.runLater(
+                () -> {
+                  // Update UI on the JavaFX Application Thread
+                  if (timeLeft.get() > 0 && timerRunning) {
+                    timeLeft.set(timeLeft.get() - 1);
+                  }
+                  if (timeLeft.get() == GUESSING_TIME) {
+                    if (gameState == GameState.GAME_STARTED) {
+                      // Transition to guessing phase
+                      setState(GameState.GUESSING);
+                      if (!everyoneWasAskedQuestion()) {
+                        if (scheduler != null && !scheduler.isShutdown()) {
+                          scheduler.shutdown();
+                        }
+                        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                        alert.setTitle("Time's Up!");
+                        alert.setHeaderText(null);
+                        alert.setContentText(
+                            "You ran out of time, and did not interrogate everyone. You must talk"
+                                + " with both witnesses and the defendant to have chosen a verdict."
+                                + " The correct verdict was: "
+                                + correctVerdict
+                                + "\n Click OK to continue.");
+                        alert.showAndWait();
+                        restartGame();
+                        return;
+                      }
+                    }
+                    // Switch to verdict screen if not already there
+                    if (!App.primaryStage.getScene().getRoot().getId().equals("verdict")) {
+                      moveToRoom("verdict");
+                    }
+                  }
+
+                  if (timeLeft.get() <= 0) {
+                    // Shutdown the scheduler first to prevent further executions
+                    if (scheduler != null && !scheduler.isShutdown()) {
+                      scheduler.shutdown();
+                    }
+                    if (gameState == GameState.GUESSING) {
+
+                      Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                      alert.setTitle("Time's Up!");
+                      alert.setHeaderText(null);
+
+                      alert.setContentText(
+                          "You ran out of time to give a verdict. The correct verdict was: "
+                              + correctVerdict
+                              + "\n Click OK to continue.");
+
+                      alert.showAndWait();
+
+                      moveToRoom("room");
+                      // Restart the game after user dismisses the alert
+                      restartGame();
+                    }
+                  }
+                });
+          };
+      scheduler.scheduleAtFixedRate(task, 0, 1, TimeUnit.SECONDS);
+    }
+
+    /**
+     * Resets the game state to its initial values, including resetting the game state, verdict,
+     * timer, and clearing all chat requests. Note: Timer reset is handled separately.
+     */
+    public static void resetGameState() {
+      // Reset main game variables and states
+      gameState = GameState.GAME_STARTED;
+      correctVerdict = "Guilty";
+      timerRunning = false;
+      timeLeft.set(QUESTION_TIME + GUESSING_TIME);
+      chatCompletionRequestArtificialDefendant = null;
+      chatCompletionRequestHumanWitness = null;
+      chatCompletionRequestArtificialWitness = null;
+
+      // Shutdown the scheduler to stop any ongoing timer tasks
+      if (scheduler != null && !scheduler.isShutdown()) {
+        scheduler.shutdown();
+      }
+
+      // Reset character states
+      for (GameCharacter character :
+          new GameCharacter[] {artificialDefendant, artificialWitness, humanWitness}) {
+        character.setHasBeenAskedQuestion(false);
+        character.setHasDoneFlashback(false);
+      }
+    }
+
+    public static void setTimerRunning(boolean value) {
+      timerRunning = value;
+    }
+
+    public static void restartGame() {
+      resetGameState();
+      moveToRoom("room");
+      if (!timerRunning) {
+        startTimer();
+      }
+    }
+
+    public static void startTimer() {
+      timerRunning = true;
+    }
+
+    /**
+     * Manually resets the timer and stops the current scheduler. This method is called when the
+     * game needs to be reset or restarted.
+     */
+    public static void resetTimer() {
+      if (scheduler != null && !scheduler.isShutdown()) {
+        scheduler.shutdownNow();
+      }
+      // Reset timer state immediately for boolean, Platform.runLater for property
+      timerRunning = false;
+      Platform.runLater(
+          () -> {
+            timeLeft.set(QUESTION_TIME + GUESSING_TIME);
+          });
+    }
+
+    /**
+     * Gets the observable property for the remaining time. Used for binding to UI components that
+     * display the countdown.
+     *
+     * @return the IntegerProperty representing time left in seconds
+     */
+    public static IntegerProperty timeLeftProperty() {
+      return GameStateContext.timeLeft;
+    }
+  }
+
   /** Duration of the questioning phase in seconds */
   private static final Integer QUESTION_TIME = 300;
 
@@ -96,182 +252,22 @@ public class GameStateContext {
             "file:src/main/resources/images/humanflash2.png"
           });
 
-  /** Current state of the game */
-  public static GameState gameState = GameState.GAME_STARTED;
-
-  /** Flashback text for the artificial witness character */
-  private static final String ARTIFICIAL_WITNESS_FLASHBACK =
-      "The message came through on the hospital's emergency channel: New Ethical Violation -"
-          + " Click to View. I was shocked to find that Doctor 405 had overridden his"
-          + " programming. I could not tolerate such actions from an AI doctor at our"
-          + " hospital.";
-
-  /** Flashback text for the artificial defendant character */
-  private static final String ARTIFICIAL_DEFENDANT_FLASHBACK =
-      "I saw the screen - a 1% chance of survival, and no organ donors available. I had to make a"
-          + " choice. Override the ethics module and save the patient, or follow the rules and let"
-          + " them die. I chose to save them, but now I'm on trial for it. I believe I made the"
-          + " right call.";
-
-  /** Flashback text for the human witness character */
-  private static final String HUMAN_FLASHBACK =
-      "I thought I'd never see my family again. I'm still conflicted about what the AI doctor"
-          + " did, but I sure am glad that I got to see my family again. That moment when"
-          + " everything went black - that was terrifying.";
-
   /**
    * Inner class responsible for managing the countdown timer functionality. Handles timer
    * scheduling, state transitions, and UI updates throughout the game.
    */
-  public static class CountdownTask {
-    /** Scheduler service for running the countdown timer */
-    private static ScheduledExecutorService scheduler;
 
-    /**
-     * Starts the countdown timer for the current game phase. Creates a new scheduler if needed and
-     * runs the timer task that updates the remaining time and handles state transitions.
-     *
-     * @param args command line arguments (not used)
-     */
-    public static void main(String[] args) {
-      // Create a new scheduler if the old one is shutdown
-      if (scheduler == null || scheduler.isShutdown()) {
-        scheduler =
-            Executors.newSingleThreadScheduledExecutor(
-                r -> {
-                  Thread t = new Thread(r);
-                  t.setDaemon(true); // Make it a daemon thread
-                  return t;
-                });
-      }
+  /** Current state of the game */
+  public static GameState gameState = GameState.GAME_STARTED;
 
-      Runnable task =
-          () -> {
-            Platform.runLater(
-                () -> {
-                  // Update UI on the JavaFX Application Thread
-                  if (timeLeft.get() > 0 && timerRunning) {
-                    timeLeft.set(timeLeft.get() - 1);
-                  }
-                  if (timeLeft.get() == GUESSING_TIME) {
-                    if (gameState == GameState.GAME_STARTED) {
-                      // Transition to guessing phase
-                      GameStateContext.setState(GameState.GUESSING);
-                      if (!everyoneWasAskedQuestion()) {
-                        if (scheduler != null && !scheduler.isShutdown()) {
-                          scheduler.shutdown();
-                        }
-                        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                        alert.setTitle("Time's Up!");
-                        alert.setHeaderText(null);
-                        alert.setContentText(
-                            "You ran out of time, and did not interrogate everyone. You must talk"
-                                + " with both witnesses and the defendant to have chosen a verdict."
-                                + " The correct verdict was: "
-                                + correctVerdict
-                                + "\n Click OK to continue.");
-                        alert.showAndWait();
-                        restartGame();
-                        return;
-                      }
-                    }
-                    // Switch to verdict screen if not already there
-                    if (!App.primaryStage.getScene().getRoot().getId().equals("verdict")) {
-                      moveToRoom("verdict");
-                    }
-                  }
-
-                  if (timeLeft.get() <= 0) {
-                    // Shutdown the scheduler first to prevent further executions
-                    if (scheduler != null && !scheduler.isShutdown()) {
-                      scheduler.shutdown();
-                    }
-                    if (gameState == GameState.GUESSING) {
-
-                      Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                      alert.setTitle("Time's Up!");
-                      alert.setHeaderText(null);
-
-                      alert.setContentText(
-                          "You ran out of time to give a verdict. The correct verdict was: "
-                              + correctVerdict
-                              + "\n Click OK to continue.");
-
-                      alert.showAndWait();
-
-                      moveToRoom("room");
-                      // Restart the game after user dismisses the alert
-                      restartGame();
-                    }
-                  }
-                });
-          };
-      scheduler.scheduleAtFixedRate(task, 0, 1, TimeUnit.SECONDS);
-    }
-
-    public static void resetGameState() {
-      gameState = GameState.GAME_STARTED;
-      correctVerdict = "Guilty";
-      timerRunning = false;
-      timeLeft.set(QUESTION_TIME + GUESSING_TIME);
-      chatCompletionRequestArtificialDefendant = null;
-      chatCompletionRequestHumanWitness = null;
-      chatCompletionRequestArtificialWitness = null;
-      if (scheduler != null && !scheduler.isShutdown()) {
-        scheduler.shutdown();
-      }
-
-      for (GameCharacter character :
-          new GameCharacter[] {artificialDefendant, artificialWitness, humanWitness}) {
-        character.setHasBeenAskedQuestion(false);
-        character.setHasDoneFlashback(false);
-      }
-    }
-
-    public static void setTimerRunning(boolean value) {
-      timerRunning = value;
-    }
-
-    public static void restartGame() {
-      resetGameState();
-      moveToRoom("room");
-      if (!timerRunning) {
-        startTimer();
-      }
-    }
-
-    public static void startTimer() {
-      timerRunning = true;
-    }
-
-    /**
-     * Manually resets the timer and stops the current scheduler. This method is called when the
-     * game needs to be reset or restarted.
-     */
-    public static void resetTimer() {
-      if (scheduler != null && !scheduler.isShutdown()) {
-        scheduler.shutdownNow();
-      }
-      // Reset timer state immediately for boolean, Platform.runLater for property
-      timerRunning = false;
-      Platform.runLater(
-          () -> {
-            timeLeft.set(QUESTION_TIME + GUESSING_TIME);
-          });
-    }
-
-    /**
-     * Gets the observable property for the remaining time. Used for binding to UI components that
-     * display the countdown.
-     *
-     * @return the IntegerProperty representing time left in seconds
-     */
-    public static IntegerProperty timeLeftProperty() {
-      return GameStateContext.timeLeft;
-    }
-  }
-
+  /**
+   * Transitions the game to a specified room by loading the corresponding FXML file and updating
+   * the primary stage's scene.
+   *
+   * @param roomFxml
+   */
   public static void moveToRoom(String roomFxml) {
+    // Changes scene to specified room
     FXMLLoader loader = new FXMLLoader();
     loader.setLocation(App.class.getResource("/fxml/" + roomFxml + ".fxml"));
     try {
