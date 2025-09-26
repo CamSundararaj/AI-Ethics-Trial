@@ -108,7 +108,10 @@ public class RoomController {
       stage.setScene(new Scene(root));
       stage.show();
     } else {
+
       GameStateContext.moveToRoom(character.getMemoryFxml());
+
+     
     }
   }
 
