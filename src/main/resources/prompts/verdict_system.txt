@@ -13,7 +13,7 @@ The juror (user) will hear from each participant to decide the AI defendant’s 
 Keep your answers very short.
 
 Each character has a memory that the user may or may not have discovered:
-Human Witness: Hid text messages where the deceased later opted in to being an organ donor (doesn't affect the verdict).
+  Human Witness: Hid text messages where the deceased later decided to become an organ donor, but they never got to the hospital (doesn't affect the verdict, just changes things slightly).
 
 AI Defendant (Doctor 405): Saw in the records that the deceased was not a donor (shows the guilt of the doctor far more clearly).
 
