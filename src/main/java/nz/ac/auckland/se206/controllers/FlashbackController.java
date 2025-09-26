@@ -18,14 +18,14 @@ public class FlashbackController {
   @FXML private ImageView imgBox;
   @FXML private Button btnMemory;
   private GameCharacter character;
-  private MediaPlayer player; 
+  private MediaPlayer player;
 
   public void setCharacter(GameCharacter character) {
     this.character = character;
     // Set initial image
     imgBox.setImage(new Image(character.getImagePaths()[0]));
     if (character.equals(GameStateContext.humanWitness)) {
-      String path = "src\\main\\resources\\sounds\\humantts1.mp3";
+      String path = "src/main/resources/sounds/humantts1.mp3";
 
       Media media = new Media(new File(path).toURI().toString());
       player = new MediaPlayer(media);
@@ -41,7 +41,7 @@ public class FlashbackController {
     character.setHasDoneFlashback(true);
     btnMemory.setDisable(false);
     if (character.equals(GameStateContext.humanWitness)) {
-      String path = "src\\main\\resources\\sounds\\humantts2.mp3";
+      String path = "src/main/resources/sounds/humantts2.mp3";
 
       Media media = new Media(new File(path).toURI().toString());
       MediaPlayer player = new MediaPlayer(media);
