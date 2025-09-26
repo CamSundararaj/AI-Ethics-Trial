@@ -54,7 +54,9 @@ public class GameCharacter {
     this.hasVisitedMemory = value;
   }
 
+  // Get the FXML file name for the character's room
   public String getRoomFxml() {
+    // Return the room FXML name based on the character's name
     switch (name) {
       case ARTIFICIAL_DEFENDANT:
         return "artificial_defendant";
@@ -63,11 +65,14 @@ public class GameCharacter {
       case HUMAN_WITNESS:
         return "human_witness";
       default:
+        // This should never happen if all characters are handled
         throw new IllegalStateException("Unknown character: " + name);
     }
   }
 
+  // Get the FXML file name for the character's memory
   public String getMemoryFxml() {
+    // Return the memory FXML name based on the character's name
     switch (name) {
       case ARTIFICIAL_DEFENDANT:
         return "doctor_witness_memory";
@@ -76,11 +81,18 @@ public class GameCharacter {
       case HUMAN_WITNESS:
         return "human_witness_memory";
       default:
+        // This should never happen if all characters are handled
         throw new IllegalStateException("Unknown character: " + name);
     }
   }
 
+  /**
+   * Get the controller name for the character's room
+   *
+   * @return
+   */
   public String getController() {
+    // Return the controller name based on the character's name
     switch (name) {
       case ARTIFICIAL_DEFENDANT:
         return "ArtificialDefendantController";
@@ -89,11 +101,18 @@ public class GameCharacter {
       case HUMAN_WITNESS:
         return "HumanWitnessController";
       default:
+        // This should never happen if all characters are handled
         throw new IllegalStateException("Unknown character: " + name);
     }
   }
 
+  /**
+   * Get the controller name for the character's memory
+   *
+   * @return
+   */
   public String getMemoryController() {
+    // Return the memory controller name based on the character's name
     switch (name) {
       case ARTIFICIAL_DEFENDANT:
         return "ArtificialDefendantMemoryController";
@@ -102,6 +121,7 @@ public class GameCharacter {
       case HUMAN_WITNESS:
         return "HumanWitnessMemoryController";
       default:
+        // This should never happen if all characters are handled
         throw new IllegalStateException("Unknown character: " + name);
     }
   }
