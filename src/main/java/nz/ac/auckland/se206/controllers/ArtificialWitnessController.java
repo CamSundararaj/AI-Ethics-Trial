@@ -193,6 +193,10 @@ public class ArtificialWitnessController {
     String rectangleId = clickedRectangle.getId();
     String inputDigit = rectangleId.substring(rectangleId.length() - 1); // Get last character
 
+    if (lblUserInputCode.getText().length() >= 4) {
+      return; // Limit to 4 characters
+    }
+
     lblUserInputCode.setText(lblUserInputCode.getText() + inputDigit);
   }
 
