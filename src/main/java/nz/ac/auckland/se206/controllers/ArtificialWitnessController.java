@@ -228,11 +228,13 @@ public class ArtificialWitnessController {
       GameStateContext.artificialWitness.setHasVisitedMemory(true);
       showFinalComputer();
 
-      appendChatMessage(
+      ChatMessage lastInteractableMessage =
           new ChatMessage(
               "assistant",
               "*beep boop* That’s right! I found Dr. 405’s ethics module had been removed. After"
-                  + " moving this memory to long-term storage, I forgot this part of the event."));
+                  + " moving this memory to long-term storage, I forgot this part of the event.");
+      appendChatMessage(lastInteractableMessage);
+      GameStateContext.chatCompletionRequestArtificialWitness.addMessage(lastInteractableMessage);
 
       lblInputWrongCode.setVisible(false);
     } else {
