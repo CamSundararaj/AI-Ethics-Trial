@@ -26,6 +26,6 @@
       </ImageView>
       <Label fx:id="lblTimer" layoutX="31.0" layoutY="418.0" prefHeight="17.0" prefWidth="485.0" text="" />
       <Button fx:id="btnNextSlide" layoutX="258.0" layoutY="387.0" mnemonicParsing="false" onAction="#nextSlide" text="Next Slide" />
-      <Label layoutX="345.0" layoutY="417.0" text="Final 60 seconds can only be used to give the verdict. " />
+      <Label layoutX="404.0" layoutY="418.0" text="Final 60 seconds can only be used to give the verdict. " />
    </children>
 </Pane>

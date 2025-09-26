@@ -116,14 +116,7 @@ public class RoomController {
     } else {
       // For human witness: go to memory space first time after flashback, then regular room
       FXMLLoader loader = new FXMLLoader();
-      if (character.getName() == nz.ac.auckland.se206.Characters.HUMAN_WITNESS
-          || character.getName() == nz.ac.auckland.se206.Characters.ARTIFICIAL_WITNESS) {
-        // First visit after flashback - go to memory
-        loader.setLocation(getClass().getResource("/fxml/" + character.getMemoryFxml() + ".fxml"));
-      } else {
-        // All other characters OR human witness after visiting memory - go to regular room
-        loader.setLocation(getClass().getResource("/fxml/" + character.getRoomFxml() + ".fxml"));
-      }
+      loader.setLocation(getClass().getResource("/fxml/" + character.getMemoryFxml() + ".fxml"));
       Parent root = loader.load();
       Stage stage = (Stage) ((Node) e.getSource()).getScene().getWindow();
       stage.setScene(new Scene(root));
