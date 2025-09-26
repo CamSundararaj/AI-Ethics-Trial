@@ -340,7 +340,6 @@ public class GameStateContext {
                 .setModel(Model.GPT_4_1_MINI)
                 .setMaxTokens(100);
         request.addMessage(new ChatMessage("system", getSystemPrompt(role)));
-        request.addMessage(new ChatMessage("system", getFlashbackPrompt(role)));
 
         entry.setValue(request);
       }
@@ -403,23 +402,6 @@ public class GameStateContext {
     Map<String, String> map = new HashMap<>();
     map.put("role", role);
     return PromptEngineering.getPrompt("reminder", map) + "\n\n";
-  }
-
-  /**
-   * Generates the flashback prompt for a specific character role. Each character has a unique
-   * backstory that provides context for their responses.
-   *
-   * @param role the character role (e.g., "Human Witness", "Artificial Defendant")
-   * @return the formatted flashback prompt string with character-specific backstory
-   */
-  private static String getFlashbackPrompt(String role) {
-    Map<String, String> map = new HashMap<>();
-    map.put("Artificial Defendant", ARTIFICIAL_DEFENDANT_FLASHBACK);
-    map.put("Human Witness", HUMAN_FLASHBACK);
-    map.put("Artificial Witness", ARTIFICIAL_WITNESS_FLASHBACK);
-    String flashback = map.get(role);
-    map.put("flashback", flashback);
-    return PromptEngineering.getPrompt("flashback", map);
   }
 
   /**
