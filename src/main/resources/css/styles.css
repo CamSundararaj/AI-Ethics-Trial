@@ -1,0 +1,29 @@
+.radio-button {
+    -fx-font-size: 14px;
+    -fx-font-family: "consolas", monospace;
+    -fx-text-fill: white;
+}
+
+.radio-button .radio {
+    -fx-border-color: white;      /* ring color */
+    -fx-border-width: 0;
+    -fx-border-radius: 50%;
+    -fx-background-color: white;
+    -fx-padding: 3;
+}
+
+.radio-button:selected .radio {
+    -fx-mark-color: #0078d7;        /* inner dot color */
+}
+
+.radio-button:hover .radio {
+    -fx-border-color: #339cff;
+}
+
+.radio-button:disabled {
+    -fx-opacity: 0.5;
+}
+
+.label, .button, .text-field, .text-area, .radio-button {
+    -fx-font-family: "consolas", monospace;
+}
