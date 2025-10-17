@@ -114,6 +114,12 @@ public class HumanWitnessMemoryController {
                   + " on their birthday, the 13th of August."));
     }
 
+    // Ensure chat scrolls to bottom after all messages are displayed
+    Platform.runLater(
+        () -> {
+          txtOutput.setScrollTop(Double.MAX_VALUE);
+        });
+
     // Set focus to phone code input if it's visible
     if (txtPhoneCode.isVisible()) {
       txtPhoneCode.requestFocus();

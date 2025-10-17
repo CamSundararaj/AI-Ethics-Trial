@@ -8,7 +8,7 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<Pane fx:id="room" focusTraversable="true" prefHeight="599.0" prefWidth="831.0" style="-fx-background-color: #A9A9A9;" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.RoomController">
+<Pane fx:id="room" focusTraversable="true" prefHeight="599.0" prefWidth="831.0" style="-fx-background-color: #2c3e50;" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.RoomController">
    <children>
       <ImageView fitHeight="452.0" fitWidth="789.0" layoutX="326.0" layoutY="112.0" preserveRatio="true">
          <image>
@@ -16,30 +16,42 @@
          </image>
       </ImageView>
       <Rectangle fx:id="rectArtificialWitness" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="188.0" layoutX="507.0" layoutY="306.0" onMouseClicked="#handleRectangleClick" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="89.0" />
+    
       <Rectangle fx:id="rectHumanWitness" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="171.0" layoutX="354.0" layoutY="323.0" onMouseClicked="#handleRectangleClick" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="77.0" />
-      <Label layoutX="278.0" layoutY="22.0" text="SOFTENG206 - TrialAI">
+      <Label layoutX="236.0" layoutY="19.0" text="SOFTENG206 - TrialAI" textFill="WHITE">
+  
          <font>
-            <Font size="38.0" />
+            <Font name="System Bold" size="38.0" />
          </font>
       </Label>
-      <Label focusTraversable="false" layoutX="14.0" layoutY="119.0" prefHeight="452.0" prefWidth="316.0" text="An AI doctor is on trial for harvesting organs from a patient without consent. The procedure saved the life of the human witness, but violated the rights of the patient. An AI witness, representing the patient’s estate, is outraged that their client’s rights were ignored. Click on each character to interact with them and understand more about the situation before making a decision. &#10;&#10;You have five minutes to chat to everyone, then one minute to rule (Choose verdict and explain why).&#10;You must speak with both witnesses and the defendant." wrapText="true">
-         <font>
-            <Font size="17.0" />
-         </font>
-      </Label>
-      <Rectangle fx:id="rectArtificialDefendant" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="144.0" layoutX="644.0" layoutY="306.0" onMouseClicked="#handleRectangleClick" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="132.0" />
-      <Label fx:id="lblChat" layoutX="399.0" layoutY="85.0" prefHeight="28.0" prefWidth="330.0" text="Click someone to chat with them">
+      <Label focusTraversable="false" layoutX="14.0" layoutY="97.0" prefHeight="452.0" prefWidth="301.0" text="An AI doctor is on trial for harvesting organs from a non-donor. The procedure saved a life but went against the donor's wishes. An AI witness, representing the hospital, is outraged at the breach of ethics. Click on each character to interact with them and understand more about the situation before making a decision. &#10;&#10;You have five minutes to chat to everyone, then one minute to rule (Choose verdict and explain why).&#10;You must speak with both witnesses and the defendant." textFill="WHITE" wrapText="true">
          <font>
             <Font size="16.0" />
          </font>
       </Label>
-      <Label fx:id="lblTimer" layoutX="145.0" layoutY="571.0" prefHeight="17.0" prefWidth="148.0" text="" />
-      <Label fx:id="lblGuessTime" layoutX="322.0" layoutY="86.0" prefHeight="26.0" prefWidth="419.0">
+      <Rectangle fx:id="rectArtificialDefendant" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="144.0" layoutX="644.0" layoutY="306.0" onMouseClicked="#handleRectangleClick" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="132.0" />
+      <Label fx:id="lblChat" layoutX="399.0" layoutY="85.0" prefHeight="28.0" prefWidth="330.0" text="Click someone to chat with them" textFill="WHITE">
+         <font>
+            <Font size="16.0" />
+         </font>
+      </Label>
+      <Label fx:id="lblTimer" layoutX="14.0" layoutY="561.0" prefHeight="17.0" prefWidth="148.0" text="" textFill="WHITE">
+         <font>
+            <Font size="14.0" />
+         </font></Label>
+      <Label fx:id="lblGuessTime" layoutX="322.0" layoutY="86.0" prefHeight="26.0" prefWidth="419.0" textFill="WHITE">
          <font>
             <Font size="17.0" />
          </font>
       </Label>
-      <Button fx:id="btnVerdict" layoutX="61.0" layoutY="74.0" mnemonicParsing="false" onAction="#handleGoToVerdict" text="Enter Verdict" />
-      <Label layoutX="416.0" layoutY="571.0" text="Final 60 seconds can only be used to give the verdict. " />
+      <Button fx:id="btnVerdict" layoutX="14.0" layoutY="104.0" mnemonicParsing="false" onAction="#handleGoToVerdict" style="-fx-background-color: white;" text="Enter Verdict">
+         <font>
+            <Font size="14.0" />
+         </font></Button>
+      <Label layoutX="416.0" layoutY="571.0" text="Final 60 seconds can only be used to give the verdict. " textFill="WHITE">
+         <font>
+            <Font size="14.0" />
+         </font></Label>
+
    </children>
 </Pane>

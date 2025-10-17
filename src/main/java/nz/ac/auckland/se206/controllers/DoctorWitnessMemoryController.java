@@ -1,6 +1,7 @@
 package nz.ac.auckland.se206.controllers;
 
 import java.io.IOException;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -53,6 +54,11 @@ public class DoctorWitnessMemoryController {
       e.printStackTrace();
       return;
     }
+    // Ensure chat scrolls to bottom after all messages are displayed
+    Platform.runLater(
+        () -> {
+          txtOutput.setScrollTop(Double.MAX_VALUE);
+        });
     displayMessages();
   }
 
@@ -187,5 +193,6 @@ public class DoctorWitnessMemoryController {
         GameStateContext.chatCompletionRequestArtificialDefendant.getMessages()) {
       appendChatMessage(msg);
     }
+    txtOutput.setScrollTop(Double.MAX_VALUE);
   }
 }

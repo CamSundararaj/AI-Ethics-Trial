@@ -16,7 +16,6 @@ public class FlashbackController {
   @FXML private Button btnNextSlide;
   @FXML private Button btnGoBack;
   @FXML private ImageView imgBox;
-  @FXML private Button btnMemory;
   private GameCharacter character;
   private MediaPlayer player;
 
@@ -39,7 +38,6 @@ public class FlashbackController {
     imgBox.setImage(new Image(character.getImagePaths()[1]));
     btnNextSlide.setDisable(true);
     character.setHasDoneFlashback(true);
-    btnMemory.setDisable(false);
     if (character.equals(GameStateContext.humanWitness)) {
       String path = "src/main/resources/sounds/humantts2.mp3";
 

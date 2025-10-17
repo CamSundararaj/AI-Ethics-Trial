@@ -117,7 +117,11 @@ public class ArtificialWitnessController {
       e.printStackTrace();
       return;
     }
-
+    // Ensure chat scrolls to bottom after all messages are displayed
+    Platform.runLater(
+        () -> {
+          txtOutput.setScrollTop(Double.MAX_VALUE);
+        });
     // Display any existing conversation history (excluding system messages)
     for (ChatMessage msg : GameStateContext.chatCompletionRequestArtificialWitness.getMessages()) {
       if (!msg.getRole().equals("system")) {

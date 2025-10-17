@@ -9,7 +9,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
-import javafx.scene.control.TextField;
+import javafx.scene.control.TextArea;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionResult;
 import nz.ac.auckland.apiproxy.chat.openai.ChatMessage;
@@ -20,12 +20,13 @@ import nz.ac.auckland.se206.GameStateContext;
 import nz.ac.auckland.se206.prompts.PromptEngineering;
 
 public class VerdictController {
-  @FXML private TextField txtRationale;
+  @FXML private TextArea txtRationale;
   @FXML private Button btnSubmit;
   @FXML private Label lblTimer;
   @FXML private RadioButton radioGuilty;
   @FXML private RadioButton radioNotGuilty;
   @FXML private Label lblLoading;
+  @FXML private Button btnBackToCourtroom;
 
   @FXML
   private void initialize() {
@@ -68,6 +69,7 @@ public class VerdictController {
     radioGuilty.setDisable(true);
     radioNotGuilty.setDisable(true);
     lblLoading.setVisible(true);
+    btnBackToCourtroom.setDisable(true);
     // Update game state to reflect that a verdict has been given
     GameStateContext.gameState = GameStateContext.GameState.VERDICT_GIVEN;
     // Stop the timer as the game is concluding
@@ -124,5 +126,13 @@ public class VerdictController {
 
     Thread thread = new Thread(task);
     thread.start();
+  }
+
+  @FXML
+  private void handleBackToCourtroomClick(ActionEvent event) {
+    if (GameStateContext.CountdownTask.timeLeftProperty().get() <= GameStateContext.GUESSING_TIME) {
+      GameStateContext.moveToRoom("room");
+      btnBackToCourtroom.setDisable(true);
+    }
   }
 }
