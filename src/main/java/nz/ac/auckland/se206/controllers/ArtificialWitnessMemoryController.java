@@ -11,6 +11,8 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Rectangle;
 import nz.ac.auckland.apiproxy.chat.openai.ChatMessage;
@@ -36,7 +38,7 @@ import nz.ac.auckland.se206.GameStateContext;
  *   <li>The witness AI is contextually aware of player interactions with the interactable
  * </ul>
  */
-public class ArtificialWitnessController {
+public class ArtificialWitnessMemoryController {
   /** Button to return to the main room */
   @FXML private Button btnGoBack;
 
@@ -290,6 +292,14 @@ public class ArtificialWitnessController {
   @FXML
   private void goBack(ActionEvent event) throws IOException {
     GameStateContext.moveToRoom("room");
+  }
+
+  @FXML
+  private void handleKeyReleased(KeyEvent event) {
+    if (event.getCode() == KeyCode.ENTER) {
+      sendMessage(new ActionEvent());
+      event.consume(); // Prevents adding a new line in the TextField
+    }
   }
 
   /**
