@@ -35,9 +35,12 @@ public class FlashbackController {
 
   @FXML
   private void onGoNextSlide(ActionEvent event) {
+    // When going to next slide load new image for it
     imgBox.setImage(new Image(character.getImagePaths()[1]));
     btnNextSlide.setDisable(true);
     character.setHasDoneFlashback(true);
+
+    // If human witness play tts behind new slide
     if (character.equals(GameStateContext.humanWitness)) {
       String path = "src/main/resources/sounds/humantts2.mp3";
 
