@@ -195,6 +195,16 @@ public class GameStateContext {
     }
   }
 
+  /** Enumeration defining the possible states of the game. */
+  public enum GameState {
+    /** Initial state where players can question witnesses and gather evidence */
+    GAME_STARTED,
+    /** Final state where players must choose a verdict within the time limit */
+    GUESSING,
+    /** State indicating that a verdict has been given */
+    VERDICT_GIVEN
+  }
+
   /** Duration of the questioning phase in seconds */
   private static final Integer QUESTION_TIME = 300;
 
@@ -219,16 +229,6 @@ public class GameStateContext {
 
   /** Chat completion request for the artificial defendant character */
   public static ChatCompletionRequest chatCompletionRequestArtificialDefendant;
-
-  /** Enumeration defining the possible states of the game. */
-  public enum GameState {
-    /** Initial state where players can question witnesses and gather evidence */
-    GAME_STARTED,
-    /** Final state where players must choose a verdict within the time limit */
-    GUESSING,
-    /** State indicating that a verdict has been given */
-    VERDICT_GIVEN
-  }
 
   public static GameCharacter artificialDefendant =
       new GameCharacter(
