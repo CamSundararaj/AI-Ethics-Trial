@@ -410,6 +410,7 @@ public class ArtificialWitnessMemoryController {
               // Add conversation history context
               StringBuilder conversationHistory = new StringBuilder();
               conversationHistory.append("Recent conversation in this memory space:\n");
+              // Load through all previous messages to give context
               for (ChatMessage msg :
                   GameStateContext.chatCompletionRequestArtificialWitness.getMessages()) {
                 if (!msg.getRole().equals("system")
@@ -424,6 +425,7 @@ public class ArtificialWitnessMemoryController {
                 }
               }
 
+              // Pass history context through
               ChatMessage historyMsg =
                   new ChatMessage(
                       "system",
