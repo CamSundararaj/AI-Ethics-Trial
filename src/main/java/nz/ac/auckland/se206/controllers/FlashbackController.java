@@ -34,7 +34,7 @@ public class FlashbackController {
   }
 
   @FXML
-  private void handleNextSlide(ActionEvent event) {
+  private void onGoNextSlide(ActionEvent event) {
     imgBox.setImage(new Image(character.getImagePaths()[1]));
     btnNextSlide.setDisable(true);
     character.setHasDoneFlashback(true);
@@ -55,7 +55,7 @@ public class FlashbackController {
    * @throws IOException if there is an error loading the room view
    */
   @FXML
-  private void goBack(ActionEvent event) throws IOException {
+  private void onGoBack(ActionEvent event) throws IOException {
     GameStateContext.moveToRoom("room");
   }
 
