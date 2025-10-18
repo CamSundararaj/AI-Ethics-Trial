@@ -131,7 +131,7 @@ public class DoctorWitnessMemoryController {
   private void handleSendMessage(ActionEvent event) {
     // Logic to send a message
     String message = txtInput.getText();
-    if (!message.isEmpty()) {
+    if (!message.strip().isEmpty()) {
       appendChatMessage(new ChatMessage("user", message));
       ChatMessage chatMessage = new ChatMessage("user", txtInput.getText());
       txtInput.clear();

@@ -274,7 +274,7 @@ public class HumanWitnessMemoryController {
     txtInput.clear();
 
     // Don't process empty messages
-    if (input.isEmpty()) {
+    if (input.strip().isEmpty()) {
       return;
     }
 
