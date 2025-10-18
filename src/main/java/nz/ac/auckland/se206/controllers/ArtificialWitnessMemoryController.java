@@ -38,22 +38,22 @@ import nz.ac.auckland.se206.GameStateContext;
  * </ul>
  */
 public class ArtificialWitnessMemoryController {
-  /** Button to return to the main room */
+  /** Button to return to the main room. */
   @FXML private Button btnGoBack;
 
-  /** Text field for user input/questions */
+  /** Text field for user input/questions. */
   @FXML private TextArea txtInput;
 
-  /** Text area displaying the conversation history */
+  /** Text area displaying the conversation history. */
   @FXML private TextArea txtOutput;
 
-  /** Button to send user messages */
+  /** Button to send user messages. */
   @FXML private Button btnSend;
 
-  /** Label displaying the remaining time */
+  /** Label displaying the remaining time. */
   @FXML private Label lblTimer;
 
-  /** Rectangles representing input keys on computer */
+  /** Rectangles representing input keys on computer. */
   @FXML private Rectangle rectA;
 
   @FXML private Rectangle rectB;
@@ -64,21 +64,21 @@ public class ArtificialWitnessMemoryController {
   @FXML private Rectangle rectSubmit;
   @FXML private Rectangle rectDelete;
 
-  /** Label displaying user's inputted code for computer */
+  /** Label displaying user's inputted code for computer. */
   @FXML private Label lblUserInputCode;
 
-  /** Label displaying error if incorrect code */
+  /** Label displaying error if incorrect code. */
   @FXML private Label lblInputWrongCode;
 
   /** Label identifying the module disk */
   @FXML private Label lblModuleDisc;
 
-  /** Image Views representing computer and disc, show up after first interaction */
+  /** Image Views representing computer and disc, show up after first interaction. */
   @FXML private ImageView imgViewComputer;
 
   @FXML private ImageView imgViewDisc;
 
-  /** Rectangle representing the first computer and disc interactable */
+  /** Rectangle representing the first computer and disc interactable. */
   @FXML private Rectangle rectDiskAndComputer;
 
   // Image for pre finding code
@@ -176,7 +176,7 @@ public class ArtificialWitnessMemoryController {
     lblModuleDisc.setVisible(true);
   }
 
-  /** Hide all computer search interactable elements */
+  /** Hide all computer search interactable elements. */
   private void hideAllComputerSearchElements() {
     // Hide the computer search elements
     rectA.setVisible(false);
@@ -262,7 +262,7 @@ public class ArtificialWitnessMemoryController {
   /**
    * Handles mouse clicks on the disc and computer rectangle to reveal the computer interface.
    *
-   * @param event
+   * @param event The mouse clicking the area event in java fx triggering this method.
    */
   @FXML
   private void handleDiscAndComputerClick(MouseEvent event) {
