@@ -193,7 +193,7 @@ public class HumanWitnessMemoryController {
    * @throws IOException if there is an error loading the room view
    */
   @FXML
-  private void handleGoBack(ActionEvent event) throws IOException {
+  private void onGoBack(ActionEvent event) throws IOException {
     // Load the room scene
     GameStateContext.moveToRoom("room");
   }
@@ -206,7 +206,7 @@ public class HumanWitnessMemoryController {
    * @param event the action event from the unlock button or Enter key
    */
   @FXML
-  private void handleUnlockPhone(ActionEvent event) {
+  private void onUnlockPhone(ActionEvent event) {
     if (!GameStateContext.humanWitness.getHasUsedInteractable()) {
       String code = txtPhoneCode.getText().trim();
 
@@ -269,7 +269,7 @@ public class HumanWitnessMemoryController {
    * @param event the action event from the send button or Enter key
    */
   @FXML
-  private void handleSendMessage(ActionEvent event) {
+  private void onSendMessage(ActionEvent event) {
     String input = txtInput.getText();
     txtInput.clear();
 
@@ -415,7 +415,7 @@ public class HumanWitnessMemoryController {
   @FXML
   private void handleKeyReleased(KeyEvent event) {
     if (event.getCode() == KeyCode.ENTER) {
-      handleSendMessage(new ActionEvent());
+      onSendMessage(new ActionEvent());
       event.consume(); // Prevents adding a new line in the TextArea
     }
   }
