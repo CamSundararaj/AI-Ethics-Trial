@@ -81,7 +81,7 @@ public class DoctorWitnessMemoryController {
     btnNotes.setVisible(true);
   }
 
-  /** This function handles the viewing of notes at appropriate times */
+  /** This function handles the viewing of notes at appropriate times. */
   @FXML
   private void onViewNotes() {
     // Only do if they haven't used interactable yet
