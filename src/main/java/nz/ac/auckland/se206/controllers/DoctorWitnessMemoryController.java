@@ -163,12 +163,12 @@ public class DoctorWitnessMemoryController {
                           "user");
 
                   // Update UI on JavaFX Application Thread
-                  javafx.application.Platform.runLater(
+                  Platform.runLater(
                       () -> {
                         appendChatMessage(responseMessage);
                       });
                 } catch (ApiProxyException e) {
-                  javafx.application.Platform.runLater(
+                  Platform.runLater(
                       () -> {
                         throw new RuntimeException(e);
                       });

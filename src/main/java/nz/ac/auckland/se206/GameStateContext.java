@@ -191,7 +191,7 @@ public class GameStateContext {
      * @return the IntegerProperty representing time left in seconds
      */
     public static IntegerProperty timeLeftProperty() {
-      return GameStateContext.timeLeft;
+      return timeLeft;
     }
   }
 
