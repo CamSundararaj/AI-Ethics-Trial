@@ -11,7 +11,8 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import nz.ac.auckland.apiproxy.chat.openai.ChatMessage;
@@ -25,7 +26,7 @@ public class DoctorWitnessMemoryController {
   @FXML private Label messageHeader;
   @FXML private TextArea txtMessages;
   @FXML private TextArea txtOutput;
-  @FXML private TextField txtInput;
+  @FXML private TextArea txtInput;
   @FXML private Button btnSend;
   @FXML private Label lblTimer;
   @FXML private Button btnJimmy;
@@ -119,10 +120,18 @@ public class DoctorWitnessMemoryController {
   }
 
   @FXML
+  private void handleKeyReleased(KeyEvent event) {
+    if (event.getCode() == KeyCode.ENTER) {
+      handleSendMessage(new ActionEvent());
+      event.consume(); // Prevents adding a new line in the TextArea
+    }
+  }
+
+  @FXML
   private void handleSendMessage(ActionEvent event) {
     // Logic to send a message
     String message = txtInput.getText();
-    if (!message.isEmpty()) {
+    if (!message.strip().isEmpty()) {
       appendChatMessage(new ChatMessage("user", message));
       ChatMessage chatMessage = new ChatMessage("user", txtInput.getText());
       txtInput.clear();

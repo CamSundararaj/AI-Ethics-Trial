@@ -8,9 +8,10 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Rectangle;
 import nz.ac.auckland.apiproxy.chat.openai.ChatMessage;
@@ -36,12 +37,12 @@ import nz.ac.auckland.se206.GameStateContext;
  *   <li>The witness AI is contextually aware of player interactions with the interactable
  * </ul>
  */
-public class ArtificialWitnessController {
+public class ArtificialWitnessMemoryController {
   /** Button to return to the main room */
   @FXML private Button btnGoBack;
 
   /** Text field for user input/questions */
-  @FXML private TextField txtInput;
+  @FXML private TextArea txtInput;
 
   /** Text area displaying the conversation history */
   @FXML private TextArea txtOutput;
@@ -306,6 +307,14 @@ public class ArtificialWitnessController {
     GameStateContext.moveToRoom("room");
   }
 
+  @FXML
+  private void handleKeyReleased(KeyEvent event) {
+    if (event.getCode() == KeyCode.ENTER) {
+      handleSendMessage(new ActionEvent());
+      event.consume(); // Prevents adding a new line in the TextArea
+    }
+  }
+
   /**
    * Handles sending a message to the human witness. Processes user input asynchronously to avoid
    * blocking the UI while waiting for the AI response. The witness is aware of whether the player
@@ -319,7 +328,7 @@ public class ArtificialWitnessController {
     txtInput.clear();
 
     // Don't process empty messages
-    if (input.isEmpty()) {
+    if (input.strip().isEmpty()) {
       return;
     }
 

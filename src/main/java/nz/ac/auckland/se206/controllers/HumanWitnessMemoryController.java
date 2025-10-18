@@ -9,6 +9,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import nz.ac.auckland.apiproxy.chat.openai.ChatMessage;
 import nz.ac.auckland.apiproxy.config.ApiProxyConfig;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
@@ -38,7 +40,7 @@ public class HumanWitnessMemoryController {
   @FXML private Button btnGoBack;
 
   /** Text field for user input/questions */
-  @FXML private TextField txtInput;
+  @FXML private TextArea txtInput;
 
   /** Text area displaying the conversation history */
   @FXML private TextArea txtOutput;
@@ -272,7 +274,7 @@ public class HumanWitnessMemoryController {
     txtInput.clear();
 
     // Don't process empty messages
-    if (input.isEmpty()) {
+    if (input.strip().isEmpty()) {
       return;
     }
 
@@ -408,6 +410,14 @@ public class HumanWitnessMemoryController {
 
     Thread thread = new Thread(task);
     thread.start();
+  }
+
+  @FXML
+  private void handleKeyReleased(KeyEvent event) {
+    if (event.getCode() == KeyCode.ENTER) {
+      handleSendMessage(new ActionEvent());
+      event.consume(); // Prevents adding a new line in the TextArea
+    }
   }
 
   /**

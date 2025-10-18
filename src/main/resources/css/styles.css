@@ -1,0 +1,63 @@
+.radio-button {
+  -fx-font-size: 14px;
+  -fx-font-family: "consolas", monospace;
+  -fx-text-fill: white;
+  -fx-background-color: blue;
+}
+
+.radio-button .radio {
+  -fx-border-color: white;
+  /* ring color */
+  -fx-border-width: 0;
+  -fx-border-radius: 50%;
+  -fx-background-color: white;
+  -fx-padding: 3;
+}
+
+.radio-button:hover .radio {
+  -fx-border-color: #339cff;
+}
+
+.radio-button:disabled {
+  -fx-opacity: 0.5;
+}
+
+.label,
+.button,
+.text-field,
+.text-area,
+.radio-button {
+  -fx-font-family: "consolas", monospace;
+}
+
+.text-field,
+.text-area .content {
+  -fx-background-color: #2c3e50;
+  -fx-text-fill: white;
+}
+
+.text-area {
+  -fx-text-fill: white;
+  -fx-font-size: 14px;
+}
+
+.button {
+  -fx-background-color: white;
+  -fx-text-fill: black;
+  -fx-font-size: 14px;
+  -fx-font-weight: normal;
+}
+
+.button:hover {
+  -fx-background-color: white;
+  -fx-font-size: 14px;
+  -fx-font-weight: normal;
+}
+
+.button:hover {
+  -fx-background-color: white;
+}
+
+.conversation-area .label {
+  -fx-text-fill: white;
+}
