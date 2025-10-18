@@ -303,14 +303,14 @@ public class ArtificialWitnessMemoryController {
    * @throws IOException if there is an error loading the room view
    */
   @FXML
-  private void handleGoBack(ActionEvent event) throws IOException {
+  private void onGoBack(ActionEvent event) throws IOException {
     GameStateContext.moveToRoom("room");
   }
 
   @FXML
   private void handleKeyReleased(KeyEvent event) {
     if (event.getCode() == KeyCode.ENTER) {
-      handleSendMessage(new ActionEvent());
+      onSendMessage(new ActionEvent());
       event.consume(); // Prevents adding a new line in the TextArea
     }
   }
@@ -323,7 +323,7 @@ public class ArtificialWitnessMemoryController {
    * @param event the action event from the send button or Enter key
    */
   @FXML
-  private void handleSendMessage(ActionEvent event) {
+  private void onSendMessage(ActionEvent event) {
     String input = txtInput.getText();
     txtInput.clear();
 
