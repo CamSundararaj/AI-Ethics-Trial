@@ -114,7 +114,7 @@ public class RoomController {
   }
 
   @FXML
-  private void handleGoToVerdict(ActionEvent e) throws IOException {
+  private void onGoToVerdict(ActionEvent e) throws IOException {
     if (!GameStateContext.everyoneWasAskedQuestion()) {
       notSpokenToEveryoneWarning();
       return;
