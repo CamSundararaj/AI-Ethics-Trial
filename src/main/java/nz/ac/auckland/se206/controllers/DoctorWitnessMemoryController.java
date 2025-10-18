@@ -64,7 +64,7 @@ public class DoctorWitnessMemoryController {
   }
 
   @FXML
-  private void handleInvalidDonor() {
+  private void onCheckInvalidDonor() {
     lblInvalidDonor.setVisible(true);
     lblPotentialDonor.setVisible(false);
     lblNoneSelected.setVisible(false);
@@ -73,7 +73,7 @@ public class DoctorWitnessMemoryController {
   }
 
   @FXML
-  private void handleValidDonor() {
+  private void onCheckValidDonor() {
     lblInvalidDonor.setVisible(false);
     lblPotentialDonor.setVisible(true);
     lblNoneSelected.setVisible(false);
@@ -83,7 +83,7 @@ public class DoctorWitnessMemoryController {
 
   /** This function handles the viewing of notes at appropriate times */
   @FXML
-  private void handleViewNotes() {
+  private void onViewNotes() {
     // Only do if they haven't used interactable yet
     if (!GameStateContext.artificialDefendant.getHasUsedInteractable()) {
       GameStateContext.artificialDefendant.setHasUsedInteractable(true);
@@ -107,7 +107,7 @@ public class DoctorWitnessMemoryController {
    * @throws IOException if there is an error loading the room view
    */
   @FXML
-  private void handleGoBack(ActionEvent event) throws IOException {
+  private void onGoBack(ActionEvent event) throws IOException {
     // Load the room scene
     FXMLLoader loader = new FXMLLoader();
     loader.setLocation(getClass().getResource("/fxml/room.fxml"));
@@ -122,13 +122,13 @@ public class DoctorWitnessMemoryController {
   @FXML
   private void handleKeyReleased(KeyEvent event) {
     if (event.getCode() == KeyCode.ENTER) {
-      handleSendMessage(new ActionEvent());
+      onSendMessage(new ActionEvent());
       event.consume(); // Prevents adding a new line in the TextArea
     }
   }
 
   @FXML
-  private void handleSendMessage(ActionEvent event) {
+  private void onSendMessage(ActionEvent event) {
     // Logic to send a message
     String message = txtInput.getText();
     if (!message.strip().isEmpty()) {
