@@ -130,7 +130,7 @@ public class VerdictController {
 
   @FXML
   private void handleBackToCourtroomClick(ActionEvent event) {
-    if (GameStateContext.CountdownTask.timeLeftProperty().get() <= GameStateContext.GUESSING_TIME) {
+    if (GameStateContext.CountdownTask.timeLeftProperty().get() > GameStateContext.GUESSING_TIME) {
       GameStateContext.moveToRoom("room");
       btnBackToCourtroom.setDisable(true);
     }
