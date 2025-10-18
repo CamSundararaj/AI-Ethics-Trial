@@ -27,6 +27,7 @@ public class VerdictController {
   @FXML private RadioButton radioNotGuilty;
   @FXML private Label lblLoading;
   @FXML private Button btnBackToCourtroom;
+  public static VerdictController verdictControllerInstance;
 
   @FXML
   private void initialize() {
@@ -36,10 +37,11 @@ public class VerdictController {
         .bind(GameStateContext.CountdownTask.timeLeftProperty().asString("%d seconds left"));
 
     GameStateContext.gameState = GameStateContext.GameState.GUESSING;
+    verdictControllerInstance = this;
   }
 
   @FXML
-  private void handleSubmitVerdict(ActionEvent event) {
+  public void handleSubmitVerdict(ActionEvent event) {
     String rationale = txtRationale.getText().trim();
     if (rationale.isEmpty()) {
       // Handle empty rationale (e.g., show an error message)
