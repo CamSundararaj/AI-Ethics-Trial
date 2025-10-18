@@ -17,7 +17,7 @@
          <font>
             <Font name="System Bold" size="18.0" />
          </font></Label>
-      <Button fx:id="btnGoBack" layoutX="1050.0" layoutY="16.0" mnemonicParsing="false" onAction="#goBack" text="Back to Courtroom" />
+      <Button fx:id="btnGoBack" layoutX="1050.0" layoutY="16.0" mnemonicParsing="false" onAction="#handleGoBack" text="Back to Courtroom" />
       
       <!-- Memory Environment Background (Hospital Room/Personal Space) -->
       <Rectangle fill="#34495e" height="400.0" layoutX="30.0" layoutY="60.0" stroke="#7f8c8d" strokeWidth="2.0" width="800.0" />
@@ -50,8 +50,8 @@
          </font>
       </Label>
       <TextArea fx:id="txtOutput" editable="false" layoutX="875.0" layoutY="100.0" prefHeight="300.0" prefWidth="290.0" wrapText="true" />
-      <TextField fx:id="txtInput" layoutX="875.0" layoutY="415.0" onAction="#sendMessage" prefHeight="30.0" prefWidth="220.0" promptText="Speak with the witness..." />
-      <Button fx:id="btnSend" layoutX="1105.0" layoutY="415.0" mnemonicParsing="false" onAction="#sendMessage" prefHeight="30.0" prefWidth="60.0" text="Ask" />
+      <TextField fx:id="txtInput" layoutX="875.0" layoutY="415.0" onAction="#handleSendMessage" prefHeight="30.0" prefWidth="220.0" promptText="Speak with the witness..." />
+      <Button fx:id="btnSend" layoutX="1105.0" layoutY="415.0" mnemonicParsing="false" onAction="#handleSendMessage" prefHeight="30.0" prefWidth="60.0" text="Ask" />
    
       <!-- Timer and Instructions -->
       <Label fx:id="lblTimer" layoutX="50.0" layoutY="550.0" prefHeight="20.0" prefWidth="200.0" text="" textFill="#ecf0f1">
