@@ -36,35 +36,35 @@ import nz.ac.auckland.se206.GameStateContext;
  */
 public class HumanWitnessMemoryController {
 
-  /** Button to return to the main room */
+  /** Button to return to the main room. */
   @FXML private Button btnGoBack;
 
-  /** Text field for user input/questions */
+  /** Text field for user input/questions. */
   @FXML private TextArea txtInput;
 
-  /** Text area displaying the conversation history */
+  /** Text area displaying the conversation history. */
   @FXML private TextArea txtOutput;
 
-  /** Button to send user messages */
+  /** Button to send user messages. */
   @FXML private Button btnSend;
 
-  /** Label displaying the remaining time */
+  /** Label displaying the remaining time. */
   @FXML private Label lblTimer;
 
-  /** Phone unlock interface elements */
+  /** Phone unlock interface elements. */
   @FXML private TextField txtPhoneCode;
 
   @FXML private Button btnUnlock;
   @FXML private Label lblPhonePrompt;
   @FXML private Label lblPhoneError;
 
-  /** Text area to display the revealed text messages */
+  /** Text area to display the revealed text messages. */
   @FXML private TextArea txtMessages;
 
-  /** Header label for the message box */
+  /** Header label for the message box. */
   @FXML private Label messageHeader;
 
-  /** Rectangle background for the message box */
+  /** Rectangle background for the message box. */
   @FXML private javafx.scene.shape.Rectangle messageBox;
 
   /**
