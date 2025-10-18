@@ -35,13 +35,12 @@ import nz.ac.auckland.se206.GameStateContext;
  * </ul>
  */
 public class HumanWitnessMemoryController {
-  private boolean phoneUnlocked = false;
 
   /** Button to return to the main room */
   @FXML private Button btnGoBack;
 
   /** Text field for user input/questions */
-  @FXML private TextField txtInput;
+  @FXML private TextArea txtInput;
 
   /** Text area displaying the conversation history */
   @FXML private TextArea txtOutput;
@@ -166,9 +165,11 @@ public class HumanWitnessMemoryController {
 
   /** Shows the text messages and message container. */
   private void showMessages() {
+    // Show the message container and text area
     txtMessages.setVisible(true);
     messageBox.setVisible(true);
     messageHeader.setVisible(true);
+    // Populate with the hidden messages
     txtMessages.setText(
         "Message to Dr. Smith: \"I've been thinking about what we discussed. I want to register"
             + " as an organ donor.\"\n\n"
@@ -192,7 +193,7 @@ public class HumanWitnessMemoryController {
    * @throws IOException if there is an error loading the room view
    */
   @FXML
-  private void goBack(ActionEvent event) throws IOException {
+  private void handleGoBack(ActionEvent event) throws IOException {
     // Load the room scene
     GameStateContext.moveToRoom("room");
   }
@@ -205,7 +206,7 @@ public class HumanWitnessMemoryController {
    * @param event the action event from the unlock button or Enter key
    */
   @FXML
-  private void unlockPhone(ActionEvent event) {
+  private void handleUnlockPhone(ActionEvent event) {
     if (!GameStateContext.humanWitness.getHasUsedInteractable()) {
       String code = txtPhoneCode.getText().trim();
 
@@ -268,7 +269,7 @@ public class HumanWitnessMemoryController {
    * @param event the action event from the send button or Enter key
    */
   @FXML
-  private void sendMessage(ActionEvent event) {
+  private void handleSendMessage(ActionEvent event) {
     String input = txtInput.getText();
     txtInput.clear();
 
@@ -414,8 +415,8 @@ public class HumanWitnessMemoryController {
   @FXML
   private void handleKeyReleased(KeyEvent event) {
     if (event.getCode() == KeyCode.ENTER) {
-      sendMessage(new ActionEvent());
-      event.consume(); // Prevents adding a new line in the TextField
+      handleSendMessage(new ActionEvent());
+      event.consume(); // Prevents adding a new line in the TextArea
     }
   }
 

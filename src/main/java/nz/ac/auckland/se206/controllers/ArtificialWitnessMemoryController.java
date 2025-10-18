@@ -8,7 +8,6 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
@@ -43,7 +42,7 @@ public class ArtificialWitnessMemoryController {
   @FXML private Button btnGoBack;
 
   /** Text field for user input/questions */
-  @FXML private TextField txtInput;
+  @FXML private TextArea txtInput;
 
   /** Text area displaying the conversation history */
   @FXML private TextArea txtOutput;
@@ -163,11 +162,15 @@ public class ArtificialWitnessMemoryController {
 
   /** Hides the phone unlock interface elements. */
   private void showFinalComputer() {
+    // Hide all computer search elements
     hideAllComputerSearchElements();
 
+    // Show computer search pictures
     imgViewComputer.setImage(finishedComputerImg);
     imgViewComputer.setVisible(true);
     imgViewDisc.setVisible(true);
+
+    // Hide the initial interactable rect
     rectDiskAndComputer.setVisible(false);
     lblUserInputCode.setVisible(false);
     lblModuleDisc.setVisible(true);
@@ -175,14 +178,19 @@ public class ArtificialWitnessMemoryController {
 
   /** Hide all computer search interactable elements */
   private void hideAllComputerSearchElements() {
+    // Hide the computer search elements
     rectA.setVisible(false);
     rectB.setVisible(false);
     rectC.setVisible(false);
     rect1.setVisible(false);
     rect2.setVisible(false);
     rect3.setVisible(false);
+
+    // Hide the submit and delete elements
     rectSubmit.setVisible(false);
     rectDelete.setVisible(false);
+
+    // Hide the module disc label
     lblInputWrongCode.setVisible(false);
   }
 
@@ -260,19 +268,24 @@ public class ArtificialWitnessMemoryController {
   private void handleDiscAndComputerClick(MouseEvent event) {
     // Show the computer and disc interface
     rectDiskAndComputer.setVisible(false);
+
+    // Show the computer search pictures
     imgViewComputer.setVisible(true);
     imgViewComputer.setImage(inputCodeComputerImg);
     imgViewDisc.setVisible(true);
+    // Show the computer search elements
     rectA.setVisible(true);
     rectB.setVisible(true);
     rectC.setVisible(true);
     rect1.setVisible(true);
     rect2.setVisible(true);
     rect3.setVisible(true);
+    // Show the submit and delete elements
     rectSubmit.setVisible(true);
     rectDelete.setVisible(true);
     lblModuleDisc.setVisible(true);
 
+    // Show the message container and text area
     ChatMessage startComputerSearchMessage =
         new ChatMessage(
             "assistant",
@@ -290,15 +303,15 @@ public class ArtificialWitnessMemoryController {
    * @throws IOException if there is an error loading the room view
    */
   @FXML
-  private void goBack(ActionEvent event) throws IOException {
+  private void handleGoBack(ActionEvent event) throws IOException {
     GameStateContext.moveToRoom("room");
   }
 
   @FXML
   private void handleKeyReleased(KeyEvent event) {
     if (event.getCode() == KeyCode.ENTER) {
-      sendMessage(new ActionEvent());
-      event.consume(); // Prevents adding a new line in the TextField
+      handleSendMessage(new ActionEvent());
+      event.consume(); // Prevents adding a new line in the TextArea
     }
   }
 
@@ -310,7 +323,7 @@ public class ArtificialWitnessMemoryController {
    * @param event the action event from the send button or Enter key
    */
   @FXML
-  private void sendMessage(ActionEvent event) {
+  private void handleSendMessage(ActionEvent event) {
     String input = txtInput.getText();
     txtInput.clear();
 

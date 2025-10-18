@@ -29,7 +29,7 @@
             <Font size="14.0" />
          </font>
       </RadioButton>
-      <Button fx:id="btnSubmit" layoutX="24.0" layoutY="293.0" mnemonicParsing="false" onAction="#handleSubmitVerdict" prefHeight="30.0" prefWidth="99.0" style="-fx-background-color: white;" text="Submit">
+      <Button fx:id="btnSubmit" layoutX="25.0" layoutY="300.0" mnemonicParsing="false" onAction="#submitVerdict" prefHeight="30.0" prefWidth="99.0" style="-fx-background-color: white;" text="Submit">
          <font>
             <Font size="14.0" />
          </font></Button>
