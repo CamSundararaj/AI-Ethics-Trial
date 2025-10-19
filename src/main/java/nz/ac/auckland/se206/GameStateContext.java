@@ -9,6 +9,7 @@ import java.util.concurrent.TimeUnit;
 import javafx.application.Platform;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -20,6 +21,7 @@ import nz.ac.auckland.apiproxy.chat.openai.ChatMessage;
 import nz.ac.auckland.apiproxy.chat.openai.Choice;
 import nz.ac.auckland.apiproxy.config.ApiProxyConfig;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
+import nz.ac.auckland.se206.controllers.VerdictController;
 import nz.ac.auckland.se206.prompts.PromptEngineering;
 
 /**
@@ -92,7 +94,7 @@ public class GameStateContext {
                       }
                     }
                     // Switch to verdict screen if not already there
-                    if (!App.primaryStage.getScene().getRoot().getId().equals("verdict")) {
+                    if (App.primaryStage.getScene().getRoot().getId() == null || !App.primaryStage.getScene().getRoot().getId().equals("verdict")) {
                       moveToRoom("verdict");
                     }
                   }
@@ -104,20 +106,9 @@ public class GameStateContext {
                     }
                     if (gameState == GameState.GUESSING) {
 
-                      Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                      alert.setTitle("Time's Up!");
-                      alert.setHeaderText(null);
+                      VerdictController.verdictControllerInstance.onSubmitVerdict(
+                          new ActionEvent());
 
-                      alert.setContentText(
-                          "You ran out of time to give a verdict. The correct verdict was: "
-                              + correctVerdict
-                              + "\n Click OK to continue.");
-
-                      alert.showAndWait();
-
-                      moveToRoom("room");
-                      // Restart the game after user dismisses the alert
-                      restartGame();
                     }
                   }
                 });

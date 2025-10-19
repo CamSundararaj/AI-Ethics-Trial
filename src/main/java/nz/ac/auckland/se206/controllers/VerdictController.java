@@ -27,6 +27,7 @@ public class VerdictController {
   @FXML private RadioButton radioNotGuilty;
   @FXML private Label lblLoading;
   @FXML private Button btnBackToCourtroom;
+  public static VerdictController verdictControllerInstance;
 
   @FXML
   private void initialize() {
@@ -36,10 +37,11 @@ public class VerdictController {
         .bind(GameStateContext.CountdownTask.timeLeftProperty().asString("%d seconds left"));
 
     GameStateContext.gameState = GameStateContext.GameState.GUESSING;
+    verdictControllerInstance = this;
   }
 
   @FXML
-  private void onSubmitVerdict(ActionEvent event) {
+  public void onSubmitVerdict(ActionEvent event) {
     String rationale = txtRationale.getText().trim();
     if (rationale.isEmpty()) {
       // Handle empty rationale (e.g., show an error message)
@@ -48,8 +50,14 @@ public class VerdictController {
           new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.WARNING);
       alert.setTitle("Missing Rationale");
       alert.setHeaderText(null);
-      alert.setContentText("Please provide a rationale for your verdict.");
-      alert.showAndWait();
+      if (GameStateContext.CountdownTask.timeLeftProperty().get() <= 0) {
+        alert.setContentText("Time is up! You didn't provide a rationale in time.");
+        alert.showAndWait();
+        GameStateContext.CountdownTask.restartGame();
+      } else {
+        alert.setContentText("Please provide a rationale for your verdict.");
+        alert.showAndWait();
+      }
       return;
     }
 
@@ -59,8 +67,14 @@ public class VerdictController {
           new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.WARNING);
       alert.setTitle("Missing Rationale");
       alert.setHeaderText(null);
-      alert.setContentText("Please provide a verdict.");
-      alert.showAndWait();
+      if (GameStateContext.CountdownTask.timeLeftProperty().get() <= 0) {
+        alert.setContentText("Time is up! You didn't select a verdict in time.");
+        alert.showAndWait();
+        GameStateContext.CountdownTask.restartGame();
+      } else {
+        alert.setContentText("Please provide a verdict.");
+        alert.showAndWait();
+      }
       return;
     }
     // Disable inputs while processing
