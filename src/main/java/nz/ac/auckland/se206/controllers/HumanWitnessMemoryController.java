@@ -36,35 +36,35 @@ import nz.ac.auckland.se206.GameStateContext;
  */
 public class HumanWitnessMemoryController {
 
-  /** Button to return to the main room */
+  /** Button to return to the main room. */
   @FXML private Button btnGoBack;
 
-  /** Text field for user input/questions */
+  /** Text field for user input/questions. */
   @FXML private TextArea txtInput;
 
-  /** Text area displaying the conversation history */
+  /** Text area displaying the conversation history. */
   @FXML private TextArea txtOutput;
 
-  /** Button to send user messages */
+  /** Button to send user messages. */
   @FXML private Button btnSend;
 
-  /** Label displaying the remaining time */
+  /** Label displaying the remaining time. */
   @FXML private Label lblTimer;
 
-  /** Phone unlock interface elements */
+  /** Phone unlock interface elements. */
   @FXML private TextField txtPhoneCode;
 
   @FXML private Button btnUnlock;
   @FXML private Label lblPhonePrompt;
   @FXML private Label lblPhoneError;
 
-  /** Text area to display the revealed text messages */
+  /** Text area to display the revealed text messages. */
   @FXML private TextArea txtMessages;
 
-  /** Header label for the message box */
+  /** Header label for the message box. */
   @FXML private Label messageHeader;
 
-  /** Rectangle background for the message box */
+  /** Rectangle background for the message box. */
   @FXML private javafx.scene.shape.Rectangle messageBox;
 
   /**
@@ -193,7 +193,7 @@ public class HumanWitnessMemoryController {
    * @throws IOException if there is an error loading the room view
    */
   @FXML
-  private void handleGoBack(ActionEvent event) throws IOException {
+  private void onGoBack(ActionEvent event) throws IOException {
     // Load the room scene
     GameStateContext.moveToRoom("room");
   }
@@ -206,7 +206,7 @@ public class HumanWitnessMemoryController {
    * @param event the action event from the unlock button or Enter key
    */
   @FXML
-  private void handleUnlockPhone(ActionEvent event) {
+  private void onUnlockPhone(ActionEvent event) {
     if (!GameStateContext.humanWitness.getHasUsedInteractable()) {
       String code = txtPhoneCode.getText().trim();
 
@@ -269,7 +269,7 @@ public class HumanWitnessMemoryController {
    * @param event the action event from the send button or Enter key
    */
   @FXML
-  private void handleSendMessage(ActionEvent event) {
+  private void onSendMessage(ActionEvent event) {
     String input = txtInput.getText();
     txtInput.clear();
 
@@ -415,7 +415,7 @@ public class HumanWitnessMemoryController {
   @FXML
   private void handleKeyReleased(KeyEvent event) {
     if (event.getCode() == KeyCode.ENTER) {
-      handleSendMessage(new ActionEvent());
+      onSendMessage(new ActionEvent());
       event.consume(); // Prevents adding a new line in the TextArea
     }
   }

@@ -34,10 +34,13 @@ public class FlashbackController {
   }
 
   @FXML
-  private void handleNextSlide(ActionEvent event) {
+  private void onGoNextSlide(ActionEvent event) {
+    // When going to next slide load new image for it
     imgBox.setImage(new Image(character.getImagePaths()[1]));
     btnNextSlide.setDisable(true);
     character.setHasDoneFlashback(true);
+
+    // If human witness play tts behind new slide
     if (character.equals(GameStateContext.humanWitness)) {
       String path = "src/main/resources/sounds/humantts2.mp3";
 
@@ -55,7 +58,7 @@ public class FlashbackController {
    * @throws IOException if there is an error loading the room view
    */
   @FXML
-  private void goBack(ActionEvent event) throws IOException {
+  private void onGoBack(ActionEvent event) throws IOException {
     GameStateContext.moveToRoom("room");
   }
 

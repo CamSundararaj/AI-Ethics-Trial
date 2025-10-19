@@ -29,7 +29,7 @@
             <Font size="14.0" />
          </font>
       </RadioButton>
-      <Button fx:id="btnSubmit" layoutX="25.0" layoutY="300.0" mnemonicParsing="false" onAction="#handleSubmitVerdict" prefHeight="30.0" prefWidth="99.0" style="-fx-background-color: white;" text="Submit">
+      <Button fx:id="btnSubmit" layoutX="25.0" layoutY="300.0" mnemonicParsing="false" onAction="#onSubmitVerdict" prefHeight="30.0" prefWidth="99.0" style="-fx-background-color: white;" text="Submit">
          <font>
             <Font size="14.0" />
          </font></Button>
@@ -53,7 +53,7 @@
             <Font size="14.0" />
          </font>
       </TextArea>
-      <Button fx:id="btnBackToCourtroom" layoutX="419.0" layoutY="24.0" mnemonicParsing="false" onAction="#handleBackToCourtroomClick" prefHeight="30.0" prefWidth="156.0" style="-fx-background-color: white;" text="Back to Courtroom">
+      <Button fx:id="btnBackToCourtroom" layoutX="419.0" layoutY="24.0" mnemonicParsing="false" onAction="#onGoBackToCourtroomClick" prefHeight="30.0" prefWidth="156.0" style="-fx-background-color: white;" text="Back to Courtroom">
          <font>
             <Font size="14.0" />
          </font>

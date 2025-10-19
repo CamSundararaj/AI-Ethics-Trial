@@ -191,44 +191,44 @@ public class GameStateContext {
      * @return the IntegerProperty representing time left in seconds
      */
     public static IntegerProperty timeLeftProperty() {
-      return GameStateContext.timeLeft;
+      return timeLeft;
     }
   }
 
-  /** Duration of the questioning phase in seconds */
+  /** Enumeration defining the possible states of the game. */
+  public enum GameState {
+    /** Initial state where players can question witnesses and gather evidence. */
+    GAME_STARTED,
+    /** Final state where players must choose a verdict within the time limit. */
+    GUESSING,
+    /** State indicating that a verdict has been given. */
+    VERDICT_GIVEN
+  }
+
+  /** Duration of the questioning phase in seconds. */
   private static final Integer QUESTION_TIME = 300;
 
-  /** Duration of the verdict selection phase in seconds */
+  /** Duration of the verdict selection phase in seconds. */
   public static final Integer GUESSING_TIME = 60;
 
-  /** Observable property tracking remaining time in current phase */
+  /** Observable property tracking remaining time in current phase. */
   private static IntegerProperty timeLeft =
       new SimpleIntegerProperty(QUESTION_TIME + GUESSING_TIME);
 
-  /** Flag indicating whether the countdown timer is currently active */
+  /** Flag indicating whether the countdown timer is currently active. */
   public static boolean timerRunning = false;
 
-  /** The correct verdict for the current trial scenario */
+  /** The correct verdict for the current trial scenario. */
   public static String correctVerdict = "Guilty";
 
-  /** Chat completion request for the human witness character */
+  /** Chat completion request for the human witness character. */
   public static ChatCompletionRequest chatCompletionRequestHumanWitness;
 
-  /** Chat completion request for the artificial witness character */
+  /** Chat completion request for the artificial witness character. */
   public static ChatCompletionRequest chatCompletionRequestArtificialWitness;
 
-  /** Chat completion request for the artificial defendant character */
+  /** Chat completion request for the artificial defendant character. */
   public static ChatCompletionRequest chatCompletionRequestArtificialDefendant;
-
-  /** Enumeration defining the possible states of the game. */
-  public enum GameState {
-    /** Initial state where players can question witnesses and gather evidence */
-    GAME_STARTED,
-    /** Final state where players must choose a verdict within the time limit */
-    GUESSING,
-    /** State indicating that a verdict has been given */
-    VERDICT_GIVEN
-  }
 
   public static GameCharacter artificialDefendant =
       new GameCharacter(
@@ -257,14 +257,14 @@ public class GameStateContext {
    * scheduling, state transitions, and UI updates throughout the game.
    */
 
-  /** Current state of the game */
+  /** Current state of the game. */
   public static GameState gameState = GameState.GAME_STARTED;
 
   /**
    * Transitions the game to a specified room by loading the corresponding FXML file and updating
    * the primary stage's scene.
    *
-   * @param roomFxml
+   * @param roomFxml The title of the character whose specific room we are going to.
    */
   public static void moveToRoom(String roomFxml) {
     // Changes scene to specified room

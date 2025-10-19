@@ -44,7 +44,7 @@
             <Font size="17.0" />
          </font>
       </Label>
-      <Button fx:id="btnVerdict" layoutX="14.0" layoutY="104.0" mnemonicParsing="false" onAction="#handleGoToVerdict" style="-fx-background-color: white;" text="Enter Verdict">
+      <Button fx:id="btnVerdict" layoutX="14.0" layoutY="104.0" mnemonicParsing="false" onAction="#onGoToVerdict" style="-fx-background-color: white;" text="Enter Verdict">
          <font>
             <Font size="14.0" />
          </font></Button>

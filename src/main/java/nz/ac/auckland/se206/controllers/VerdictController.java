@@ -39,7 +39,7 @@ public class VerdictController {
   }
 
   @FXML
-  private void handleSubmitVerdict(ActionEvent event) {
+  private void onSubmitVerdict(ActionEvent event) {
     String rationale = txtRationale.getText().trim();
     if (rationale.isEmpty()) {
       // Handle empty rationale (e.g., show an error message)
@@ -129,7 +129,7 @@ public class VerdictController {
   }
 
   @FXML
-  private void handleBackToCourtroomClick(ActionEvent event) {
+  private void onGoBackToCourtroomClick(ActionEvent event) {
     if (GameStateContext.CountdownTask.timeLeftProperty().get() > GameStateContext.GUESSING_TIME) {
       GameStateContext.moveToRoom("room");
       btnBackToCourtroom.setDisable(true);

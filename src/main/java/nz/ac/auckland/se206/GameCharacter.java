@@ -87,9 +87,9 @@ public class GameCharacter {
   }
 
   /**
-   * Get the controller name for the character's room
+   * Get the controller name for the character's room.
    *
-   * @return
+   * @return The name of the controller for the specific character's room.
    */
   public String getController() {
     // Return the controller name based on the character's name
@@ -107,9 +107,9 @@ public class GameCharacter {
   }
 
   /**
-   * Get the controller name for the character's memory
+   * Get the controller name for the character's memory.
    *
-   * @return
+   * @return The name of the controller assigned to a specific character's memory.
    */
   public String getMemoryController() {
     // Return the memory controller name based on the character's name

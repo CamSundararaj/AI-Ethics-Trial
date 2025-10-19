@@ -30,16 +30,16 @@ import nz.ac.auckland.se206.GameStateContext;
  */
 public class RoomController {
 
-  /** Rectangle representing the artificial defendant character */
+  /** Rectangle representing the artificial defendant character. */
   @FXML private Rectangle rectArtificialDefendant;
 
-  /** Rectangle representing the human witness character */
+  /** Rectangle representing the human witness character. */
   @FXML private Rectangle rectHumanWitness;
 
-  /** Rectangle representing the artificial witness character */
+  /** Rectangle representing the artificial witness character. */
   @FXML private Rectangle rectArtificialWitness;
 
-  /** Label displaying the main countdown timer */
+  /** Label displaying the main countdown timer. */
   @FXML private Label lblTimer;
 
   @FXML private Button btnVerdict;
@@ -114,7 +114,7 @@ public class RoomController {
   }
 
   @FXML
-  private void handleGoToVerdict(ActionEvent e) throws IOException {
+  private void onGoToVerdict(ActionEvent e) throws IOException {
     if (!GameStateContext.everyoneWasAskedQuestion()) {
       notSpokenToEveryoneWarning();
       return;
