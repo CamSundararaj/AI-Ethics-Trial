@@ -55,6 +55,11 @@ public class DoctorWitnessMemoryController {
       e.printStackTrace();
       return;
     }
+    // Bind timer display to the game state countdown
+    lblTimer
+        .textProperty()
+        .bind(GameStateContext.CountdownTask.timeLeftProperty().asString("%d seconds left"));
+
     // Ensure chat scrolls to bottom after all messages are displayed
     Platform.runLater(
         () -> {
