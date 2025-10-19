@@ -64,8 +64,21 @@ public class VerdictController {
     }
   }
 
+  /**
+   * FXML event handler for the submit verdict button.
+   *
+   * @param event the action event from the submit button
+   */
   @FXML
-  public void onSubmitVerdict(ActionEvent event) {
+  private void onSubmitVerdict(ActionEvent event) {
+    submitVerdict();
+  }
+
+  /**
+   * Public method to submit a verdict. Can be called both from FXML event handler and from external
+   * classes like GameStateContext.
+   */
+  public void submitVerdict() {
     String rationale = txtRationale.getText().trim();
     if (rationale.isEmpty()) {
       // Handle empty rationale (e.g., show an error message)

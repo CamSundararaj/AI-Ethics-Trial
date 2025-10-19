@@ -9,7 +9,6 @@ import java.util.concurrent.TimeUnit;
 import javafx.application.Platform;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -107,8 +106,7 @@ public class GameStateContext {
                     }
                     if (gameState == GameState.GUESSING) {
 
-                      VerdictController.verdictControllerInstance.onSubmitVerdict(
-                          new ActionEvent());
+                      VerdictController.verdictControllerInstance.submitVerdict();
                     }
                   }
                 });
