@@ -113,7 +113,7 @@ public class HumanWitnessMemoryController {
                   + " clearly - the day I lost someone so dear to me. There might be things here"
                   + " that could help you understand what really occurred, but... some memories are"
                   + " too painful to share easily. I still can't believe that the accident happened"
-                  + " on their birthday, the 13th of August."));
+                  + " on their birthday, 13/08."));
     }
 
     // Ensure chat scrolls to bottom after all messages are displayed
