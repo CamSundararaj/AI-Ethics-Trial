@@ -137,7 +137,7 @@ public class DoctorWitnessMemoryController {
   }
 
   @FXML
-  private void handleKeyReleased(KeyEvent event) {
+  private void handleKeyPressed(KeyEvent event) {
     if (event.getCode() == KeyCode.ENTER) {
       onSendMessage(new ActionEvent());
       event.consume(); // Prevents adding a new line in the TextArea
