@@ -11,7 +11,8 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import nz.ac.auckland.apiproxy.chat.openai.ChatMessage;
@@ -25,7 +26,7 @@ public class DoctorWitnessMemoryController {
   @FXML private Label messageHeader;
   @FXML private TextArea txtMessages;
   @FXML private TextArea txtOutput;
-  @FXML private TextField txtInput;
+  @FXML private TextArea txtInput;
   @FXML private Button btnSend;
   @FXML private Label lblTimer;
   @FXML private Button btnJimmy;
@@ -63,7 +64,7 @@ public class DoctorWitnessMemoryController {
   }
 
   @FXML
-  private void handleInvalidDonor() {
+  private void onCheckInvalidDonor() {
     lblInvalidDonor.setVisible(true);
     lblPotentialDonor.setVisible(false);
     lblNoneSelected.setVisible(false);
@@ -72,7 +73,7 @@ public class DoctorWitnessMemoryController {
   }
 
   @FXML
-  private void handleValidDonor() {
+  private void onCheckValidDonor() {
     lblInvalidDonor.setVisible(false);
     lblPotentialDonor.setVisible(true);
     lblNoneSelected.setVisible(false);
@@ -80,9 +81,9 @@ public class DoctorWitnessMemoryController {
     btnNotes.setVisible(true);
   }
 
-  /** This function handles the viewing of notes at appropriate times */
+  /** This function handles the viewing of notes at appropriate times. */
   @FXML
-  private void handleViewNotes() {
+  private void onViewNotes() {
     // Only do if they haven't used interactable yet
     if (!GameStateContext.artificialDefendant.getHasUsedInteractable()) {
       GameStateContext.artificialDefendant.setHasUsedInteractable(true);
@@ -106,7 +107,7 @@ public class DoctorWitnessMemoryController {
    * @throws IOException if there is an error loading the room view
    */
   @FXML
-  private void handleGoBack(ActionEvent event) throws IOException {
+  private void onGoBack(ActionEvent event) throws IOException {
     // Load the room scene
     FXMLLoader loader = new FXMLLoader();
     loader.setLocation(getClass().getResource("/fxml/room.fxml"));
@@ -119,10 +120,18 @@ public class DoctorWitnessMemoryController {
   }
 
   @FXML
-  private void handleSendMessage(ActionEvent event) {
+  private void handleKeyReleased(KeyEvent event) {
+    if (event.getCode() == KeyCode.ENTER) {
+      onSendMessage(new ActionEvent());
+      event.consume(); // Prevents adding a new line in the TextArea
+    }
+  }
+
+  @FXML
+  private void onSendMessage(ActionEvent event) {
     // Logic to send a message
     String message = txtInput.getText();
-    if (!message.isEmpty()) {
+    if (!message.strip().isEmpty()) {
       appendChatMessage(new ChatMessage("user", message));
       ChatMessage chatMessage = new ChatMessage("user", txtInput.getText());
       txtInput.clear();
@@ -154,12 +163,12 @@ public class DoctorWitnessMemoryController {
                           "user");
 
                   // Update UI on JavaFX Application Thread
-                  javafx.application.Platform.runLater(
+                  Platform.runLater(
                       () -> {
                         appendChatMessage(responseMessage);
                       });
                 } catch (ApiProxyException e) {
-                  javafx.application.Platform.runLater(
+                  Platform.runLater(
                       () -> {
                         throw new RuntimeException(e);
                       });

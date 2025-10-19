@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="426.0" prefWidth="629.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.ArtificialDefendantController">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="426.0" prefWidth="629.0" xmlns="http://javafx.com/javafx/24.0.1" stylesheets="@../css/styles.css" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.ArtificialDefendantController">
    <children>
       <Label fx:id="lblTimer" layoutX="26.0" layoutY="364.0" prefHeight="48.0" prefWidth="143.0" text="    " />
       <ImageView fx:id="imgBox" fitHeight="292.0" fitWidth="237.0" layoutX="79.0" layoutY="67.0" pickOnBounds="true" preserveRatio="true">

@@ -8,7 +8,7 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<Pane fx:id="room" focusTraversable="true" prefHeight="599.0" prefWidth="831.0" style="-fx-background-color: #2c3e50;" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.RoomController">
+<Pane fx:id="room" focusTraversable="true" prefHeight="599.0" prefWidth="831.0" style="-fx-background-color: #2c3e50;" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.RoomController">
    <children>
       <ImageView fitHeight="452.0" fitWidth="789.0" layoutX="326.0" layoutY="112.0" preserveRatio="true">
          <image>
@@ -18,7 +18,7 @@
       <Rectangle fx:id="rectArtificialWitness" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="188.0" layoutX="507.0" layoutY="306.0" onMouseClicked="#handleRectangleClick" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="89.0" />
     
       <Rectangle fx:id="rectHumanWitness" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="171.0" layoutX="354.0" layoutY="323.0" onMouseClicked="#handleRectangleClick" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="77.0" />
-      <Label layoutX="236.0" layoutY="19.0" text="SOFTENG206 - TrialAI" textFill="WHITE">
+      <Label layoutX="207.0" layoutY="27.0" text="SOFTENG206 - TrialAI" textFill="WHITE">
   
          <font>
             <Font name="System Bold" size="38.0" />
@@ -44,11 +44,11 @@
             <Font size="17.0" />
          </font>
       </Label>
-      <Button fx:id="btnVerdict" layoutX="14.0" layoutY="104.0" mnemonicParsing="false" onAction="#handleGoToVerdict" style="-fx-background-color: white;" text="Enter Verdict">
+      <Button fx:id="btnVerdict" layoutX="14.0" layoutY="104.0" mnemonicParsing="false" onAction="#onGoToVerdict" style="-fx-background-color: white;" text="Enter Verdict">
          <font>
             <Font size="14.0" />
          </font></Button>
-      <Label layoutX="416.0" layoutY="571.0" text="Final 60 seconds can only be used to give the verdict. " textFill="WHITE">
+      <Label layoutX="370.0" layoutY="571.0" text="Final 60 seconds can only be used to give the verdict. " textFill="WHITE">
          <font>
             <Font size="14.0" />
          </font></Label>

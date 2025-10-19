@@ -8,9 +8,10 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Rectangle;
 import nz.ac.auckland.apiproxy.chat.openai.ChatMessage;
@@ -36,23 +37,23 @@ import nz.ac.auckland.se206.GameStateContext;
  *   <li>The witness AI is contextually aware of player interactions with the interactable
  * </ul>
  */
-public class ArtificialWitnessController {
-  /** Button to return to the main room */
+public class ArtificialWitnessMemoryController {
+  /** Button to return to the main room. */
   @FXML private Button btnGoBack;
 
-  /** Text field for user input/questions */
-  @FXML private TextField txtInput;
+  /** Text field for user input/questions. */
+  @FXML private TextArea txtInput;
 
-  /** Text area displaying the conversation history */
+  /** Text area displaying the conversation history. */
   @FXML private TextArea txtOutput;
 
-  /** Button to send user messages */
+  /** Button to send user messages. */
   @FXML private Button btnSend;
 
-  /** Label displaying the remaining time */
+  /** Label displaying the remaining time. */
   @FXML private Label lblTimer;
 
-  /** Rectangles representing input keys on computer */
+  /** Rectangles representing input keys on computer. */
   @FXML private Rectangle rectA;
 
   @FXML private Rectangle rectB;
@@ -63,21 +64,21 @@ public class ArtificialWitnessController {
   @FXML private Rectangle rectSubmit;
   @FXML private Rectangle rectDelete;
 
-  /** Label displaying user's inputted code for computer */
+  /** Label displaying user's inputted code for computer. */
   @FXML private Label lblUserInputCode;
 
-  /** Label displaying error if incorrect code */
+  /** Label displaying error if incorrect code. */
   @FXML private Label lblInputWrongCode;
 
   /** Label identifying the module disk */
   @FXML private Label lblModuleDisc;
 
-  /** Image Views representing computer and disc, show up after first interaction */
+  /** Image Views representing computer and disc, show up after first interaction. */
   @FXML private ImageView imgViewComputer;
 
   @FXML private ImageView imgViewDisc;
 
-  /** Rectangle representing the first computer and disc interactable */
+  /** Rectangle representing the first computer and disc interactable. */
   @FXML private Rectangle rectDiskAndComputer;
 
   // Image for pre finding code
@@ -175,7 +176,7 @@ public class ArtificialWitnessController {
     lblModuleDisc.setVisible(true);
   }
 
-  /** Hide all computer search interactable elements */
+  /** Hide all computer search interactable elements. */
   private void hideAllComputerSearchElements() {
     // Hide the computer search elements
     rectA.setVisible(false);
@@ -261,7 +262,7 @@ public class ArtificialWitnessController {
   /**
    * Handles mouse clicks on the disc and computer rectangle to reveal the computer interface.
    *
-   * @param event
+   * @param event The mouse clicking the area event in java fx triggering this method.
    */
   @FXML
   private void handleDiscAndComputerClick(MouseEvent event) {
@@ -302,8 +303,16 @@ public class ArtificialWitnessController {
    * @throws IOException if there is an error loading the room view
    */
   @FXML
-  private void handleGoBack(ActionEvent event) throws IOException {
+  private void onGoBack(ActionEvent event) throws IOException {
     GameStateContext.moveToRoom("room");
+  }
+
+  @FXML
+  private void handleKeyReleased(KeyEvent event) {
+    if (event.getCode() == KeyCode.ENTER) {
+      onSendMessage(new ActionEvent());
+      event.consume(); // Prevents adding a new line in the TextArea
+    }
   }
 
   /**
@@ -314,12 +323,12 @@ public class ArtificialWitnessController {
    * @param event the action event from the send button or Enter key
    */
   @FXML
-  private void handleSendMessage(ActionEvent event) {
+  private void onSendMessage(ActionEvent event) {
     String input = txtInput.getText();
     txtInput.clear();
 
     // Don't process empty messages
-    if (input.isEmpty()) {
+    if (input.strip().isEmpty()) {
       return;
     }
 
@@ -401,6 +410,7 @@ public class ArtificialWitnessController {
               // Add conversation history context
               StringBuilder conversationHistory = new StringBuilder();
               conversationHistory.append("Recent conversation in this memory space:\n");
+              // Load through all previous messages to give context
               for (ChatMessage msg :
                   GameStateContext.chatCompletionRequestArtificialWitness.getMessages()) {
                 if (!msg.getRole().equals("system")
@@ -415,6 +425,7 @@ public class ArtificialWitnessController {
                 }
               }
 
+              // Pass history context through
               ChatMessage historyMsg =
                   new ChatMessage(
                       "system",
