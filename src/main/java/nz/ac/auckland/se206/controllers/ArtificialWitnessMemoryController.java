@@ -99,7 +99,7 @@ public class ArtificialWitnessMemoryController {
   @FXML
   private void initialize() {
     // Mark that we've visited the memory space
-    if (!GameStateContext.artificialWitness.getHasVisitedMemory()) {
+    if (!GameStateContext.artificialWitness.getHasUsedInteractable()) {
       hideDiscAndComputer();
     } else {
       showFinalComputer();
@@ -131,7 +131,7 @@ public class ArtificialWitnessMemoryController {
     }
 
     // Add initial context message if this is the first time in memory
-    if (!GameStateContext.artificialWitness.getHasBeenAskedQuestion()) {
+    if (!GameStateContext.artificialWitness.getHasVisitedMemory()) {
       ChatMessage startMemoryMessage =
           new ChatMessage(
               "assistant",
@@ -142,6 +142,7 @@ public class ArtificialWitnessMemoryController {
                   + " exactly from subconscious storage.");
       appendChatMessage(startMemoryMessage);
       GameStateContext.chatCompletionRequestArtificialWitness.addMessage(startMemoryMessage);
+      GameStateContext.artificialWitness.setHasVisitedMemory(true);
     }
   }
 
@@ -241,7 +242,6 @@ public class ArtificialWitnessMemoryController {
   private void handleSubmitRectClick(MouseEvent event) {
     if (lblUserInputCode.getText().equals("C3B2")) {
       GameStateContext.artificialWitness.setHasUsedInteractable(true);
-      GameStateContext.artificialWitness.setHasVisitedMemory(true);
       showFinalComputer();
 
       ChatMessage lastInteractableMessage =
