@@ -50,8 +50,14 @@ public class VerdictController {
           new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.WARNING);
       alert.setTitle("Missing Rationale");
       alert.setHeaderText(null);
-      alert.setContentText("Please provide a rationale for your verdict.");
-      alert.showAndWait();
+      if (GameStateContext.CountdownTask.timeLeftProperty().get() <= 0) {
+        alert.setContentText("Time is up! You didn't provide a rationale in time.");
+        alert.showAndWait();
+        GameStateContext.CountdownTask.restartGame();
+      } else {
+        alert.setContentText("Please provide a rationale for your verdict.");
+        alert.showAndWait();
+      }
       return;
     }
 
@@ -61,8 +67,14 @@ public class VerdictController {
           new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.WARNING);
       alert.setTitle("Missing Rationale");
       alert.setHeaderText(null);
-      alert.setContentText("Please provide a verdict.");
-      alert.showAndWait();
+      if (GameStateContext.CountdownTask.timeLeftProperty().get() <= 0) {
+        alert.setContentText("Time is up! You didn't select a verdict in time.");
+        alert.showAndWait();
+        GameStateContext.CountdownTask.restartGame();
+      } else {
+        alert.setContentText("Please provide a verdict.");
+        alert.showAndWait();
+      }
       return;
     }
     // Disable inputs while processing

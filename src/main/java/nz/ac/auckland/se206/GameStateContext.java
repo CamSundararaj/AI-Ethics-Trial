@@ -94,7 +94,7 @@ public class GameStateContext {
                       }
                     }
                     // Switch to verdict screen if not already there
-                    if (!App.primaryStage.getScene().getRoot().getId().equals("verdict")) {
+                    if (App.primaryStage.getScene().getRoot().getId() == null || !App.primaryStage.getScene().getRoot().getId().equals("verdict")) {
                       moveToRoom("verdict");
                     }
                   }
