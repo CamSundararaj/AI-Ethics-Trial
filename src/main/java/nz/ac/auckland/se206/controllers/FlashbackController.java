@@ -5,6 +5,7 @@ import java.io.IOException;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.media.Media;
@@ -17,8 +18,17 @@ public class FlashbackController {
   @FXML private Button btnGoBack;
   @FXML private Button btnMemory;
   @FXML private ImageView imgBox;
+  @FXML private Label lblTimer;
   private GameCharacter character;
   private MediaPlayer player;
+
+  @FXML
+  private void initialize() {
+    // Bind timer display to the game state countdown
+    lblTimer
+        .textProperty()
+        .bind(GameStateContext.CountdownTask.timeLeftProperty().asString("%d seconds left"));
+  }
 
   public void setCharacter(GameCharacter character) {
     this.character = character;
