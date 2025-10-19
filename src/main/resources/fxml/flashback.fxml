@@ -22,5 +22,10 @@
             <Font name="System Bold" size="18.0" />
          </font>
       </Label>
+      <Button fx:id="btnMemory" disable="true" layoutX="367.0" layoutY="480.0" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#onMemory" prefHeight="30.0" prefWidth="135.0" scaleShape="false" style="-fx-background-color: white;" text="Go to Memory">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Button>
    </children>
 </Pane>

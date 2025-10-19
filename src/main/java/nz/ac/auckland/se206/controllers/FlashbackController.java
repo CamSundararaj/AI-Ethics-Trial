@@ -15,6 +15,7 @@ import nz.ac.auckland.se206.GameStateContext;
 public class FlashbackController {
   @FXML private Button btnNextSlide;
   @FXML private Button btnGoBack;
+  @FXML private Button btnMemory;
   @FXML private ImageView imgBox;
   private GameCharacter character;
   private MediaPlayer player;
@@ -38,6 +39,7 @@ public class FlashbackController {
     // When going to next slide load new image for it
     imgBox.setImage(new Image(character.getImagePaths()[1]));
     btnNextSlide.setDisable(true);
+    btnMemory.setDisable(false);
     character.setHasDoneFlashback(true);
 
     // If human witness play tts behind new slide
@@ -63,7 +65,7 @@ public class FlashbackController {
   }
 
   @FXML
-  private void goToMemory(ActionEvent event) throws IOException {
+  private void onMemory(ActionEvent event) throws IOException {
     GameStateContext.moveToRoom(character.getMemoryFxml());
   }
 }
