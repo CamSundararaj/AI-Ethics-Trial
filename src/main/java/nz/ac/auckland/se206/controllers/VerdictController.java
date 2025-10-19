@@ -20,6 +20,9 @@ import nz.ac.auckland.se206.GameStateContext;
 import nz.ac.auckland.se206.prompts.PromptEngineering;
 
 public class VerdictController {
+
+  public static VerdictController verdictControllerInstance;
+
   @FXML private TextArea txtRationale;
   @FXML private Button btnSubmit;
   @FXML private Label lblTimer;
@@ -27,7 +30,6 @@ public class VerdictController {
   @FXML private RadioButton radioNotGuilty;
   @FXML private Label lblLoading;
   @FXML private Button btnBackToCourtroom;
-  public static VerdictController verdictControllerInstance;
 
   @FXML
   private void initialize() {
