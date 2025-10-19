@@ -75,7 +75,7 @@ public class HumanWitnessMemoryController {
   @FXML
   private void initialize() {
     // Mark that we've visited the memory space
-    if (!GameStateContext.humanWitness.getHasVisitedMemory()) {
+    if (!GameStateContext.humanWitness.getHasUsedInteractable()) {
       showPhoneInterface();
       hideMessages();
     } else {
@@ -105,15 +105,18 @@ public class HumanWitnessMemoryController {
     }
 
     // Add initial context message if this is the first time in memory
-    if (!GameStateContext.humanWitness.getHasBeenAskedQuestion()) {
-      appendChatMessage(
+    if (!GameStateContext.humanWitness.getHasVisitedMemory()) {
+      ChatMessage startMemoryMessage =
           new ChatMessage(
               "assistant",
               "You are now in my memory... this is where it all happened. I remember that day so"
                   + " clearly - the day I lost someone so dear to me. There might be things here"
                   + " that could help you understand what really occurred, but... some memories are"
                   + " too painful to share easily. I still can't believe that the accident happened"
-                  + " on their birthday, 13/08."));
+                  + " on their birthday, 13/08.");
+      appendChatMessage(startMemoryMessage);
+      GameStateContext.chatCompletionRequestHumanWitness.addMessage(startMemoryMessage);
+      GameStateContext.humanWitness.setHasVisitedMemory(true);
     }
 
     // Ensure chat scrolls to bottom after all messages are displayed
@@ -234,8 +237,6 @@ public class HumanWitnessMemoryController {
       // Hide phone interface and show messages
       hidePhoneInterface();
       showMessages();
-
-      GameStateContext.humanWitness.setHasVisitedMemory(true);
 
       ChatMessage unlockMessageOne =
           new ChatMessage(

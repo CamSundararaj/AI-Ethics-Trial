@@ -60,6 +60,18 @@ public class DoctorWitnessMemoryController {
         .textProperty()
         .bind(GameStateContext.CountdownTask.timeLeftProperty().asString("%d seconds left"));
 
+    // Add initial context message if this is the first time in memory
+    if (!GameStateContext.artificialDefendant.getHasVisitedMemory()) {
+      ChatMessage startMemoryMessage =
+          new ChatMessage(
+              "assistant",
+              "*Beep Boop* We are now in my memory on the day the transplant occurred. I have"
+                  + " accessed my patient files from memory.");
+      appendChatMessage(startMemoryMessage);
+      GameStateContext.chatCompletionRequestArtificialDefendant.addMessage(startMemoryMessage);
+      GameStateContext.artificialDefendant.setHasVisitedMemory(true);
+    }
+
     // Ensure chat scrolls to bottom after all messages are displayed
     Platform.runLater(
         () -> {
