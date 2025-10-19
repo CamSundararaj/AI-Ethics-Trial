@@ -42,7 +42,7 @@ import nz.ac.auckland.se206.prompts.PromptEngineering;
 public class GameStateContext {
 
   public static class CountdownTask {
-    /** Scheduler service for running the countdown timer */
+    /** Scheduler service for running the countdown timer * */
     private static ScheduledExecutorService scheduler;
 
     /**

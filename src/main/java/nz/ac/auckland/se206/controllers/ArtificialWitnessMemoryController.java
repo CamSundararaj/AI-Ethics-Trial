@@ -70,7 +70,7 @@ public class ArtificialWitnessMemoryController {
   /** Label displaying error if incorrect code. */
   @FXML private Label lblInputWrongCode;
 
-  /** Label identifying the module disk */
+  /** Label identifying the module disk * */
   @FXML private Label lblModuleDisc;
 
   /** Image Views representing computer and disc, show up after first interaction. */
