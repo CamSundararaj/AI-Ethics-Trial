@@ -40,41 +40,46 @@ public class VerdictController {
     verdictControllerInstance = this;
   }
 
+  /**
+   * Helper method to show warning alerts with time-based messaging
+   *
+   * @param title the alert title
+   * @param timeUpMessage message to show when time is up
+   * @param normalMessage message to show when time is still available
+   */
+  private void showWarningAlert(String title, String timeUpMessage, String normalMessage) {
+    javafx.scene.control.Alert alert =
+        new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.WARNING);
+    alert.setTitle(title);
+    alert.setHeaderText(null);
+    if (GameStateContext.CountdownTask.timeLeftProperty().get() <= 0) {
+      alert.setContentText(timeUpMessage);
+      alert.showAndWait();
+      GameStateContext.CountdownTask.restartGame();
+    } else {
+      alert.setContentText(normalMessage);
+      alert.showAndWait();
+    }
+  }
+
   @FXML
   public void onSubmitVerdict(ActionEvent event) {
     String rationale = txtRationale.getText().trim();
     if (rationale.isEmpty()) {
       // Handle empty rationale (e.g., show an error message)
-      // Show error message for empty rationale
-      javafx.scene.control.Alert alert =
-          new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.WARNING);
-      alert.setTitle("Missing Rationale");
-      alert.setHeaderText(null);
-      if (GameStateContext.CountdownTask.timeLeftProperty().get() <= 0) {
-        alert.setContentText("Time is up! You didn't provide a rationale in time.");
-        alert.showAndWait();
-        GameStateContext.CountdownTask.restartGame();
-      } else {
-        alert.setContentText("Please provide a rationale for your verdict.");
-        alert.showAndWait();
-      }
+      showWarningAlert(
+          "Missing Rationale",
+          "Time is up! You didn't provide a rationale in time.",
+          "Please provide a rationale for your verdict.");
       return;
     }
 
     if (!radioGuilty.isSelected() && !radioNotGuilty.isSelected()) {
       // Handle no verdict selected (e.g., show an error message)
-      javafx.scene.control.Alert alert =
-          new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.WARNING);
-      alert.setTitle("Missing Rationale");
-      alert.setHeaderText(null);
-      if (GameStateContext.CountdownTask.timeLeftProperty().get() <= 0) {
-        alert.setContentText("Time is up! You didn't select a verdict in time.");
-        alert.showAndWait();
-        GameStateContext.CountdownTask.restartGame();
-      } else {
-        alert.setContentText("Please provide a verdict.");
-        alert.showAndWait();
-      }
+      showWarningAlert(
+          "Missing Verdict",
+          "Time is up! You didn't select a verdict in time.",
+          "Please provide a verdict.");
       return;
     }
     // Disable inputs while processing
