@@ -75,7 +75,7 @@ public class FlashbackController {
   }
 
   @FXML
-  private void onMemory(ActionEvent event) throws IOException {
+  private void onVisitMemory(ActionEvent event) throws IOException {
     GameStateContext.moveToRoom(character.getMemoryFxml());
   }
 }
