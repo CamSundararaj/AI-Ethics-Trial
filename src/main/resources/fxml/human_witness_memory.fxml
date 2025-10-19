@@ -75,7 +75,7 @@
             <Font name="System Bold" size="14.0" />
          </font>
       </Label>
-      <TextArea fx:id="txtInput" layoutX="848.0" layoutY="432.0" onKeyReleased="#handleKeyReleased" prefHeight="73.0" prefWidth="327.0" promptText="Speak to the witness..." wrapText="true" />
+      <TextArea fx:id="txtInput" layoutX="848.0" layoutY="432.0" onKeyPressed="#handleKeyPressed" prefHeight="73.0" prefWidth="327.0" promptText="Speak to the witness..." wrapText="true" />
       <TextArea fx:id="txtOutput" editable="false" layoutX="848.0" layoutY="100.0" prefHeight="326.0" prefWidth="326.0" wrapText="true" />
       <Button fx:id="btnSend" layoutX="849.0" layoutY="510.0" mnemonicParsing="false" onAction="#onSendMessage" prefHeight="30.0" prefWidth="326.0" text="Ask Question" />   
       <!-- Timer and Instructions -->
