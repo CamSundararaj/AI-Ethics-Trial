@@ -106,7 +106,7 @@ public class GameStateContext {
                     }
                     if (gameState == GameState.GUESSING) {
 
-                      VerdictController.verdictControllerInstance.handleSubmitVerdict(
+                      VerdictController.verdictControllerInstance.onSubmitVerdict(
                           new ActionEvent());
 
                     }
