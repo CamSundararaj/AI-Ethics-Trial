@@ -9,7 +9,6 @@ import java.util.concurrent.TimeUnit;
 import javafx.application.Platform;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -42,7 +41,7 @@ import nz.ac.auckland.se206.prompts.PromptEngineering;
 public class GameStateContext {
 
   public static class CountdownTask {
-    /** Scheduler service for running the countdown timer */
+    /** Scheduler service for running the countdown timer * */
     private static ScheduledExecutorService scheduler;
 
     /**
@@ -94,7 +93,8 @@ public class GameStateContext {
                       }
                     }
                     // Switch to verdict screen if not already there
-                    if (App.primaryStage.getScene().getRoot().getId() == null || !App.primaryStage.getScene().getRoot().getId().equals("verdict")) {
+                    if (App.primaryStage.getScene().getRoot().getId() == null
+                        || !App.primaryStage.getScene().getRoot().getId().equals("verdict")) {
                       moveToRoom("verdict");
                     }
                   }
@@ -106,9 +106,7 @@ public class GameStateContext {
                     }
                     if (gameState == GameState.GUESSING) {
 
-                      VerdictController.verdictControllerInstance.onSubmitVerdict(
-                          new ActionEvent());
-
+                      VerdictController.verdictControllerInstance.submitVerdict();
                     }
                   }
                 });

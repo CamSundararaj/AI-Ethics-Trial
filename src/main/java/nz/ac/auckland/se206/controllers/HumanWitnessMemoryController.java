@@ -9,12 +9,12 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import nz.ac.auckland.apiproxy.chat.openai.ChatMessage;
 import nz.ac.auckland.apiproxy.config.ApiProxyConfig;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.GameStateContext;
+import nz.ac.auckland.se206.controllers.utils.WitnessMemoryUtils;
 
 /**
  * Controller class for the human witness memory interaction screen.
@@ -274,21 +274,19 @@ public class HumanWitnessMemoryController {
     String input = txtInput.getText();
     txtInput.clear();
 
-    // Don't process empty messages
-    if (input.strip().isEmpty()) {
-      return;
+    ChatMessage userMessage =
+        WitnessMemoryUtils.processUserInput(
+            input,
+            GameStateContext.humanWitness,
+            this::appendChatMessage,
+            (msg) -> processAIResponse(msg, input));
+
+    if (userMessage == null) {
+      return; // Empty input
     }
+  }
 
-    // Create and display user message
-    ChatMessage userMessage = new ChatMessage("user", input);
-    appendChatMessage(userMessage);
-
-    // Mark that the witness has been asked a question
-    if (!GameStateContext.humanWitness.getHasBeenAskedQuestion()) {
-      GameStateContext.humanWitness.setHasBeenAskedQuestion(true);
-    }
-    GameStateContext.humanWitness.setHasBeenAskedQuestion(true);
-
+  private void processAIResponse(ChatMessage userMessage, String originalInput) {
     // Process AI response asynchronously to avoid blocking UI
     Task<Void> task =
         new Task<Void>() {
@@ -391,7 +389,7 @@ public class HumanWitnessMemoryController {
               String structuredContext =
                   contextMessage
                       + "\nLast conversation:\nPlayer: "
-                      + input
+                      + originalInput
                       + "\nHuman Witness: "
                       + responseMessage.getContent();
               GameStateContext.humanWitness.setContext(structuredContext);
@@ -415,10 +413,7 @@ public class HumanWitnessMemoryController {
 
   @FXML
   private void handleKeyPressed(KeyEvent event) {
-    if (event.getCode() == KeyCode.ENTER) {
-      onSendMessage(new ActionEvent());
-      event.consume(); // Prevents adding a new line in the TextArea
-    }
+    WitnessMemoryUtils.handleKeyPressed(event, () -> onSendMessage(new ActionEvent()));
   }
 
   /**

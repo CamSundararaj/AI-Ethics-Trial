@@ -10,7 +10,6 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Rectangle;
@@ -18,6 +17,7 @@ import nz.ac.auckland.apiproxy.chat.openai.ChatMessage;
 import nz.ac.auckland.apiproxy.config.ApiProxyConfig;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.GameStateContext;
+import nz.ac.auckland.se206.controllers.utils.WitnessMemoryUtils;
 
 /**
  * Controller class for the human witness memory interaction screen.
@@ -70,7 +70,7 @@ public class ArtificialWitnessMemoryController {
   /** Label displaying error if incorrect code. */
   @FXML private Label lblInputWrongCode;
 
-  /** Label identifying the module disk */
+  /** Label identifying the module disk * */
   @FXML private Label lblModuleDisc;
 
   /** Image Views representing computer and disc, show up after first interaction. */
@@ -309,10 +309,7 @@ public class ArtificialWitnessMemoryController {
 
   @FXML
   private void handleKeyPressed(KeyEvent event) {
-    event.consume(); // Prevents adding a new line in the TextArea
-    if (event.getCode() == KeyCode.ENTER) {
-      onSendMessage(new ActionEvent());
-    }
+    WitnessMemoryUtils.handleKeyPressed(event, () -> onSendMessage(new ActionEvent()));
   }
 
   /**
@@ -327,21 +324,19 @@ public class ArtificialWitnessMemoryController {
     String input = txtInput.getText();
     txtInput.clear();
 
-    // Don't process empty messages
-    if (input.strip().isEmpty()) {
-      return;
+    ChatMessage userMessage =
+        WitnessMemoryUtils.processUserInput(
+            input,
+            GameStateContext.artificialWitness,
+            this::appendChatMessage,
+            (msg) -> processAIResponse(msg, input));
+
+    if (userMessage == null) {
+      return; // Empty input
     }
+  }
 
-    // Create and display user message
-    ChatMessage userMessage = new ChatMessage("user", input);
-    appendChatMessage(userMessage);
-
-    // Mark that the witness has been asked a question
-    if (!GameStateContext.artificialWitness.getHasBeenAskedQuestion()) {
-      GameStateContext.artificialWitness.setHasBeenAskedQuestion(true);
-    }
-    GameStateContext.artificialWitness.setHasBeenAskedQuestion(true);
-
+  private void processAIResponse(ChatMessage userMessage, String originalInput) {
     // Process AI response asynchronously to avoid blocking UI
     Task<Void> task =
         new Task<Void>() {
@@ -447,7 +442,7 @@ public class ArtificialWitnessMemoryController {
               String structuredContext =
                   contextMessage
                       + "\nLast conversation:\nPlayer: "
-                      + input
+                      + originalInput
                       + "\nArtificial Witness: "
                       + responseMessage.getContent();
               GameStateContext.artificialWitness.setContext(structuredContext);
