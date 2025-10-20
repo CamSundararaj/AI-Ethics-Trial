@@ -2,7 +2,6 @@ package nz.ac.auckland.se206.controllers;
 
 import java.io.IOException;
 import javafx.application.Platform;
-import javafx.concurrent.Task;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -280,132 +279,52 @@ public class HumanWitnessMemoryController {
         input,
         GameStateContext.humanWitness,
         this::appendChatMessage,
-        (msg) -> processAiResponse(msg, input));
+        (msg) ->
+            WitnessMemoryUtils.processAiResponseAsync(
+                msg,
+                input,
+                GameStateContext.humanWitness,
+                GameStateContext.chatCompletionRequestHumanWitness,
+                new HumanWitnessContextGenerator(),
+                this::appendChatMessage,
+                txtOutput));
   }
 
-  private void processAiResponse(ChatMessage userMessage, String originalInput) {
-    // Process AI response asynchronously to avoid blocking UI
-    Task<Void> task =
-        new Task<Void>() {
-          @Override
-          protected Void call() throws Exception {
-            try {
-              // Add context about interactable state and content for the AI
-              String contextMessage;
-              if (GameStateContext.humanWitness.getHasUsedInteractable()) {
-                contextMessage =
-                    "The player has discovered the hidden text messages revealing the patient"
-                        + " wanted to donate organs. The messages found were:\n"
-                        + "1. Message to Dr. Smith: 'I've been thinking about what we discussed. I"
-                        + " want to register as an organ donor.'\n"
-                        + "2. Message to Family: 'If anything happens to me, I want to help others."
-                        + " Please don't let my organs go to waste.'\n"
-                        + "3. Draft Message (Unsent): 'I know I told you all I didn't want to"
-                        + " donate, but I've changed my mind. These organs could save lives.'\n"
-                        + "The witness (you) had been hiding these messages and now feels exposed"
-                        + " and conflicted about being caught. As a family member of the deceased,"
-                        + " you feel betrayed that they changed their mind without telling you"
-                        + " directly.";
-              } else {
-                contextMessage =
-                    "The player has NOT yet discovered any hidden evidence or messages. You (the"
-                        + " witness) are hiding a secret about the patient's true wishes regarding"
-                        + " organ donation, but you MUST NOT reveal any specific details about text"
-                        + " messages, phone contents, or what the patient actually wanted. As a"
-                        + " family member of the deceased, you are deeply grieving and feel"
-                        + " protective of their memory. You should be evasive, emotional, and"
-                        + " defensive when pressed about details. Act guilty and like you're hiding"
-                        + " something, but DO NOT reveal what you're hiding. You may hint that"
-                        + " there's more to the story without giving specifics.";
-              }
-              if (GameStateContext.artificialWitness.getHasVisitedMemory()) {
-                contextMessage +=
-                    "The context and memory of the AI witness was (you can refer to this if the"
-                        + " user speaks to you about it): "
-                        + GameStateContext.artificialWitness.getContext();
-              }
-              if (GameStateContext.artificialDefendant.getHasVisitedMemory()) {
-                contextMessage +=
-                    "The context and memory of the AI defendant was (you can refer to this if the"
-                        + " user speaks to you about it): "
-                        + GameStateContext.artificialDefendant.getContext();
-              }
-              ChatMessage contextMsg =
-                  new ChatMessage(
-                      "system",
-                      "Memory context: You are the human witness in your own memory space, reliving"
-                          + " the day of the incident. IMPORTANT: You are a family member (spouse,"
-                          + " parent, child, or sibling) of the deceased patient whose organs were"
-                          + " taken. "
-                          + contextMessage
-                          + " As their family member, your emotions are complex - you're grieving"
-                          + " their loss while grappling with this secret about their final wishes."
-                          + " You feel protective of their memory and conflicted about what"
-                          + " happened. If the evidence hasn't been discovered yet, you must be"
-                          + " careful not to reveal specifics about what you're hiding - be"
-                          + " evasive, defensive, and show guilt without giving away the details."
-                          + " Only after the evidence is found can you discuss the specific"
-                          + " contents. Answer questions about the memory and the incident, but"
-                          + " protect your secret until it's uncovered.");
+  /** Context generator implementation for the Human Witness. */
+  private static class HumanWitnessContextGenerator
+      implements WitnessMemoryUtils.ContextMessageGenerator {
+    @Override
+    public String generateContextMessage(boolean hasUsedInteractable) {
+      if (hasUsedInteractable) {
+        return "The player has discovered the hidden text messages revealing the patient"
+            + " wanted to donate organs. The messages found were:\n"
+            + "1. Message to Dr. Smith: 'I've been thinking about what we discussed. I"
+            + " want to register as an organ donor.'\n"
+            + "2. Message to Family: 'If anything happens to me, I want to help others."
+            + " Please don't let my organs go to waste.'\n"
+            + "3. Draft Message (Unsent): 'I know I told you all I didn't want to"
+            + " donate, but I've changed my mind. These organs could save lives.'\n"
+            + "The witness (you) had been hiding these messages and now feels exposed"
+            + " and conflicted about being caught. As a family member of the deceased,"
+            + " you feel betrayed that they changed their mind without telling you"
+            + " directly.";
+      } else {
+        return "The player has NOT yet discovered any hidden evidence or messages. You (the"
+            + " witness) are hiding a secret about the patient's true wishes regarding"
+            + " organ donation, but you MUST NOT reveal any specific details about text"
+            + " messages, phone contents, or what the patient actually wanted. As a"
+            + " family member of the deceased, you are deeply grieving and feel"
+            + " protective of their memory. You should be evasive, emotional, and"
+            + " defensive when pressed about details. Act guilty and like you're hiding"
+            + " something, but DO NOT reveal what you're hiding. You may hint that"
+            + " there's more to the story without giving specifics.";
+      }
+    }
 
-              // Add conversation history context
-              StringBuilder conversationHistory = new StringBuilder();
-              conversationHistory.append("Recent conversation in this memory space:\n");
-              for (ChatMessage msg :
-                  GameStateContext.chatCompletionRequestHumanWitness.getMessages()) {
-                if (!msg.getRole().equals("system")
-                    && msg.getContent().length() < 500) { // Avoid very long messages
-                  String roleDisplay =
-                      msg.getRole().equals("assistant") ? "Human Witness" : "Player";
-                  conversationHistory
-                      .append(roleDisplay)
-                      .append(": ")
-                      .append(msg.getContent())
-                      .append("\n");
-                }
-              }
-
-              ChatMessage historyMsg =
-                  new ChatMessage(
-                      "system",
-                      "Conversation context: "
-                          + conversationHistory.toString()
-                          + "\nUse this context to provide consistent and relevant responses.");
-
-              // Add context temporarily (it will be included in the API call)
-              GameStateContext.chatCompletionRequestHumanWitness.addMessage(contextMsg);
-              GameStateContext.chatCompletionRequestHumanWitness.addMessage(historyMsg);
-
-              ChatMessage responseMessage =
-                  GameStateContext.runGpt(
-                      userMessage,
-                      GameStateContext.chatCompletionRequestHumanWitness,
-                      "Human Witness");
-
-              // Store structured context for future use (consistent with regular controller)
-              String structuredContext =
-                  contextMessage
-                      + "\nLast conversation:\nPlayer: "
-                      + originalInput
-                      + "\nHuman Witness: "
-                      + responseMessage.getContent();
-              GameStateContext.humanWitness.setContext(structuredContext);
-
-              // Update UI on JavaFX Application Thread
-              Platform.runLater(
-                  () -> {
-                    appendChatMessage(responseMessage);
-                    txtOutput.setScrollTop(Double.MAX_VALUE); // Auto-scroll to the bottom
-                  });
-            } catch (ApiProxyException e) {
-              e.printStackTrace();
-            }
-            return null;
-          }
-        };
-
-    Thread thread = new Thread(task);
-    thread.start();
+    @Override
+    public String getWitnessName() {
+      return "Human Witness";
+    }
   }
 
   @FXML
