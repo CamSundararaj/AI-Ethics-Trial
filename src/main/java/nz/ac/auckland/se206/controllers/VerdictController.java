@@ -43,7 +43,7 @@ public class VerdictController {
   }
 
   /**
-   * Helper method to show warning alerts with time-based messaging
+   * Helper method to show warning alerts with time-based messaging.
    *
    * @param title the alert title
    * @param timeUpMessage message to show when time is up

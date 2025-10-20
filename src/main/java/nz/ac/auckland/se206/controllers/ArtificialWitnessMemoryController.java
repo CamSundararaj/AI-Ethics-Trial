@@ -317,18 +317,22 @@ public class ArtificialWitnessMemoryController {
    * blocking the UI while waiting for the AI response. The witness is aware of whether the player
    * has discovered the hidden messages and will respond accordingly.
    *
-   * @param event the action event from the send button or Enter key
+   * @param event the action event from the send button or Enter key.
    */
   @FXML
   private void onSendMessage(ActionEvent event) {
+    // Get the user's input text from the input field
     String input = txtInput.getText();
+    // Clear the input field for the next message
     txtInput.clear();
 
+    // Process the user input through the witness memory utility system
+    // Pass the input, artificial witness context, chat display callback, and AI response handler
     WitnessMemoryUtils.processUserInput(
-        input,
-        GameStateContext.artificialWitness,
-        this::appendChatMessage,
-        (msg) -> processAiResponse(msg, input));
+      input,
+      GameStateContext.artificialWitness,
+      this::appendChatMessage, // Callback to display messages in the chat
+      (msg) -> processAiResponse(msg, input)); // Lambda to handle AI response processing
   }
 
   private void processAiResponse(ChatMessage userMessage, String originalInput) {
