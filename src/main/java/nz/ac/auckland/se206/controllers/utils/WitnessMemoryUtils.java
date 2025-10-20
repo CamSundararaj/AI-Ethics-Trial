@@ -37,7 +37,7 @@ public class WitnessMemoryUtils {
       String inputText,
       GameCharacter witness,
       java.util.function.Consumer<ChatMessage> appendMessageCallback,
-      java.util.function.Consumer<ChatMessage> processAICallback) {
+      java.util.function.Consumer<ChatMessage> processAiCallback) {
 
     // Don't process empty messages
     if (inputText.strip().isEmpty()) {
@@ -55,7 +55,7 @@ public class WitnessMemoryUtils {
     witness.setHasBeenAskedQuestion(true);
 
     // Process AI response
-    processAICallback.accept(userMessage);
+    processAiCallback.accept(userMessage);
 
     return userMessage;
   }

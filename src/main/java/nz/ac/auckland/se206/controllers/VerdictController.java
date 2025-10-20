@@ -47,18 +47,23 @@ public class VerdictController {
    *
    * @param title the alert title
    * @param timeUpMessage message to show when time is up
-   * @param normalMessage message to show when time is still available
+   * @param normalMessage message to show when time is still available.
    */
   private void showWarningAlert(String title, String timeUpMessage, String normalMessage) {
+    // Create a warning alert dialog
     javafx.scene.control.Alert alert =
         new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.WARNING);
     alert.setTitle(title);
-    alert.setHeaderText(null);
+    alert.setHeaderText(null); // No header text needed
+
+    // Check if time has run out
     if (GameStateContext.CountdownTask.timeLeftProperty().get() <= 0) {
+      // Show time-up message and restart the game
       alert.setContentText(timeUpMessage);
       alert.showAndWait();
       GameStateContext.CountdownTask.restartGame();
     } else {
+      // Show normal warning message and wait for user acknowledgment
       alert.setContentText(normalMessage);
       alert.showAndWait();
     }

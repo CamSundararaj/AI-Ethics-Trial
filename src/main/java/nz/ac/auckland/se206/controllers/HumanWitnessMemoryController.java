@@ -274,19 +274,14 @@ public class HumanWitnessMemoryController {
     String input = txtInput.getText();
     txtInput.clear();
 
-    ChatMessage userMessage =
-        WitnessMemoryUtils.processUserInput(
-            input,
-            GameStateContext.humanWitness,
-            this::appendChatMessage,
-            (msg) -> processAIResponse(msg, input));
-
-    if (userMessage == null) {
-      return; // Empty input
-    }
+    WitnessMemoryUtils.processUserInput(
+        input,
+        GameStateContext.humanWitness,
+        this::appendChatMessage,
+        (msg) -> processAiResponse(msg, input));
   }
 
-  private void processAIResponse(ChatMessage userMessage, String originalInput) {
+  private void processAiResponse(ChatMessage userMessage, String originalInput) {
     // Process AI response asynchronously to avoid blocking UI
     Task<Void> task =
         new Task<Void>() {
