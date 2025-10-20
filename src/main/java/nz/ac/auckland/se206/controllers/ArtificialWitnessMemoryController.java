@@ -70,7 +70,7 @@ public class ArtificialWitnessMemoryController {
   /** Label displaying error if incorrect code. */
   @FXML private Label lblInputWrongCode;
 
-  /** Label identifying the module disk * */
+  /** Label identifying the module disk. * */
   @FXML private Label lblModuleDisc;
 
   /** Image Views representing computer and disc, show up after first interaction. */
@@ -324,19 +324,14 @@ public class ArtificialWitnessMemoryController {
     String input = txtInput.getText();
     txtInput.clear();
 
-    ChatMessage userMessage =
-        WitnessMemoryUtils.processUserInput(
-            input,
-            GameStateContext.artificialWitness,
-            this::appendChatMessage,
-            (msg) -> processAIResponse(msg, input));
-
-    if (userMessage == null) {
-      return; // Empty input
-    }
+    WitnessMemoryUtils.processUserInput(
+        input,
+        GameStateContext.artificialWitness,
+        this::appendChatMessage,
+        (msg) -> processAiResponse(msg, input));
   }
 
-  private void processAIResponse(ChatMessage userMessage, String originalInput) {
+  private void processAiResponse(ChatMessage userMessage, String originalInput) {
     // Process AI response asynchronously to avoid blocking UI
     Task<Void> task =
         new Task<Void>() {
