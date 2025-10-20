@@ -30,7 +30,7 @@ public class WitnessMemoryUtils {
    * @param inputText the user input text
    * @param witness the witness character to update
    * @param appendMessageCallback callback to append the user message to chat
-   * @param processAICallback callback to process AI response
+   * @param processAiCallback callback to process AI response
    * @return the created ChatMessage or null if input was empty
    */
   public static ChatMessage processUserInput(
