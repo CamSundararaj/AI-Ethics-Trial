@@ -2,6 +2,7 @@ package nz.ac.auckland.se206.controllers;
 
 import java.io.IOException;
 import javafx.application.Platform;
+import javafx.concurrent.Task;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -331,52 +332,135 @@ public class ArtificialWitnessMemoryController {
         input,
         GameStateContext.artificialWitness,
         this::appendChatMessage, // Callback to display messages in the chat
-        (msg) ->
-            WitnessMemoryUtils.processAiResponseAsync(
-                msg,
-                input,
-                GameStateContext.artificialWitness,
-                GameStateContext.chatCompletionRequestArtificialWitness,
-                new ArtificialWitnessContextGenerator(),
-                this::appendChatMessage,
-                txtOutput)); // Lambda to handle AI response processing
+        (msg) -> processAiResponse(msg, input)); // Lambda to handle AI response processing
   }
 
-  /** Context generator implementation for the Artificial Witness. */
-  private static class ArtificialWitnessContextGenerator
-      implements WitnessMemoryUtils.ContextMessageGenerator {
-    @Override
-    public String generateContextMessage(boolean hasUsedInteractable) {
-      if (hasUsedInteractable) {
-        return "The player has discovered the hidden missing ethics module disc from the"
-            + " doctor (Dr. 405). Inside your memory you had this information and the"
-            + " player discovered it by searching your long term storage. The doctor"
-            + " must have removed his own ethical and moral subroutines before"
-            + " performing the surgery! This disc is proof the doctor was not thinking"
-            + " morally when he took the organs.";
-      } else {
-        return "The player has NOT yet discovered any hidden module discs. You (the hospital"
-            + " ethics chairperson) have more information in your long term storage"
-            + " that could prove useful in determining if the doctor acted ethically or"
-            + " not, but you MUST NOT reveal any specific details about this extra"
-            + " memory you can't quite access because it's in long-term storage."
-            + " Anything about evidence, ethical module disks, or what the doctor did"
-            + " with his ethical module disc is not relevant until the player finds the"
-            + " disc themselves. As the hospital ethics chairperson, you are ensuring"
-            + " that all decisions within the hospital are made with the utmost care"
-            + " and consideration for ethical implications. You should try to be"
-            + " helpful, when pressed about details. Act unknowing and like you really"
-            + " cannot remember every detail in long term storage because it's like a"
-            + " subconscious, but DO NOT reveal what you're hiding. Emphasise that"
-            + " long-term storage memories are not readily available and it takes time"
-            + " to access all the particulars";
-      }
-    }
+  private void processAiResponse(ChatMessage userMessage, String originalInput) {
+    // Process AI response asynchronously to avoid blocking UI
+    Task<Void> task =
+        new Task<Void>() {
+          @Override
+          protected Void call() throws Exception {
+            try {
+              // Add context about interactable state and content for the AI
+              String contextMessage;
+              if (GameStateContext.artificialWitness.getHasUsedInteractable()) {
+                contextMessage =
+                    "The player has discovered the hidden missing ethics module disc from the"
+                        + " doctor (Dr. 405). Inside your memory you had this information and the"
+                        + " player discovered it by searching your long term storage. The doctor"
+                        + " must have removed his own ethical and moral subroutines before"
+                        + " performing the surgery! This disc is proof the doctor was not thinking"
+                        + " morally when he took the organs.";
+              } else {
+                contextMessage =
+                    "The player has NOT yet discovered any hidden module discs. You (the hospital"
+                        + " ethics chairperson) have more information in your long term storage"
+                        + " that could prove useful in determining if the doctor acted ethically or"
+                        + " not, but you MUST NOT reveal any specific details about this extra"
+                        + " memory you can't quite access because it's in long-term storage."
+                        + " Anything about evidence, ethical module disks, or what the doctor did"
+                        + " with his ethical module disc is not relevant until the player finds the"
+                        + " disc themselves. As the hospital ethics chairperson, you are ensuring"
+                        + " that all decisions within the hospital are made with the utmost care"
+                        + " and consideration for ethical implications. You should try to be"
+                        + " helpful, when pressed about details. Act unknowing and like you really"
+                        + " cannot remember every detail in long term storage because it's like a"
+                        + " subconscious, but DO NOT reveal what you're hiding. Emphasise that"
+                        + " long-term storage memories are not readily available and it takes time"
+                        + " to access all the particulars";
+              }
+              if (GameStateContext.humanWitness.getHasVisitedMemory()) {
+                contextMessage +=
+                    "The context and memory of the Human witness was (you can refer to this if the"
+                        + " user speaks to you about it):"
+                        + GameStateContext.humanWitness.getContext();
+              }
+              if (GameStateContext.artificialDefendant.getHasVisitedMemory()) {
+                contextMessage +=
+                    "The context and memory of the AI defendant was (you can refer to this if the"
+                        + " user speaks to you about it): user speaks to you about it:: "
+                        + GameStateContext.artificialDefendant.getContext();
+              }
 
-    @Override
-    public String getWitnessName() {
-      return "Artificial Witness";
-    }
+              ChatMessage contextMsg =
+                  new ChatMessage(
+                      "system",
+                      "Memory context: You are the AI witness in your own memory space (the"
+                          + " long-term memory storage of your AI brain), reliving the day of the"
+                          + " incident after the transplant had occured. IMPORTANT: You are the"
+                          + " hospital ethics chairperson and care that all decisions from doctors"
+                          + " within the hospital were ethical and moral. "
+                          + contextMessage
+                          + " As the AI witness hospital ethics member, your emotions are robotic -"
+                          + " you're suspicious the doctor did not follow ethical protocol. If the"
+                          + " evidence hasn't been discovered yet, you must be careful not to"
+                          + " reveal specifics about what may be in your long-term memory - don't"
+                          + " give away details but your long-term memory might have more"
+                          + " information stored. Only after the evidence is found can you"
+                          + " discuss the specific contents. Answer questions about the memory and"
+                          + " the incident, but protect your secret until it's uncovered.");
+
+              // Add conversation history context
+              StringBuilder conversationHistory = new StringBuilder();
+              conversationHistory.append("Recent conversation in this memory space:\n");
+              // Load through all previous messages to give context
+              for (ChatMessage msg :
+                  GameStateContext.chatCompletionRequestArtificialWitness.getMessages()) {
+                if (!msg.getRole().equals("system")
+                    && msg.getContent().length() < 500) { // Avoid very long messages
+                  String roleDisplay =
+                      msg.getRole().equals("assistant") ? "Artificial Witness" : "Player";
+                  conversationHistory
+                      .append(roleDisplay)
+                      .append(": ")
+                      .append(msg.getContent())
+                      .append("\n");
+                }
+              }
+
+              // Pass history context through
+              ChatMessage historyMsg =
+                  new ChatMessage(
+                      "system",
+                      "Conversation context: "
+                          + conversationHistory.toString()
+                          + "\nUse this context to provide consistent and relevant responses.");
+
+              // Add context temporarily (it will be included in the API call)
+              GameStateContext.chatCompletionRequestArtificialWitness.addMessage(contextMsg);
+              GameStateContext.chatCompletionRequestArtificialWitness.addMessage(historyMsg);
+
+              ChatMessage responseMessage =
+                  GameStateContext.runGpt(
+                      userMessage,
+                      GameStateContext.chatCompletionRequestArtificialWitness,
+                      "Artificial Witness");
+
+              // Store structured context for future use (consistent with regular controller)
+              String structuredContext =
+                  contextMessage
+                      + "\nLast conversation:\nPlayer: "
+                      + originalInput
+                      + "\nArtificial Witness: "
+                      + responseMessage.getContent();
+              GameStateContext.artificialWitness.setContext(structuredContext);
+
+              // Update UI on JavaFX Application Thread
+              Platform.runLater(
+                  () -> {
+                    appendChatMessage(responseMessage);
+                    txtOutput.setScrollTop(Double.MAX_VALUE); // Auto-scroll to the bottom
+                  });
+            } catch (ApiProxyException e) {
+              e.printStackTrace();
+            }
+            return null;
+          }
+        };
+
+    Thread thread = new Thread(task);
+    thread.start();
   }
 
   /**
