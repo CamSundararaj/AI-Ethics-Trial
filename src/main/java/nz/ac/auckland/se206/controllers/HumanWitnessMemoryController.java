@@ -271,9 +271,11 @@ public class HumanWitnessMemoryController {
    */
   @FXML
   private void onSendMessage(ActionEvent event) {
+    // Get the text from the user in the input area
     String input = txtInput.getText();
-    txtInput.clear();
+    txtInput.clear(); // Reset input area for next message
 
+    // Process the users message and formulate ai response
     WitnessMemoryUtils.processUserInput(
         input,
         GameStateContext.humanWitness,
